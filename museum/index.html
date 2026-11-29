@@ -190,7 +190,7 @@ const ROOMS = {
   exp:      { name:'Experience',     x0:-23, x1:-7, z0:-7,  z1:7 },
   projects: { name:'Projects',       x0:7,   x1:23, z0:-7,  z1:7 },
   me:       { name:'Me',             x0:-6,  x1:6,  z0:7,   z1:21, floor:'stone' },
-  photo:    { name:'Photography',    x0:-30, x1:-6, z0:7,   z1:21, wing:'me' },
+  photo:    { name:'Photography',    x0:-42, x1:-6, z0:7,   z1:21, wing:'me' },
   builds:   { name:'Builds',         x0:6,   x1:20, z0:7,   z1:21, wing:'me' },
   screen:   { name:'Screen & stage', x0:-20, x1:0,  z0:21,  z1:35, wing:'me', floor:'carpet' },
   play:     { name:'Play',           x0:0,   x1:20, z0:21,  z1:35, wing:'me' },
@@ -212,7 +212,7 @@ const NAV = ['lobby','me','exp','apollo','projects'];
 const OBST = [];   // circles you walk around {x,z,r}
 
 const A = {"ex/adoption-day":.75,"ex/andorra":1.509,"ex/astorga-gate":1.509,"ex/astorga-palace":1.509,"ex/basilica-selfie":1.509,"ex/beach":1.509,"ex/bedtime":1.778,"ex/build-balloon":.753,"ex/build-porsche":.75,"ex/build-ship":2.162,"ex/build-spiderman":.75,"ex/build-walle-eve":1.778,"ex/cangas-bridge":1.509,"ex/chocolate":.662,"ex/covadonga-lake":1.509,"ex/covadonga-lion":1.509,"ex/glasses-american":.562,"ex/glasses-love":.562,"ex/glasses-selfie":.562,"ex/griffith-hollywood":1.328,"ex/griffith":1.328,"ex/guts-selfie":1.333,"ex/guts-stage":1.333,"ex/hamilton-bows":1.328,"ex/hamilton-playbill":.75,"ex/hamilton-poster":.753,"ex/irene-lake":1.509,"ex/javi-covadonga":1.509,"ex/lalaland-dolby":.753,"ex/lego-galaxy":1.667,"ex/madrid-alcala":1.509,"ex/nap":1.509,"ex/paris-apollo-statue":.662,"ex/paris-boat":.662,"ex/paris-eiffel":.662,"ex/paris-mona":.662,"ex/paris-view":1.509,"ex/retiro":1.509,"ex/santiago":1.509,"ex/spidey-booth":.562,"ex/spidey-popcorn":1.333,"ex/straw-hat":1.778,"ex/tree":1.509,"ex/vr":.562,"../images/eclipse-1-partial":.753,"../images/eclipse-2-totality-wide":1.51,"../images/eclipse-3-totality-close":1.51,"../images/eclipse-4-corona-phone":1.328,"../images/eclipse-5-town-lights":1.328,"../images/eclipse-6-diamond-ring":1.51,"../images/eclipse-7-partial-filter":1.51,"../images/church-through-leaves":1.509,"../images/painting-space":.75};
-Object.assign(A, {"ex/ph-morning-glory": 1.509, "ex/ph-butterflies": 1.509, "ex/ph-daisies": 1.509, "ex/ph-roc-del-quer": 1.509, "ex/ph-leon-gaudi": 1.509, "ex/ph-covadonga-cave": 1.509, "ex/ph-covadonga-basilica": 1.509, "ex/ph-covadonga-mist": 1.509, "ex/ph-santiago": 1.509, "ex/ph-fisterra": 1.509, "ex/ph-paris-rider": 1.509, "ex/ph-paris-above": 1.509, "ex/ph-paris-night": 1.509, "ex/ph-dc-mall": 1.509, "ex/ph-dc-jefferson": 1.509, "ex/ph-niagara-boat": 1.509, "ex/ph-niagara-falls": 1.509, "ex/ph-letch-bridge": 1.509, "ex/ph-letch-gorge": 1.509, "ex/ph-letch-bird": 1.509, "ex/ph-letch-trail": 1.509, "ex/ph-letch-rainbow": 1.509, "ex/ph-letch-falls": 1.509, "ex/ph-sueb-sunset": 1.509, "ex/ap-galerie": 1.509, "ex/ap-crown": 1.509, "ex/ap-benjamin": 0.662, "ex/ap-moto": 1.509, "ex/ap-fisterra": 1.509, "ex/ph-scabious": 1.509, "ex/ph-blue-butterfly": 1.509, "ex/ph-night-redhill": 0.75, "ex/ph-night-tree": 0.753, "ex/ph-dusk": 1.509, "ex/ph-night-hill": 0.753, "ex/ph-night-us": 1.329, "ex/ph-night-her": 1.329});
+Object.assign(A, {"ex/ph-morning-glory": 1.509, "ex/ph-butterflies": 1.509, "ex/ph-daisies": 1.509, "ex/ph-roc-del-quer": 1.509, "ex/ph-leon-gaudi": 1.509, "ex/ph-covadonga-cave": 1.509, "ex/ph-covadonga-basilica": 1.509, "ex/ph-covadonga-mist": 1.509, "ex/ph-santiago": 1.509, "ex/ph-fisterra": 1.509, "ex/ph-paris-rider": 1.509, "ex/ph-paris-above": 1.509, "ex/ph-paris-night": 1.509, "ex/ph-dc-mall": 1.509, "ex/ph-dc-jefferson": 1.509, "ex/ph-niagara-boat": 1.509, "ex/ph-niagara-falls": 1.509, "ex/ph-letch-bridge": 1.509, "ex/ph-letch-gorge": 1.509, "ex/ph-letch-bird": 1.509, "ex/ph-letch-trail": 1.509, "ex/ph-letch-rainbow": 1.509, "ex/ph-letch-falls": 1.509, "ex/ph-sueb-sunset": 1.509, "ex/ap-galerie": 1.509, "ex/ap-crown": 1.509, "ex/ap-benjamin": 0.662, "ex/ap-moto": 1.509, "ex/ap-fisterra": 1.509, "ex/ph-scabious": 1.509, "ex/ph-blue-butterfly": 1.509, "ex/ph-night-redhill": 0.75, "ex/ph-night-tree": 0.753, "ex/ph-dusk": 1.509, "ex/ph-night-hill": 0.753, "ex/ph-night-us": 1.329, "ex/ph-night-her": 1.329, "ex/mu-alps-field": 1.328, "ex/mu-castle": 1.328, "ex/mu-alpsee": 1.328, "ex/mu-hb": 1.778, "ex/mu-tortilla": 1.778, "ex/mu-forest-road": 1.328, "ex/mu-canal": 1.328, "ex/mu-nymph-selfie": 1.333, "ex/mu-frauenkirche": 0.75, "ex/mu-temple": 0.753, "ex/ap-castle": 1.328, "ex/ap-castle-us": 1.333, "ex/ap-alpsee": 1.333, "ex/ap-snow": 1.328});
 
 /* =========================================================
    RENDERER
@@ -221,7 +221,7 @@ const canvas = document.getElementById('c');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias:true }); }
 catch(e){ document.getElementById('nogl').style.display='block'; document.querySelector('#load .bar').style.display='none'; document.getElementById('enter').style.display='none'; throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); // see dynRes() for the Apollo close-up case
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
@@ -684,9 +684,9 @@ const ARCH_END = world.children.length;
   OBST.push({ x:0, z:14, r:1.0 }, { x:-.9, z:14, r:.5 }, { x:.9, z:14, r:.5 });
   for (const bx of [-.6, .6]) addSeat(bx, 14, 0, 'me', new THREE.Vector3(bx, 1.9, 21));
 }
-{ // Photography: 24 m x 14 m. Straight ahead from the door: the eclipse. Right: up close, through the leaves, northern Spain. Left: Paris, Letchworth, Niagara & Washington.
+{ // Photography: 36 m x 14 m. Straight ahead from the door: the eclipse. Right: after dark, up close, through the leaves, northern Spain. Left: Paris, Letchworth, Niagara & Washington, Munich.
   const N = wf('photo','N'), S = wf('photo','S'), Wl = wf('photo','W'), E = wf('photo','E');
-  infoStand('photo', doorOf('me','photo'), 1, { kicker:'Me · Room 1', title:'Photography', body:'Mostly my Nikon D5100, on manual. The eclipse straight ahead, close-ups and northern Spain on the right, trips on the left.' });
+  infoStand('photo', doorOf('me','photo'), 1, { kicker:'Me · Room 1', title:'Photography', body:'Mostly my Nikon D5100, on manual. The eclipse straight ahead. Close-ups, nights and northern Spain on the right, trips on the left.' });
   const D = 'Nikon D5100', it = (src, title, cap, kick, how = D, more = {}) => ({ src:'ex/'+src, title, cap, kick, how, depth:0, ...more });
 
   /* west wall (straight ahead): the eclipse, in order */
@@ -701,17 +701,28 @@ const ARCH_END = world.children.length;
       ec('eclipse-6-diamond-ring', 'Diamond ring', 'One bead of sunlight comes back and totality is over.', D + ' · manual'),
       ec('eclipse-7-partial-filter', 'Partial again', 'Through a solar filter. The bite is on the other side now.', D + ' · solar filter') ]], .55);
 
-  /* north wall (right): up close, through the leaves, northern Spain */
-  wallSign(N, 3.6, 4.95, 'Up close', 'Flowers and butterflies', 5.0);
-  block(N, 3.6, [3.3, 1.42], [[
+  /* north wall (right): after dark, up close, through the leaves, northern Spain */
+  wallSign(N, 6, 4.95, 'After dark', 'Sunsets from my window and nights away from the city lights', 7.4);
+  block(N, 6, [3.3, 1.42], [[
+      it('ph-sueb-sunset', 'From my window', 'Sunset from my room on the 5th floor of Sue B, looking out over the field.', 'After dark', D, { h:1.2 }),
+      it('ph-dusk', 'Blue hour', 'The last orange line over the mountains, and the town lights coming on.', 'After dark', D, { h:1.2 }),
+      it('ph-night-redhill', 'Stars over a red hill', 'A long exposure on my phone. The earth really is that red.', 'After dark', 'Pixel', { h:1.2 }),
+      it('ph-night-us', 'Stargazing', 'Lying in the grass under the stars. Apollo came too, obviously.', 'After dark', 'Pixel', { h:1.2 }) ], [
+      it('ph-night-tree', 'Just stars', 'Point the phone straight up, hold still, wait.', 'After dark', 'Pixel', { h:1.2 }),
+      it('ph-night-her', 'Same night', 'Same grass, same tree, same sky.', 'After dark', 'Pixel', { h:1.2 }),
+      it('ph-night-hill', 'Last light', 'The hill goes black and the stars come out over it.', 'After dark', 'Pixel', { h:1.2 }) ]], .35);
+
+  /* (then, further right) */
+  wallSign(N, 15.6, 4.95, 'Up close', 'Flowers and butterflies', 5.0);
+  block(N, 15.6, [3.3, 1.42], [[
       it('ph-morning-glory', 'Morning glories', 'Two of them open at once, first thing in the morning. Asturias, July 2025.', 'Up close', D, { h:1.3 }),
       it('ph-butterflies', 'Two butterflies', 'One flower each, on the path to the Mirador Roc del Quer in Andorra.', 'Up close', D, { h:1.3 }) ], [
       it('ph-scabious', 'Pincushion', 'One wildflower in focus, a whole field of grass melting away behind it.', 'Up close', D, { h:1.3 }),
       it('ph-blue-butterfly', 'Blue', 'A tiny blue butterfly that held still just long enough.', 'Up close', D, { h:1.3 }) ]], .4);
-  hangC(N, 10.5, 2.75, { src:'../images/church-through-leaves', w:3.7, depth:0, plac:true, kick:'Through the lens', how:D + ' · first day on manual', title:'Through the leaves',
+  hangC(N, 22.5, 2.75, { src:'../images/church-through-leaves', w:3.7, depth:0, plac:true, kick:'Through the lens', how:D + ' · first day on manual', title:'Through the leaves',
     cap:'My first day shooting on manual instead of automatic, through the branches on a grey evening. Still one of my favorite shots.' });
-  wallSign(N, 18.7, 4.95, 'Northern Spain', 'León, Asturias, Santiago and the end of the world', 7.4);
-  block(N, 18.7, [3.3, 1.42], [[
+  wallSign(N, 30.7, 4.95, 'Northern Spain', 'León, Asturias, Santiago and the end of the world', 7.4);
+  block(N, 30.7, [3.3, 1.42], [[
       it('ph-leon-gaudi', 'Drawing with Gaudí', 'León. A sketchbook out on the bench next to the bronze Gaudí, in front of Casa Botines.', 'Northern Spain', D, { h:1.2 }),
       it('ph-covadonga-cave', 'Through the cave', 'Covadonga. The Santa Cueva frames the cross, and the basilica behind it.', 'Northern Spain', D, { h:1.2 }),
       it('ph-covadonga-basilica', 'The basilica', 'Covadonga’s pink stone basilica, with the green mountains around it.', 'Northern Spain', D, { h:1.2 }) ], [
@@ -740,6 +751,19 @@ const ARCH_END = world.children.length;
       it('ph-dc-mall', 'The National Mall', 'Washington, D.C., from high above the Mall. March 2026.', 'Niagara & Washington', D, { h:1.2 }),
       it('ph-dc-jefferson', 'The Jefferson Memorial', 'Across the Tidal Basin, with the ducks.', 'Niagara & Washington', D, { h:1.2 }) ]], .35);
 
+  wallSign(S, 30, 4.95, 'Munich & Bavaria', 'November 2026 · Thanksgiving break · all phone photos', 9.4);
+  { const P = 'Pixel', M = 'Munich & Bavaria';
+    block(S, 30, [3.3, 1.42], [[
+      it('mu-alps-field', 'First snow', 'A field covered in snow, with the Alps behind it. On the way to the castles.', M, P, { h:1.1 }),
+      it('mu-castle', 'Neuschwanstein', 'The castle that inspired Disney’s, with fresh snow on the trees.', M, P, { h:1.1 }),
+      it('mu-alpsee', 'Alpsee', 'The lake below the castles, flat like a mirror. And one duck.', M, P, { h:1.1 }),
+      it('mu-forest-road', 'The walk back', 'The path through the forest, half snow, half mud.', M, P, { h:1.1 }) ], [
+      it('mu-frauenkirche', 'Frauenkirche', 'The two towers of the Frauenkirche, and us trying to fit in the photo.', M, P, { h:1.0 }),
+      it('mu-nymph-selfie', 'Nymphenburg', 'Nymphenburg Palace behind us. November in Munich, so scarves on.', M, P, { h:1.0 }),
+      it('mu-canal', 'The canal', 'The long canal in the Nymphenburg gardens, with the sky in it.', M, P, { h:1.0 }),
+      it('mu-temple', 'Temple of Apollo', 'A little round temple in the Nymphenburg park. It’s called the Temple of Apollo. Not that Apollo.', M, P, { h:1.0 }),
+      it('mu-hb', 'Hofbräuhaus', 'The beer hall. That glass is a whole liter.', M, 'Phone', { h:1.0 }) ]], .35); }
+
   /* east wall (the door you came in): Andorra on one side, the camera on the other */
   wallSign(E, 2.85, 4.95, 'Andorra', 'June 2026', 4.6);
   block(E, 2.85, [2.75], [[
@@ -747,10 +771,10 @@ const ARCH_END = world.children.length;
       it('ph-daisies', 'Daisies', 'Same path, June 2026.', 'Andorra', D, { h:1.05 }) ]], .35);
   panel(E, 11.15, 2.6, 3.0, 1.9, { kicker:'The camera', title:'Nikon D5100', body:'Almost everything in here is from my D5100, and most of it on manual. Each card says how the photo was taken. Phone shots are from my Pixel.', link:'../photography/', linkLabel:'More about my photos ↗' });
   // a bench in the middle, facing the eclipse
-  { const b = new THREE.Group(); b.position.set(-22, 0, 14); b.rotation.y = Math.PI/2; world.add(b); OBST.push({ x:-22, z:14, r:.9 });
+  { const b = new THREE.Group(); b.position.set(-30, 0, 14); b.rotation.y = Math.PI/2; world.add(b); OBST.push({ x:-30, z:14, r:.9 });
     const seat = new THREE.Mesh(new THREE.BoxGeometry(2.4, .08, .55), woodMat); seat.position.y = .45; b.add(seat); blockers.push(seat);
     for (const sx of [-1.05, 1.05]){ const leg = new THREE.Mesh(new THREE.BoxGeometry(.08, .45, .5), brassMat); leg.position.set(sx, .225, 0); b.add(leg); }
-    for (const bz of [13.4, 14.6]) addSeat(-22, bz, 0, 'photo', new THREE.Vector3(-30, 2.4, bz)); }
+    for (const bz of [13.4, 14.6]) addSeat(-30, bz, 0, 'photo', new THREE.Vector3(-42, 2.4, bz)); }
 }
 let galaxyMesh;
 { // Builds
@@ -1493,6 +1517,34 @@ function drawTV(){
   const cupDown = new THREE.Mesh(new THREE.CylinderGeometry(.042, .05, .11, 28), leather); cupDown.position.set(.12, .055, .02); mt.add(cupDown);
   for (let i=0;i<5;i++){ const d = d6(.026, '#f5f1e8', '#b3202f'); d.position.set(-.04 + (i%3)*.04, .013, .07 + Math.floor(i/3)*.04); mt.add(d); }
   item(mt, .25, -.72, 'El mentiroso', 'Dice under a cubilete. Each bid has to be higher than the one before, or you call the last person a liar. Whoever’s caught lying loses a die.');
+  // THE TORTILLA: tortilla de patatas on a plate in the middle of the table, and a little frame with the real one we made
+  const tort = new THREE.Group(); add(tort, .2, -.2);
+  { const plate = new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.11,0],[.12,.004],[.15,.013],[.168,.022],[.172,.02]].map(([x,y]) => new THREE.Vector2(x,y)), 48), new THREE.MeshStandardMaterial({ color:0xf4f2ed, roughness:.25, side:THREE.DoubleSide }));
+    tort.add(plate);
+    const r = .118, h = .046, e = .026, pts = [new THREE.Vector2(0, .004), new THREE.Vector2(r - e, .004)];
+    for (let i=1;i<=16;i++){ const a = -Math.PI/2 + i/16*Math.PI; pts.push(new THREE.Vector2(r - e + Math.cos(a)*e*(1 + .08*Math.sin(i*1.7)), .004 + h/2 + Math.sin(a)*h/2)); }
+    pts.push(new THREE.Vector2((r - e)*.55, h + .007), new THREE.Vector2(0, h + .008));
+    const geo = new THREE.LatheGeometry(pts, 64), P = geo.attributes.position, uv = geo.attributes.uv;
+    for (let i=0;i<P.count;i++){ const x = P.getX(i), z = P.getZ(i), y = P.getY(i);
+      // a homemade tortilla is never perfectly round or flat
+      const a = Math.atan2(z, x), k = 1 + .025*Math.sin(a*3 + 1) + .015*Math.sin(a*7);
+      P.setXYZ(i, x*k, y + (y > h*.6 ? .002*Math.sin(x*60)*Math.cos(z*50) : 0), z*k);
+      uv.setXY(i, x/(2*r*1.05) + .5, z/(2*r*1.05) + .5); }
+    geo.computeVertexNormals();
+    const tt = canvasTex(512, 512, (g,w,hh)=>{ const c = w/2;
+      const base = g.createRadialGradient(c, c, 10, c, c, c); base.addColorStop(0,'#eab94a'); base.addColorStop(.7,'#dc9c34'); base.addColorStop(.88,'#c27f26'); base.addColorStop(1,'#9a5a18');
+      g.fillStyle = base; g.fillRect(0, 0, w, hh);
+      for (let i=0;i<320;i++){ const x = rnd()*w, y = rnd()*hh, rr = 3 + rnd()*20, k = rnd(), col = k < .55 ? '160,90,25' : k < .82 ? '255,228,150' : '105,55,18';
+        const gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, `rgba(${col},${k < .82 ? .32 : .28})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(x-rr, y-rr, 2*rr, 2*rr); } });
+    const tm = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map:tt, bumpMap:tt, bumpScale:1.5, roughness:.55 })); tm.position.y = .012; tort.add(tm);
+    // the real one, in a little frame
+    const fr = new THREE.Group(); fr.position.set(.47, 0, -.34); fr.rotation.y = Math.PI + .45; tort.add(fr);
+    const tilt = new THREE.Group(); tilt.rotation.x = -.16; fr.add(tilt);
+    const fw = .26, fh = fw/1.778;
+    const box = new THREE.Mesh(new THREE.BoxGeometry(fw + .03, fh + .03, .012), new THREE.MeshStandardMaterial({ color:0x3a2414, roughness:.5 })); box.position.y = (fh + .03)/2; tilt.add(box);
+    const ph = photoMesh('ex/mu-tortilla', fw, fh, 0); ph.position.set(0, (fh + .03)/2, .0065); tilt.add(ph);
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(.03, fh*.9, .006), box.material); leg.position.set(0, fh*.42, -.05); leg.rotation.x = .45; fr.add(leg); }
+  item(tort, .2, -.2, 'THE TORTILLA', 'Tortilla de patatas, my favorite food. We made the one in the little frame ourselves, and it was beautiful.');
   // snacks: croissants in a paper bag, drinks
   const bag = new THREE.Group(); add(bag, -2.1, .62);
   const paperBag = new THREE.Mesh(new THREE.BoxGeometry(.22, .09, .16), new THREE.MeshStandardMaterial({ color:0xc9a77a, roughness:1 })); paperBag.position.y = .045; paperBag.rotation.y = .3; bag.add(paperBag);
@@ -1781,24 +1833,26 @@ function drawTV(){
   hang(N, 10.3, 2.15, { src:'ex/bedtime', w:2.6, plac:true, title:'End of the day', cap:'Peace sign, mandatory.' });
   const P = (src, title, cap) => ({ src, title, cap, h: A[src] < 1 ? 1.5 : undefined, w: A[src] >= 1 ? 1.6 : undefined, light:false });
   const west = [ P('ex/paris-eiffel','Eiffel Tower','He wanted the whole tower in the shot. He did not get the whole tower in the shot.'), P('ex/paris-view','From the top','Trocadéro below, La Défense on the horizon, Apollo taking it all in.'), P('ex/paris-boat','On the Seine','The tower again, from the boat. Once was not enough.'), P('ex/paris-mona','The Louvre','Two famous faces in the room. Only one of them in focus.'), P('ex/paris-apollo-statue','Also the Louvre','Meeting someone with similar hair.'), P('ex/madrid-alcala','Madrid','Puerta de Alcalá. Apollo up close, the gate for scale.'),
-    P('ex/astorga-palace','Astorga',"Gaudí's palace. He looked up the whole time."), P('ex/astorga-gate','Astorga, again','Same palace, through the gate. Holding on tight.'), P('ex/chocolate','Museo del Chocolate','Astorga’s chocolate museum. Apollo got the hug, not the chocolate.'), P('ex/covadonga-lion','Asturias','The lion was not impressed.'), P('ex/cangas-bridge','Cangas de Onís','The Roman bridge, with Apollo leaning on the railing like he owns it.') ];
+    P('ex/astorga-palace','Astorga',"Gaudí's palace. He looked up the whole time."), P('ex/astorga-gate','Astorga, again','Same palace, through the gate. Holding on tight.'), P('ex/chocolate','Museo del Chocolate','Astorga’s chocolate museum. Apollo got the hug, not the chocolate.'), P('ex/covadonga-lion','Asturias','The lion was not impressed.'), P('ex/cangas-bridge','Cangas de Onís','The Roman bridge, with Apollo leaning on the railing like he owns it.'), { ...P('ex/ap-castle','Neuschwanstein','Apollo in front of the castle, November 2026. He took up most of the photo, as usual.'), depth:0 } ];
   const east = [ P('ex/covadonga-lake','Lago Enol','Lagos de Covadonga. Front row seat; the mountain kept its head in the clouds.'), P('ex/irene-lake','Lago Enol, windy','So windy that only Apollo managed to keep his eyes open.'), P('ex/javi-covadonga','Lago Enol, with me','Me at the Lagos de Covadonga, with the usual travel buddy.'), P('ex/basilica-selfie','Covadonga','The basilica, and three of us squeezed into one selfie.'), P('ex/andorra','Andorra','At the second longest hanging bridge in the world. He was very brave.'), P('ex/santiago','Santiago de Compostela',"At the end of the Camino. We didn't walk it. We were just there."),
-    P('ex/retiro','El Retiro','Madrid. Apollo as a hat.'), P('ex/beach','Beach day','On the turtle towel. Sand everywhere, no regrets.'), P('ex/nap','Too much sightseeing','Nap on the pavement. Backpack on standby.'), P('ex/vr','Trying VR','He says he saw everything.'), P('ex/straw-hat','Road trip','Sun hat on, ready for the next stop.') ];
+    P('ex/retiro','El Retiro','Madrid. Apollo as a hat.'), P('ex/beach','Beach day','On the turtle towel. Sand everywhere, no regrets.'), P('ex/nap','Too much sightseeing','Nap on the pavement. Backpack on standby.'), P('ex/vr','Trying VR','He says he saw everything.'), P('ex/straw-hat','Road trip','Sun hat on, ready for the next stop.'), { ...P('ex/ap-alpsee','Alpsee','The lake below the castles, now with the whole family.'), depth:0 } ];
 
   // south wall, either side of the door: the Louvre, Benjamín, and the end of the world
   { const Sa = wf('apollo','S'), Q = (src, title, cap, w, more = {}) => ({ src, title, cap, w, depth:0, ...more });
     block(Sa, 2.85, [3.35, 1.4], [[
       Q('ex/ap-galerie', 'His own gallery', 'The Louvre has a whole Galerie d’Apollon. He took it personally. January 2025.', 1.6),
       Q('ex/ap-crown', 'Apollo’s crown jewels', 'Inspecting the jewels in his gallery, January 2025. Ten months later, thieves got into this same room and took eight pieces of the crown jewels in under eight minutes. Apollo would like it noted that he was nowhere near Paris that day.', 1.6, { short:'January 2025. Ten months later, thieves took eight pieces from this same room. Apollo was nowhere near Paris that day.' }) ], [
-      Q('ex/ap-moto', 'Easy rider', 'A motorbike carved out of stone, in Asturias. He drove.', 1.7) ]], .25);
+      Q('ex/ap-moto', 'Easy rider', 'A motorbike carved out of stone, in Asturias. He drove.', 1.4),
+      Q('ex/ap-snow', 'Snow angel', 'Bavaria, November 2026. Apollo’s snow angel. It’s the thought that counts.', 1.4) ]], .25);
     block(Sa, 11.15, [3.3, 1.35], [[
       Q('ex/tree', 'Meet Benjamín', 'This tree in Oviedo’s Campo de San Francisco has its own Google Maps pin, “Árbol - Benjamín Menéndez”, with five stars. Irene and I found that so funny that Apollo had to meet him.', 1.75, { short:'A tree in Oviedo with its own Google Maps pin and five stars. Apollo had to meet him.' }),
       { src:'ex/ap-benjamin', title:'Up in Benjamín', cap:'Apollo in Benjamín’s branches. We posted this one to the tree’s Google Maps page.', h:1.75, depth:0 } ], [
-      Q('ex/ap-fisterra', 'The end of the world', 'Finisterre, the old end of the world. Me and Apollo on my shoulder, looking at nothing but ocean.', 1.6) ]], .3); }
+      Q('ex/ap-fisterra', 'The end of the world', 'Finisterre, the old end of the world. Me and Apollo on my shoulder, looking at nothing but ocean.', 1.4),
+      Q('ex/ap-castle-us', 'Family photo', 'The three of us under Neuschwanstein.', 1.4) ]], .3); }
   for (const [list, W] of [[west, Wl], [east, E]]){ row(W, 3.6, .2, 15.8, list.slice(0, 6)); row(W, 1.5, .2, 15.8, list.slice(6)); pictureLight(W, 8, 4.55, 14); }
 }
 /* Apollo in 360: 72 views cut out of my turntable video. The pedestal shows whichever view matches where you stand. */
-let apolloBoard, NEAR = null, NEAR_READY = false;
+let apolloBoard, NEAR = null, NEAR_READY = false, splatLive = false;
 {
   const top = pedestal(0, -15, { r:.75, spot:true });
   const atlas = tex('ex/apollo-360.webp');
@@ -1851,6 +1905,7 @@ let apolloBoard, NEAR = null, NEAR_READY = false;
     const near = NEAR_READY && NEAR[curRoom].has('apollo');
     if (near) loadSplat();
     if (splatObj) splatObj.visible = near && splatState === 'ready';
+    splatLive = !!splatObj && splatObj.visible;
   });
 }
 
@@ -2069,7 +2124,7 @@ document.getElementById('gPlay').onclick = () => { closeModal(gameModal);
 
 /* minimap */
 const map = document.getElementById('map'), mg = map.getContext('2d');
-const MX0 = -31, MX1 = 24, MZ0 = -24, MZ1 = 36, msc = Math.min(map.width/(MX1-MX0), map.height/(MZ1-MZ0));
+const MX0 = -43, MX1 = 24, MZ0 = -24, MZ1 = 36, msc = Math.min(map.width/(MX1-MX0), map.height/(MZ1-MZ0));
 const mx = x => (x - MX0)*msc + (map.width - (MX1-MX0)*msc)/2, mz = z => (z - MZ0)*msc + (map.height - (MZ1-MZ0)*msc)/2;
 const SHORT = { lobby:'', apollo:'Apollo', exp:'Exper.', projects:'Projects', me:'Me', photo:'Photo', builds:'Builds', screen:'Screen', play:'Play' };
 function drawMap(){
@@ -2080,7 +2135,7 @@ function drawMap(){
     mg.fillRect(mx(r.x0), mz(r.z0), (r.x1-r.x0)*msc, (r.z1-r.z0)*msc); mg.strokeRect(mx(r.x0), mz(r.z0), (r.x1-r.x0)*msc, (r.z1-r.z0)*msc);
     mg.fillStyle = 'rgba(239,232,216,.8)'; mg.textAlign = 'center'; let f = 19; mg.font = `600 ${f}px "Bricolage Grotesque", sans-serif`;
     while (f > 11 && mg.measureText(SHORT[k]).width > (r.x1-r.x0)*msc - 8){ f -= 1; mg.font = `600 ${f}px "Bricolage Grotesque", sans-serif`; }
-    mg.fillText(SHORT[k], mx((r.x0+r.x1)/2), mz((r.z0+r.z1)/2) + 7); }
+    mg.fillText(SHORT[k], mx((r.x0+r.x1)/2), mz((r.z0+r.z1)/2) + 7, (r.x1-r.x0)*msc - 6); }
   mg.fillStyle = '#0D1938'; for (const d of DOORS){ const w = DW*msc; d.along === 'x' ? mg.fillRect(mx(d.x)-w/2, mz(d.z)-3, w, 6) : mg.fillRect(mx(d.x)-3, mz(d.z)-w/2, 6, w); }
   const x = mx(cam.pos.x), y = mz(cam.pos.z);
   mg.fillStyle = 'rgba(232,180,74,.35)'; mg.beginPath(); mg.moveTo(x,y); mg.arc(x, y, 36, cam.yaw - Math.PI/2 - .55, cam.yaw - Math.PI/2 + .55); mg.closePath(); mg.fill();
@@ -2204,6 +2259,20 @@ const avatar = (() => {
 /* =========================================================
    LOOP
    ========================================================= */
+/* Apollo's splat is the heaviest thing in the museum to draw up close: hundreds of thousands of see-through splats
+   stacked on top of each other, filling the whole screen. If frames get slow while you move or zoom near him,
+   draw at a lower resolution only while you're moving. The moment you stop, it goes back to full resolution,
+   so whatever you're actually looking at is always at full quality. */
+const BASE_PR = Math.min(devicePixelRatio, 1.5), APOLLO_C = new THREE.Vector3(0, 1.6, -15), lastCam = { x:0, z:0, yaw:0, pitch:0 };
+let dynLow = false, frameAvg = 1/60, stillT = 0;
+function dynRes(raw){
+  const moving = !!move || cam.pos.x !== lastCam.x || cam.pos.z !== lastCam.z || cam.yaw !== lastCam.yaw || cam.pitch !== lastCam.pitch || zoom !== zoomT;
+  lastCam.x = cam.pos.x; lastCam.z = cam.pos.z; lastCam.yaw = cam.yaw; lastCam.pitch = cam.pitch;
+  frameAvg += (Math.min(raw, .2) - frameAvg)*.15; stillT = moving ? 0 : stillT + raw;
+  const near = splatLive && camera.position.distanceTo(APOLLO_C) < 6;
+  if (!dynLow && near && moving && frameAvg > 1/42){ dynLow = true; renderer.setPixelRatio(BASE_PR*.6); }
+  else if (dynLow && (!near || stillT > .18)){ dynLow = false; frameAvg = 1/60; renderer.setPixelRatio(BASE_PR); }
+}
 function resize(){ renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth/innerHeight;
   baseFov = camera.aspect < .8 ? 74 : 62; camera.fov = baseFov/zoom; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
@@ -2248,6 +2317,7 @@ function frame(){
   cull();
   if (++mapTick % 3 === 0) drawMap();
   if (Math.abs(zoomT - zoom) > .001){ zoom += (zoomT - zoom) * Math.min(1, dt*12); if (Math.abs(zoomT - zoom) < .002) zoom = zoomT; camera.fov = baseFov/zoom; camera.updateProjectionMatrix(); }
+  dynRes(raw);
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
@@ -2321,6 +2391,7 @@ enter.onclick = () => { document.getElementById('load').classList.add('done'); k
 requestAnimationFrame(frame);
 window.__museum = { scene, exhibits, cam, visit, goRoom, ROOMS, route, standFor, walkable, renderer, CONTENT, get cur(){ return curRoom; }, ARCH_END, SEATS,
   sitNow(i){ const st = SEATS[i]; move = null; cam.pos.copy(st.pos); sitting = st; const a = lookAngles(st.pos, st.look); cam.yaw = a.yaw; cam.pitch = a.pitch; },
+  setZoom(z){ zoomT = z; },
   teleport(x, z, yaw, pitch=0){ move = null; cam.pos.set(x, EYE, z); cam.yaw = yaw; cam.pitch = pitch; },
   jumpTo(i){ const ex = typeof i === 'number' ? exhibits[i] : exhibits.find(e => e.title === i); setFocus(ex); const p = standFor(ex); cam.pos.copy(p); const a = lookAngles(p, ex.center); cam.yaw = a.yaw; cam.pitch = a.pitch; move = null; } };
 </script>
