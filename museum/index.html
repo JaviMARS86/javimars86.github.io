@@ -103,7 +103,7 @@ button{font-family:inherit}
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="A 3D museum: a lobby with four wings. Click the floor to walk, click a piece to look closer."></canvas>
+<canvas id="c" aria-label="A 3D museum: a lobby with four wings. Click the floor to walk, click a piece to look closer. WASD or the arrow keys to walk, Shift to run."></canvas>
 
 <div class="top">
   <div class="brand" data-es="Mi palacio <em>mental</em>">My mind <em>palace</em></div>
@@ -116,7 +116,7 @@ button{font-family:inherit}
 
 <div class="panel" role="region" aria-label="What you're looking at">
   <div class="info" aria-live="polite">
-    <div class="kick" id="kick" data-es="Vestíbulo">Lobby</div>
+    <div class="kick" id="kick" data-es="Entrada">Lobby</div>
     <h2 id="title" data-es="Mi palacio mental">My mind palace</h2>
     <p id="cap"></p>
     <div class="act"><a id="more" href="#" target="_blank" rel="noopener" hidden></a><button id="action" hidden></button></div>
@@ -129,7 +129,7 @@ button{font-family:inherit}
     <header><div><div class="kick" data-es="Rincón de música">Listening corner</div><h3 id="musicTitle" data-es="Lo que escucho">What I listen to</h3></div>
       <button class="x" data-close aria-label="Close">&times;</button></header>
     <div id="playlists"></div>
-    <p class="note" data-es="Cierra esta ventana y la música sigue sonando mientras paseas. Si no has iniciado sesión en Spotify, oirás avances de 30 segundos.">Close this window and the music keeps playing while you walk around. If you&rsquo;re not logged into Spotify, you&rsquo;ll hear 30-second previews.</p>
+    <p class="note" data-es="Cierra esta ventana y la música sigue mientras paseas. Si no tienes la sesión de Spotify iniciada, solo se oyen 30 segundos de cada canción.">Close this window and the music keeps playing while you walk around. If you&rsquo;re not logged into Spotify, you&rsquo;ll hear 30-second previews.</p>
   </div>
 </div>
 
@@ -146,10 +146,10 @@ button{font-family:inherit}
 <div id="load">
   <div class="box">
     <h1 data-es="Mi palacio <em>mental</em>">My mind <em>palace</em></h1>
-    <p data-es="Un vestíbulo y cuatro alas: yo, mi experiencia, Apollo y mis proyectos. Haz clic en cualquier punto del suelo para ir hasta allí.">A lobby and four wings: me, my experience, Apollo and my projects. Click anywhere on the floor to walk there.</p>
+    <p data-es="Una entrada y cuatro alas: yo, mi experiencia, Apollo y mis proyectos. Haz clic en el suelo para ir a ese sitio.">A lobby and four wings: me, my experience, Apollo and my projects. Click anywhere on the floor to walk there.</p>
     <div class="bar"><i id="barfill"></i></div>
     <button class="btn" id="enter" data-es="Entrar">Enter</button>
-    <p id="nogl" data-es="Tu navegador no puede ejecutar WebGL, así que el palacio mental no se abre aquí. <a href=&quot;../portfolio/&quot;>Ver la versión 2D</a>.">Your browser can't run WebGL, so the mind palace won't open here. <a href="../portfolio/">See the 2D version</a>.</p>
+    <p id="nogl" data-es="Tu navegador no puede abrir el palacio mental (no tiene WebGL). <a href=&quot;../portfolio/&quot;>Mira la versión 2D</a>.">Your browser can't run WebGL, so the mind palace won't open here. <a href="../portfolio/">See the 2D version</a>.</p>
   </div>
 </div>
 
@@ -190,7 +190,7 @@ const ROOMS = {
   exp:      { name:'Experience',     x0:-23, x1:-7, z0:-7,  z1:7 },
   projects: { name:'Projects',       x0:7,   x1:23, z0:-7,  z1:7 },
   me:       { name:'Me',             x0:-6,  x1:6,  z0:7,   z1:21, floor:'stone' },
-  photo:    { name:'Photography',    x0:-20, x1:-6, z0:7,   z1:21, wing:'me' },
+  photo:    { name:'Photography',    x0:-30, x1:-6, z0:7,   z1:21, wing:'me' },
   builds:   { name:'Builds',         x0:6,   x1:20, z0:7,   z1:21, wing:'me' },
   screen:   { name:'Screen & stage', x0:-20, x1:0,  z0:21,  z1:35, wing:'me', floor:'carpet' },
   play:     { name:'Play',           x0:0,   x1:20, z0:21,  z1:35, wing:'me' },
@@ -231,7 +231,7 @@ const manager = new THREE.LoadingManager();
 const barfill = document.getElementById('barfill');
 manager.onProgress = (u, l, t) => { barfill.style.width = (100*l/t).toFixed(0)+'%'; };
 const loader = new THREE.TextureLoader(manager);
-const tex = (url, color=true) => { const t = loader.load(url); if (color) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+const tex = (url, color=true) => { const t = loader.load(url); if (color) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 if (document.fonts) await Promise.race([
   Promise.all(['600 40px Fraunces','italic 500 40px Fraunces','400 28px "Bricolage Grotesque"','600 22px "JetBrains Mono"'].map(f => document.fonts.load(f))),
   new Promise(r => setTimeout(r, 2500)) ]).catch(()=>{});
@@ -253,27 +253,64 @@ function wrap(g, text, x, y, maxW, lh){
 const measure = (g, text, y, lh, maxW) => { text = tr(text); let line = '', yy = y; for (const wd of text.split(' ')){ const tt = line ? line+' '+wd : wd; if (g.measureText(tt).width > maxW && line){ line = wd; yy += lh; } else line = tt; } return yy; };
 const rnd = (() => { let s = 7; return () => (s = (s*16807) % 2147483647) / 2147483647; })();
 
-function woodTex(){ const t = canvasTex(512, 512, (g,w,h)=>{
-  g.fillStyle='#3a2716'; g.fillRect(0,0,w,h);
-  for (let r=0;r<8;r++) for (let c=0;c<2;c++){ const off=(r%2)*128, s=46+rnd()*22;
-    g.fillStyle=`rgb(${s+30},${s+8},${s-14})`; g.fillRect((c*256+off)%512, r*64, 254, 62);
-    g.fillStyle='rgba(0,0,0,.08)'; for(let i=0;i<14;i++) g.fillRect((c*256+off)%512, r*64+rnd()*62, 254, 1); } });
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
-function stoneTex(){ const t = canvasTex(512, 512, (g,w,h)=>{
+const MAXANI = renderer.capabilities.getMaxAnisotropy();
+// wood planks: each plank its own tone, with long grain lines, a few knots and dark seams between boards
+function woodTex(){ const t = canvasTex(1024, 1024, (g,w,h)=>{
+  g.fillStyle='#2a1b0f'; g.fillRect(0,0,w,h);
+  const PH = 64, PW = 512;
+  for (let r=0;r<h/PH;r++) for (let c=0;c<2;c++){ const off = (r*173)%PW, y0 = r*PH, s = 52+rnd()*26, warm = rnd()*10;
+    const lines = Array.from({ length:26 }, (_, i) => [3 + rnd()*(PH-6), rnd()*.12, rnd() < .5, .6 + rnd()*1.4, i]);
+    const knot = rnd() < .35 ? [60 + rnd()*(PW-120), 14 + rnd()*(PH-28), 9 + rnd()*8] : null;
+    for (const x0 of [c*PW + off, c*PW + off - w]){
+      const gr = g.createLinearGradient(0, y0, 0, y0+PH); gr.addColorStop(0, `rgb(${s+34+warm},${s+12},${s-12})`); gr.addColorStop(1, `rgb(${s+24+warm},${s+4},${s-18})`);
+      g.fillStyle = gr; g.fillRect(x0+1, y0+1, PW-2, PH-2);
+      for (const [yy, a, dark, lw, i] of lines){ g.strokeStyle = dark ? `rgba(20,10,4,${a})` : `rgba(255,220,170,${a*.5})`; g.lineWidth = lw;
+        g.beginPath(); g.moveTo(x0, y0+yy); for (let x=0;x<=PW;x+=32) g.lineTo(x0 + x, y0 + yy + Math.sin(x*.012 + i)*2.2); g.stroke(); }
+      if (knot){ const [kx, ky, kr] = knot; g.fillStyle='rgba(30,15,6,.35)'; g.beginPath(); g.ellipse(x0+kx, y0+ky, kr, 4, 0, 0, 7); g.fill();
+        g.strokeStyle='rgba(30,15,6,.18)'; for (let k=1;k<4;k++){ g.beginPath(); g.ellipse(x0+kx, y0+ky, kr + k*7, 4 + k*3, 0, 0, 7); g.stroke(); } } } }
+  g.fillStyle='rgba(0,0,0,.55)'; for (let r=0;r<=h/PH;r++) g.fillRect(0, r*PH-1, w, 2); });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = MAXANI; return t; }
+function stoneTex(){ const t = canvasTex(1024, 1024, (g,w,h)=>{
   for (let r=0;r<4;r++) for (let c=0;c<4;c++){ const s = 196+rnd()*16;
-    g.fillStyle=`rgb(${s},${s-6},${s-16})`; g.fillRect(c*128, r*128, 126, 126);
-    for (let i=0;i<40;i++){ g.fillStyle=`rgba(120,110,95,${rnd()*.08})`; g.beginPath();
-      g.ellipse(c*128+rnd()*128, r*128+rnd()*128, rnd()*30, rnd()*4, rnd()*3, 0, 7); g.fill(); } }
-  g.fillStyle='#8f8576'; for (let i=0;i<=4;i++){ g.fillRect(i*128-1,0,2,h); g.fillRect(0,i*128-1,w,2); } });
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
-function carpetTex(){ const t = canvasTex(256, 256, (g,w,h)=>{
+    g.fillStyle=`rgb(${s},${s-6},${s-16})`; g.fillRect(c*256, r*256, 254, 254);
+    for (let i=0;i<90;i++){ g.fillStyle=`rgba(120,110,95,${rnd()*.08})`; g.beginPath();
+      g.ellipse(c*256+rnd()*256, r*256+rnd()*256, rnd()*60, rnd()*7, rnd()*3, 0, 7); g.fill(); } }
+  g.fillStyle='#8f8576'; for (let i=0;i<=4;i++){ g.fillRect(i*256-2,0,4,h); g.fillRect(0,i*256-2,w,4); } });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = MAXANI; return t; }
+// cinema carpet: wool fibres, then a gold diamond lattice with small rosettes
+function carpetTex(){ const t = canvasTex(1024, 1024, (g,w,h)=>{
   g.fillStyle='#4a1420'; g.fillRect(0,0,w,h);
-  for (let i=0;i<5000;i++){ g.fillStyle=`rgba(${rnd()<.5?20:120},${rnd()*20},${rnd()*30},.15)`; g.fillRect(rnd()*w, rnd()*h, 1.5, 1.5); }
-  g.strokeStyle='rgba(232,180,74,.22)'; g.lineWidth=2;
-  for (let x=0;x<=w;x+=64) for (let y=0;y<=h;y+=64){ g.beginPath(); g.moveTo(x,y-10); g.lineTo(x+10,y); g.lineTo(x,y+10); g.lineTo(x-10,y); g.closePath(); g.stroke(); } });
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
+  for (let i=0;i<60000;i++){ const v = rnd(); g.fillStyle = v < .5 ? `rgba(20,0,8,${.08+rnd()*.12})` : `rgba(150,40,60,${.06+rnd()*.1})`; g.fillRect(rnd()*w, rnd()*h, 1+rnd()*2, 1+rnd()*2); }
+  const S = 128; g.lineWidth=3;
+  for (let x=0;x<=w;x+=S) for (let y=0;y<=h;y+=S){ g.strokeStyle='rgba(232,180,74,.34)'; g.beginPath(); g.moveTo(x,y-22); g.lineTo(x+22,y); g.lineTo(x,y+22); g.lineTo(x-22,y); g.closePath(); g.stroke();
+    g.strokeStyle='rgba(232,180,74,.18)'; g.beginPath(); g.moveTo(x,y-34); g.lineTo(x+34,y); g.lineTo(x,y+34); g.lineTo(x-34,y); g.closePath(); g.stroke();
+    g.fillStyle='rgba(232,180,74,.4)'; g.beginPath(); g.arc(x+S/2, y+S/2, 4, 0, 7); g.fill(); } });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = MAXANI; return t; }
+/* the galaxy on the walls: deep blue, soft pink, purple and blue nebula clouds, and stars (like Artemis).
+   It tiles every 11.2 m sideways and covers the full 5.6 m wall height once. */
+const galaxyTex = (() => { const t = canvasTex(2048, 1024, (g,w,h)=>{
+  const bg = g.createLinearGradient(0,0,0,h); bg.addColorStop(0,'#17134a'); bg.addColorStop(.5,'#111a48'); bg.addColorStop(1,'#0a1232'); g.fillStyle=bg; g.fillRect(0,0,w,h);
+  const cols = ['247,170,222','206,128,236','160,112,240','96,126,240','126,186,255','255,196,232'];
+  const blob = (x, y, r, col, a) => { for (const ox of [-w, 0, w]){ if (x+ox+r < 0 || x+ox-r > w) continue; const gr = g.createRadialGradient(x+ox,y,0,x+ox,y,r); gr.addColorStop(0,`rgba(${col},${a})`); gr.addColorStop(.5,`rgba(${col},${a*.45})`); gr.addColorStop(1,`rgba(${col},0)`); g.fillStyle=gr; g.fillRect(x+ox-r,y-r,2*r,2*r); } };
+  g.globalCompositeOperation = 'lighter';
+  for (let b=0;b<7;b++){ let x = rnd()*w, y = h*(.12 + rnd()*.76); const tilt = (rnd()-.5)*.5;
+    for (let i=0;i<70;i++){ blob(((x%w)+w)%w, y, 50 + rnd()*150, cols[(b + (i%4===0 ? 1 : 0)) % cols.length], .02 + rnd()*.035);
+      x += 14 + rnd()*24; y += Math.sin(i*.22 + b*1.7)*10 + tilt*16; y = Math.max(40, Math.min(h-40, y)); } }
+  for (let i=0;i<26;i++) blob(rnd()*w, rnd()*h, 18 + rnd()*40, cols[i%cols.length], .05 + rnd()*.05);
+  g.globalCompositeOperation = 'source-over';
+  for (let i=0;i<2600;i++){ const x = rnd()*w, y = rnd()*h, big = rnd() < .018, r = big ? 1.2 + rnd()*1.0 : .5 + rnd()*.8;
+    g.fillStyle = `rgba(255,${(232 + rnd()*23)|0},255,${.3 + rnd()*.6})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    if (big){ const gr = g.createRadialGradient(x,y,0,x,y,r*6); gr.addColorStop(0,'rgba(255,240,255,.35)'); gr.addColorStop(1,'rgba(255,240,255,0)'); g.fillStyle=gr; g.fillRect(x-r*6,y-r*6,r*12,r*12);
+      g.fillStyle='rgba(255,245,255,.28)'; g.fillRect(x-r*3.5, y-.5, r*7, 1); g.fillRect(x-.5, y-r*3.5, 1, r*7); } } });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = MAXANI; return t; })();
 
-const wallMat  = new THREE.MeshStandardMaterial({ color:0x16264f, roughness:.93 });
+const wallMat  = new THREE.MeshStandardMaterial({ color:0xffffff, roughness:.93, emissive:0xffffff, emissiveIntensity:.22 });
+wallMat.onBeforeCompile = (sh) => { sh.uniforms.gal = { value:galaxyTex };
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vGP; varying vec3 vGN;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGP = (modelMatrix*vec4(transformed,1.)).xyz; vGN = normalize(mat3(modelMatrix)*objectNormal);');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D gal; varying vec3 vGP; varying vec3 vGN;')
+    .replace('#include <map_fragment>', 'vec4 gc = texture2D(gal, vec2((abs(vGN.x) > .5 ? vGP.z*sign(vGN.x) : -vGP.x*sign(vGN.z))/11.2, vGP.y/5.6)); diffuseColor.rgb *= gc.rgb;')
+    .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= gc.rgb;'); };
 const trimMat  = new THREE.MeshStandardMaterial({ color:0xE8B44A, roughness:.35, metalness:.6 });
 const brassMat = new THREE.MeshStandardMaterial({ color:0xb08a3e, roughness:.3, metalness:.8 });
 const frameMat = new THREE.MeshStandardMaterial({ color:0x1b1410, roughness:.5, metalness:.2 });
@@ -309,7 +346,7 @@ function buildRoom(key){
   const r = ROOMS[key], w = r.x1-r.x0, d = r.z1-r.z0, cx = (r.x0+r.x1)/2, cz = (r.z0+r.z1)/2;
   // floor
   const ft = r.floor === 'stone' ? stoneTex() : r.floor === 'carpet' ? carpetTex() : woodTex();
-  ft.repeat.set(r.floor === 'carpet' ? w/3 : r.floor === 'stone' ? w/4 : w/2, r.floor === 'carpet' ? d/3 : r.floor === 'stone' ? d/4 : d/2.2);
+  ft.repeat.set(r.floor === 'carpet' ? w/6 : w/4, r.floor === 'carpet' ? d/6 : r.floor === 'stone' ? d/4 : d/4.4);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map:ft, roughness:r.floor==='carpet' ? 1 : .7 }));
   floor.rotation.x = -Math.PI/2; floor.position.set(cx, 0, cz); floor.userData.room = key; world.add(floor); floors.push(floor);
   // walls, skirting, picture rail, door casings
@@ -379,9 +416,9 @@ function pictureLight(W, t, topY, w, itemH=1.8){
   const glow = new THREE.Mesh(new THREE.BoxGeometry(len*.96, .012, .03), lampMat); glow.position.set(0, -.03, .26); g.add(glow);
   for (const s of [-1, 1]){ const arm = new THREE.Mesh(new THREE.CylinderGeometry(.01, .01, .3, 8), brassMat); arm.rotation.x = Math.PI/2 - .35; arm.position.set(s*len*.32, .05, .13); g.add(arm);
     const foot = new THREE.Mesh(new THREE.BoxGeometry(.06, .1, .02), brassMat); foot.position.set(s*len*.32, .1, .01); g.add(foot); }
-  place(g, W, t, lampY, 0);
+  place(g, W, t, lampY, 0); g.traverse(o => { if (o.isMesh) o.userData.mergeAll = true; });
   const ww = w + .9, wh = Math.min(lampY - .2, itemH*1.5 + .9);
-  const wash = new THREE.Mesh(new THREE.PlaneGeometry(ww, wh), washMat); place(wash, W, t, lampY - wh/2, .006);
+  const wash = new THREE.Mesh(new THREE.PlaneGeometry(ww, wh), washMat); place(wash, W, t, lampY - wh/2, .006); wash.userData.mergeAll = true;
 }
 
 /* =========================================================
@@ -415,18 +452,10 @@ function photoMesh(src, w, h, depth, lit=1){
 }
 function frameAround(inner, w, h, mat=trimMat){
   const g = new THREE.Group();
-  const back = new THREE.Mesh(new THREE.BoxGeometry(w+.22, h+.22, .08), frameMat); back.position.z = -.05; g.add(back);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(w+.22, h+.22, .08), frameMat); back.position.z = -.05; back.userData.mergeAll = true; g.add(back);
   for (const [sx,sy,px,py] of [[w+.26,.06,0,h/2+.12],[w+.26,.06,0,-h/2-.12],[.06,h+.26,w/2+.12,0],[.06,h+.26,-w/2-.12,0]]){
-    const b = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, .1), mat); b.position.set(px,py,0); g.add(b); }
+    const b = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, .1), mat); b.position.set(px,py,0); b.userData.mergeAll = true; g.add(b); }
   g.add(inner); inner.position.z = .012; return g;
-}
-function placard(title, text, kicker){
-  const t = canvasTex(640, 400, (g,w,h)=>{
-    g.fillStyle='#EFE8D8'; g.fillRect(0,0,w,h); g.fillStyle='#E8B44A'; g.fillRect(0,0,10,h);
-    g.fillStyle='#8a6a2a'; g.font='600 22px "JetBrains Mono", monospace'; g.fillText(kicker||'', 44, 58);
-    g.fillStyle='#0D1938'; g.font='600 44px Fraunces, Georgia, serif'; const y = wrap(g, title, 44, 116, w-80, 50);
-    g.fillStyle='#2c3655'; g.font='400 27px "Bricolage Grotesque", system-ui, sans-serif'; wrap(g, text, 44, y+48, w-80, 35); });
-  return new THREE.Mesh(new THREE.PlaneGeometry(.64,.4), new THREE.MeshBasicMaterial({ map:t, color:0xdcd6c8 }));
 }
 function textCanvas(pw, ph, S, { kicker='', title='', body='', dark=false, w }){
   return canvasTex(pw, ph, (g)=>{
@@ -443,30 +472,76 @@ function textCanvas(pw, ph, S, { kicker='', title='', body='', dark=false, w }){
     while (k > .5 && lay(false) > ph - pad*.8) k *= .93;
     g.fillStyle = dark ? '#0f1d44' : '#EFE8D8'; g.fillRect(0,0,pw,ph);
     g.fillStyle = '#E8B44A'; g.fillRect(0,0,pw,.035*S);
-    lay(true); });
+    const used = lay(false) + pad*.35; g.save(); g.translate(0, Math.max(0, (ph - used)/2 - .02*S)); lay(true); g.restore(); });
 }
 function textPanel(w, h, p){ const S = 360; return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map:textCanvas(Math.round(w*S), Math.round(h*S), S, { ...p, w }), color:0xe2ddd0 })); }
 
 function addExhibit(obj, ex){ for (const f of ['kick','title','cap']) ex[f] = tr(ex[f]); if (ex.action) ex.action.label = tr(ex.action.label); ex.obj = obj; exhibits.push(ex); clickables.push(obj); obj.traverse(o => { o.userData.ex = ex; }); return ex; }
 
 function sizeOf(it){ const a = A[it.src]; let w = it.w, h = it.h; if (w && !h) h = w/a; if (h && !w) w = h*a; if (!w && !h){ w = a >= 1 ? 2.4 : 1.9*a; h = w/a; } return [w, h]; }
+const CARD = [.5, .33], CARD_GAP = .16;
+const cardSize = it => it.plac ? [.62, .4] : CARD;
+const slotW = it => sizeOf(it)[0] + (it.card === false ? 0 : CARD_GAP + cardSize(it)[0]);
+// the little museum label next to a photo: how it was taken, its title, one line about it
+function cardTex(cw, ch, { how='', title='', cap='' }){ const S = 1500; return canvasTex(Math.round(cw*S), Math.round(ch*S), (g,w,h)=>{
+  g.fillStyle='#EFE8D8'; g.fillRect(0,0,w,h); g.fillStyle='#E8B44A'; g.fillRect(0,0,w,.012*S);
+  const pad = .035*S; let k = 1;
+  const lay = (draw) => { let y = pad + .03*S*k;
+    if (how){ g.font = `600 ${.027*S*k}px "JetBrains Mono", monospace`; g.fillStyle='#8a6a2a'; if (draw) g.fillText(how.toUpperCase(), pad, y); y += .01*S*k; }
+    g.font = `600 ${.054*S*k}px Fraunces, Georgia, serif`; g.fillStyle='#0D1938'; y += .058*S*k; y = draw ? wrap(g, title, pad, y, w-2*pad, .058*S*k) : measure(g, title, y, .058*S*k, w-2*pad);
+    g.font = `400 ${.036*S*k}px "Bricolage Grotesque", system-ui, sans-serif`; g.fillStyle='#2c3655'; y += .05*S*k; y = draw ? wrap(g, cap, pad, y, w-2*pad, .046*S*k) : measure(g, cap, y, .046*S*k, w-2*pad);
+    return y; };
+  while (k > .45 && lay(false) > h - pad*.7) k *= .94;
+  lay(true); }); }
+function photoCard(W, t, y, cw, ch, it, ex){
+  const g = new THREE.Group();
+  const back = new THREE.Mesh(new THREE.BoxGeometry(cw+.02, ch+.02, .025), frameMat); back.position.z = .0125; back.userData.mergeAll = true; g.add(back);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch), new THREE.MeshBasicMaterial({ map:cardTex(cw, ch, { how:it.how || '', title:it.title || '', cap:it.short || it.cap || '' }), color:0xdcd6c8 }));
+  face.position.z = .026; g.add(face); place(g, W, t, y, 0);
+  face.userData.ex = ex; clickables.push(face);
+  return g;
+}
 function hang(W, t, y, it){
   const [w, h] = sizeOf(it);
   const photo = photoMesh(it.src, w, h, it.depth ?? .2);
   place(frameAround(photo, w, h), W, t, y, .06);
   if (it.light !== false) pictureLight(W, t, y + h/2 + .12, w, h);
-  if (it.plac){ const p = placard(it.title, it.cap, it.kick || ''); place(p, W, t + w/2 + .55, 1.25, .02); }
-  return addExhibit(photo, { center:onWall(W, t, y, .1), normal:W.n.clone(), w, h, room:W.key, kick:it.kick || ROOMS[W.key].name, title:it.title, cap:it.cap, link:it.link });
+  const ex = addExhibit(photo, { center:onWall(W, t, y, .1), normal:W.n.clone(), w, h, room:W.key, kick:it.how ? tr(it.kick || ROOMS[W.key].name) + ' · ' + tr(it.how) : it.kick || ROOMS[W.key].name, title:it.title, cap:it.cap, link:it.link });
+  if (it.card !== false){ const [cw, ch] = cardSize(it); photoCard(W, t + w/2 + CARD_GAP + cw/2, y - h/2 + ch/2 - .05, cw, ch, it, ex); }
+  return ex;
+}
+// a photo and its card, centred together on t
+function hangC(W, t, y, it){ const [w] = sizeOf(it); return hang(W, t - slotW(it)/2 + w/2, y, it); }
+/* a section title on a raised board that stands off the wall: navy plate, gold edge, centred text */
+function wallSign(W, t, y, title, sub, w){
+  const hh = sub ? .78 : .5, S = 420, g = new THREE.Group();
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(w, hh, .06), new THREE.MeshStandardMaterial({ color:0x0f1d44, roughness:.6 })); plate.position.z = .05; g.add(plate);
+  const edge = new THREE.Mesh(new THREE.BoxGeometry(w+.05, hh+.05, .04), trimMat); edge.position.z = .03; g.add(edge);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(w, hh), new THREE.MeshBasicMaterial({ map:canvasTex(Math.round(w*S), Math.round(hh*S), (c,cw,ch)=>{
+    c.fillStyle='#0f1d44'; c.fillRect(0,0,cw,ch); c.textAlign='center'; c.textBaseline='middle';
+    let f = .2*S; c.font = `600 ${f}px "JetBrains Mono", monospace`; const spaced = title.toUpperCase().split('').join(String.fromCharCode(8202));
+    while (c.measureText(spaced).width > cw*.9 && f > 20){ f *= .95; c.font = `600 ${f}px "JetBrains Mono", monospace`; }
+    c.fillStyle='#E8B44A'; const ty = sub ? ch*.33 : ch*.53; c.fillText(spaced, cw/2, ty);
+    if (sub){ let sf = .13*S; c.font = `400 ${sf}px "Bricolage Grotesque", sans-serif`; while (c.measureText(tr(sub)).width > cw*.9 && sf > 14){ sf *= .95; c.font = `400 ${sf}px "Bricolage Grotesque", sans-serif`; }
+      c.fillStyle='#D9DEEA'; c.fillText(sub, cw/2, ch*.74); const rw = Math.min(cw*.4, 260); c.fillStyle='rgba(232,180,74,.6)'; c.fillRect(cw/2 - rw/2, ch*.54, rw, 3); } }) }));
+  face.position.z = .081; g.add(face);
+  place(g, W, t, y, 0); return g;
 }
 function panel(W, t, y, w, h, p){
-  const m = textPanel(w, h, p); place(m, W, t, y, .03);
+  const m = textPanel(w, h, p); place(m, W, t, y, .072);
+  place(new THREE.Mesh(new THREE.BoxGeometry(w+.07, h+.07, .07), frameMat), W, t, y, .035);
   if (p.light !== false) pictureLight(W, t, y + h/2, w, h);
   return addExhibit(m, { center:onWall(W, t, y, .05), normal:W.n.clone(), w, h, room:W.key, kick:p.kicker, title:p.title, cap:p.body, link:p.link });
 }
 function row(W, y, t0, t1, items){
-  const ws = items.map(it => sizeOf(it)[0]);
+  const ws = items.map(slotW);
   const gap = ((t1-t0) - ws.reduce((s,v)=>s+v,0)) / (items.length+1);
-  let t = t0 + gap; items.forEach((it,i) => { hang(W, t + ws[i]/2, y, it); t += ws[i] + gap; });
+  let t = t0 + gap; items.forEach((it,i) => { hang(W, t + sizeOf(it)[0]/2, y, it); t += ws[i] + gap; });
+}
+/* a block of photos centred on tc: each row is centred on its own, rows go top to bottom */
+function block(W, tc, ys, rows, gap = .5){
+  rows.forEach((items, r) => { const ws = items.map(slotW), tot = ws.reduce((a,b)=>a+b,0) + gap*(items.length-1);
+    let t = tc - tot/2; items.forEach((it, i) => { hang(W, t + sizeOf(it)[0]/2, ys[r], { ...it, light: r === 0 && it.light !== false }); t += ws[i] + gap; }); });
 }
 
 /* reusable pedestal (for scans, props, builds). Returns the group on top. */
@@ -521,15 +596,18 @@ function infoStand(key, door, side, p, off = DW/2 + .8){
 const doorOf = (a, b) => DOORS.find(d => (d.a===a && d.b===b) || (d.a===b && d.b===a));
 
 /* signs above doors: each face names the room you're about to walk into */
-function signTex(text, sub){ return canvasTex(1024, 256, (g,w,h)=>{ g.textAlign='center';
-  g.fillStyle='#E8B44A'; g.font='600 30px "JetBrains Mono", monospace'; g.fillText(sub.toUpperCase(), w/2, 70);
-  g.fillStyle='#EFE8D8'; g.font='600 96px Fraunces, Georgia, serif'; g.fillText(text, w/2, 186); }); }
+function signTex(text, sub){ return canvasTex(1024, 256, (g,w,h)=>{ g.textAlign='center'; g.textBaseline='alphabetic';
+  g.fillStyle='#0f1d44'; g.fillRect(0,0,w,h); g.strokeStyle='rgba(232,180,74,.55)'; g.lineWidth=4; g.strokeRect(14,14,w-28,h-28);
+  g.fillStyle='#E8B44A'; g.font='600 30px "JetBrains Mono", monospace'; g.fillText(sub.toUpperCase(), w/2, 76);
+  let f = 92; g.font=`600 ${f}px Fraunces, Georgia, serif`; while (g.measureText(tr(text)).width > w - 120 && f > 40){ f -= 4; g.font=`600 ${f}px Fraunces, Georgia, serif`; }
+  g.fillStyle='#EFE8D8'; g.fillText(text, w/2, 190); }); }
 for (const d of DOORS){
   for (const [here, there] of [[d.a, d.b], [d.b, d.a]]){
     const r = ROOMS[here]; const n = d.along === 'x' ? new THREE.Vector3(0,0, d.z === r.z0 ? 1 : -1) : new THREE.Vector3(d.x === r.x0 ? 1 : -1, 0, 0);
     const sub = there === 'lobby' ? 'Back to' : ROOMS[there].wing && here === 'lobby' ? 'Wing' : ROOMS[there].wing ? 'Me' : here === 'lobby' ? 'Wing' : 'Back to';
-    const s = new THREE.Mesh(new THREE.PlaneGeometry(3.0, .75), new THREE.MeshBasicMaterial({ map:signTex(ROOMS[there].name, sub), transparent:true }));
-    s.position.set(d.x + n.x*(T/2+.03), DOOR_H + .62, d.z + n.z*(T/2+.03)); s.rotation.y = faceRot(n); world.add(s);
+    const s = new THREE.Mesh(new THREE.PlaneGeometry(2.6, .65), new THREE.MeshBasicMaterial({ map:signTex(ROOMS[there].name, sub), color:0xe8e4da }));
+    s.position.set(d.x + n.x*(T/2+.075), DOOR_H + .62, d.z + n.z*(T/2+.075)); s.rotation.y = faceRot(n); world.add(s);
+    const sb = new THREE.Mesh(new THREE.BoxGeometry(2.68, .73, .06), trimMat); sb.position.set(d.x + n.x*(T/2+.04), DOOR_H + .62, d.z + n.z*(T/2+.04)); sb.rotation.y = faceRot(n); world.add(sb);
   }
 }
 
@@ -555,7 +633,7 @@ const ARCH_END = world.children.length;
 {
   const N = wf('lobby','N'), S = wf('lobby','S');
   panel(N, 2.35, 2.2, 3.2, 2.0, { kicker:'Welcome', title:'My mind palace', body:'A lobby and four wings: me, my experience, Apollo and my projects. There’s no set route, so wander.' });
-  panel(N, 11.65, 2.2, 3.2, 2.0, { kicker:'How to visit', title:'Click anywhere', body:'Click the floor to walk there, the way you would in Street View. Click a piece to look closer. Drag to look around. WASD and the arrow keys work too.' });
+  panel(N, 11.65, 2.2, 3.2, 2.0, { kicker:'How to visit', title:'Click anywhere', body:'Click the floor to walk there, the way you would in Street View. Click a piece to look closer. Drag to look around. WASD and the arrow keys work too, and Shift makes you run.' });
   panel(S, 2.35, 2.2, 3.2, 2.0, { kicker:'About the photos', title:'Depth, put back', body:'A camera flattens everything. I ran these photos through a depth model to give them their depth back. Stand in front of one and move a little.' });
   panel(S, 11.65, 2.2, 3.2, 2.0, { kicker:'Soundtrack', title:'Music on', body:'The Music button at the top plays my playlists while you walk around. There’s also a listening corner in Screen & stage.' });
   const inlay = canvasTex(1024, 1024, (g,w,h)=>{
@@ -586,100 +664,72 @@ const ARCH_END = world.children.length;
   for (const s of [-1,1]){ const leg = new THREE.Mesh(new THREE.BoxGeometry(.08, .44, .5), brassMat); leg.position.set(s*1.05, .22, 0); b.add(leg); }
   OBST.push({ x:0, z:14, r:1.0 }, { x:-.9, z:14, r:.5 }, { x:.9, z:14, r:.5 });
 }
-{ // Photography
+{ // Photography: 24 m x 14 m. Straight ahead from the door: the eclipse. Right: up close, through the leaves, northern Spain. Left: Paris, Letchworth, Niagara & Washington.
   const N = wf('photo','N'), S = wf('photo','S'), Wl = wf('photo','W'), E = wf('photo','E');
-  infoStand('photo', doorOf('me','photo'), 1, { kicker:'Me · Room 1', title:'Photography', body:'Mostly my Nikon D5100, on manual. The sky and the eclipse on the left, close-ups straight ahead, trips on the walls around the doors.' });
-  // a section title painted on the wall: small gold caps, a thin rule, optional place/date line
-  const sec = (W, t, y, title, sub, w = 5) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, .5), new THREE.MeshBasicMaterial({ transparent:true, depthWrite:false, map:canvasTex(Math.round(w*220), 110, (g,cw,ch)=>{
-      g.textAlign='center'; g.fillStyle='#E8B44A'; g.font='600 42px "JetBrains Mono", monospace'; g.fillText(title.split('').join(String.fromCharCode(8202)), cw/2, 46);
-      const tw = Math.min(cw*.8, g.measureText(title).width*1.2 + 60); g.fillRect((cw-tw)/2, 62, tw, 3);
-      if (sub){ g.fillStyle='#C9CFDE'; g.font='26px "Bricolage Grotesque", sans-serif'; g.fillText(sub, cw/2, 98); } }) })); place(m, W, t, y, .02); };
-  const it = (src, title, cap, kick, h) => ({ src:'ex/'+src, title, cap, kick, h, depth:0, light:false });
+  infoStand('photo', doorOf('me','photo'), 1, { kicker:'Me · Room 1', title:'Photography', body:'Mostly my Nikon D5100, on manual. The eclipse straight ahead, close-ups and northern Spain on the right, trips on the left.' });
+  const D = 'Nikon D5100', it = (src, title, cap, kick, how = D, more = {}) => ({ src:'ex/'+src, title, cap, kick, how, depth:0, ...more });
 
-  /* west wall: the sky. After dark on top, the eclipse in order below */
-  sec(Wl, 7, 5.32, 'AFTER DARK', 'Sunsets from my window and nights away from the city lights', 7);
-  row(Wl, 3.95, .3, 13.7, [
-    it('ph-sueb-sunset', 'From my window', 'Sunset from my room on the 5th floor of Sue B, looking out over the field. Nikon D5100.', 'After dark', 1.25),
-    it('ph-dusk', 'Blue hour', 'The last orange line over the mountains, and the town lights coming on. Nikon D5100.', 'After dark', 1.25),
-    it('ph-night-redhill', 'Stars over a red hill', 'A long exposure on my phone. The earth really is that red.', 'After dark', 1.25),
-    it('ph-night-us', 'Stargazing', 'Lying in the grass under the stars. Apollo came too, obviously.', 'After dark', 1.25),
-    it('ph-night-tree', 'Just stars', 'Point the phone straight up, hold still, wait.', 'After dark', 1.25),
-    it('ph-night-her', 'Same night', 'Same grass, same tree, same sky.', 'After dark', 1.25),
-    it('ph-night-hill', 'Last light', 'The hill goes black and the stars come out over it.', 'After dark', 1.25),
-  ]);
-  pictureLight(Wl, 7, 4.56, 13, 1.3);
-  { const label = new THREE.Mesh(new THREE.PlaneGeometry(9, .5), new THREE.MeshBasicMaterial({ transparent:true, depthWrite:false, map:canvasTex(1980, 110, (g,w,h)=>{ g.textAlign='center';
-      g.fillStyle='#E8B44A'; g.font='600 40px "JetBrains Mono", monospace'; g.fillText('THE ECLIPSE, IN ORDER  ·  AUGUST 12, 2026  ·  RUBIELOS DE MORA, TERUEL', w/2, 52);
-      g.fillStyle='#C9CFDE'; g.font='28px "Bricolage Grotesque", sans-serif'; g.fillText('All of the camera shots were on manual', w/2, 94); }) })); place(label, Wl, 7, 2.98, .03); }
-  const ec = [
-    ['eclipse-1-partial','Partial','The Moon takes its first bite. Pixel phone, through eclipse glasses.', 1.05],
-    ['eclipse-2-totality-wide','Totality','My favorite photo I’ve ever taken. Totality right where the planning said it would be, almost everything black, and a faint rainbow along the edge. Nikon D5100, on manual.', 1.6],
-    ['eclipse-3-totality-close','The corona','That pink spot on the edge is a solar prominence. Nikon D5100.', 1.05],
-    ['eclipse-4-corona-phone','Same moment, phone','Not bad for a phone. Pixel.', 1.05],
-    ['eclipse-5-town-lights','Town lights','The streetlights below switched on. In August, before sunset. Pixel.', 1.05],
-    ['eclipse-6-diamond-ring','Diamond ring','One bead of sunlight comes back and totality is over. Nikon D5100.', 1.05],
-    ['eclipse-7-partial-filter','Partial again','Through a solar filter. The bite is on the other side now. Nikon D5100.', 1.05],
-  ];
-  row(Wl, 1.75, .3, 13.7, ec.map(([s,t,c,h]) => ({ src:'../images/'+s, h, depth:0, light:false, kick:'The eclipse', title:t, cap:c })));
-  pictureLight(Wl, 7, 2.6, 13, 1.6);
+  /* west wall (straight ahead): the eclipse, in order */
+  wallSign(Wl, 7, 4.95, 'The eclipse, in order', 'August 12, 2026 · Rubielos de Mora, Teruel · every camera shot on manual', 9.6);
+  const ec = (s, title, cap, how, more = {}) => ({ src:'../images/'+s, h:1.32, depth:0, kick:'The eclipse', title, cap, how, ...more });
+  block(Wl, 7, [3.3, 1.42], [[
+      ec('eclipse-1-partial', 'Partial', 'The Moon takes its first bite. Through eclipse glasses.', 'Pixel'),
+      ec('eclipse-2-totality-wide', 'Totality', 'My favorite photo I’ve ever taken. Totality right where the planning said it would be, almost everything black, and a faint rainbow along the edge.', D + ' · manual', { short:'My favorite photo I’ve ever taken. Totality right where I planned it, and a faint rainbow along the edge.' }),
+      ec('eclipse-3-totality-close', 'The corona', 'That pink spot on the edge is a solar prominence.', D + ' · manual'),
+      ec('eclipse-4-corona-phone', 'Same moment, phone', 'Not bad for a phone.', 'Pixel') ], [
+      ec('eclipse-5-town-lights', 'Town lights', 'The streetlights below switched on. In August, before sunset.', 'Pixel'),
+      ec('eclipse-6-diamond-ring', 'Diamond ring', 'One bead of sunlight comes back and totality is over.', D + ' · manual'),
+      ec('eclipse-7-partial-filter', 'Partial again', 'Through a solar filter. The bite is on the other side now.', D + ' · solar filter') ]], .55);
 
-  /* north wall (straight ahead): through the leaves, with close-ups either side */
-  hang(N, 7, 2.6, { src:'../images/church-through-leaves', w:4.2, depth:0, plac:true, kick:'Through the lens', title:'Through the leaves',
-    cap:'My first day shooting on manual instead of automatic, through the branches on a grey evening. Still one of my favorite shots. Nikon D5100.' });
-  sec(N, 2.4, 4.85, 'UP CLOSE', '', 3); sec(N, 11.6, 4.85, 'UP CLOSE', '', 3);
-  const up = [
-    [2.4, 3.5, it('ph-morning-glory', 'Morning glories', 'Two of them open at once, first thing in the morning. Asturias, July 2025.', 'Up close')],
-    [2.4, 1.72, it('ph-scabious', 'Pincushion', 'One wildflower in focus, a whole field of grass melting away behind it.', 'Up close')],
-    [11.6, 3.5, it('ph-butterflies', 'Two butterflies', 'One flower each, on the path to the Mirador Roc del Quer in Andorra.', 'Up close')],
-    [11.6, 1.72, it('ph-blue-butterfly', 'Blue', 'A tiny blue butterfly that held still just long enough.', 'Up close')],
-  ];
-  for (const [t, y, p] of up) hang(N, t, y, { ...p, w:2.45, h:undefined });
-  pictureLight(N, 2.4, 4.35, 2.45, 3.4); pictureLight(N, 11.6, 4.35, 2.45, 3.4);
+  /* north wall (right): up close, through the leaves, northern Spain */
+  wallSign(N, 3.6, 4.95, 'Up close', 'Flowers and butterflies', 5.0);
+  block(N, 3.6, [3.3, 1.42], [[
+      it('ph-morning-glory', 'Morning glories', 'Two of them open at once, first thing in the morning. Asturias, July 2025.', 'Up close', D, { h:1.3 }),
+      it('ph-butterflies', 'Two butterflies', 'One flower each, on the path to the Mirador Roc del Quer in Andorra.', 'Up close', D, { h:1.3 }) ], [
+      it('ph-scabious', 'Pincushion', 'One wildflower in focus, a whole field of grass melting away behind it.', 'Up close', D, { h:1.3 }),
+      it('ph-blue-butterfly', 'Blue', 'A tiny blue butterfly that held still just long enough.', 'Up close', D, { h:1.3 }) ]], .4);
+  hangC(N, 10.5, 2.75, { src:'../images/church-through-leaves', w:3.7, depth:0, plac:true, kick:'Through the lens', how:D + ' · first day on manual', title:'Through the leaves',
+    cap:'My first day shooting on manual instead of automatic, through the branches on a grey evening. Still one of my favorite shots.' });
+  wallSign(N, 18.7, 4.95, 'Northern Spain', 'León, Asturias, Santiago and the end of the world', 7.4);
+  block(N, 18.7, [3.3, 1.42], [[
+      it('ph-leon-gaudi', 'Drawing with Gaudí', 'León. A sketchbook out on the bench next to the bronze Gaudí, in front of Casa Botines.', 'Northern Spain', D, { h:1.2 }),
+      it('ph-covadonga-cave', 'Through the cave', 'Covadonga. The Santa Cueva frames the cross, and the basilica behind it.', 'Northern Spain', D, { h:1.2 }),
+      it('ph-covadonga-basilica', 'The basilica', 'Covadonga’s pink stone basilica, with the green mountains around it.', 'Northern Spain', D, { h:1.2 }) ], [
+      it('ph-covadonga-mist', 'Lagos de Covadonga', 'The clouds came down to sit on the lake.', 'Northern Spain', D, { h:1.2 }),
+      it('ph-santiago', 'Santiago de Compostela', 'The cathedral, at the end of the Camino.', 'Northern Spain', D, { h:1.2 }),
+      it('ph-fisterra', 'Finisterre', 'The lighthouse at Finisterre, the old “end of the world”, where the land runs out.', 'Northern Spain', D, { h:1.2 }) ]], .35);
 
-  /* east wall (the door you came in): northern Spain on the left, Paris and Andorra on the right */
-  sec(E, 2.85, 4.32, 'NORTHERN SPAIN', 'León, Asturias, Santiago and the end of the world', 5);
-  const grid6 = (W, t0, rows) => rows.forEach(([y, items]) => items.forEach((p, i) => hang(W, t0 + i*1.7, y, { ...p, w:1.55, h:undefined })));
-  grid6(E, 1.15, [[3.35, [
-      it('ph-leon-gaudi', 'Drawing with Gaudí', 'León. A sketchbook out on the bench next to the bronze Gaudí, in front of Casa Botines.', 'Northern Spain'),
-      it('ph-covadonga-cave', 'Through the cave', 'Covadonga. The Santa Cueva frames the cross, and the basilica behind it.', 'Northern Spain'),
-      it('ph-covadonga-basilica', 'The basilica', 'Covadonga’s pink stone basilica, with the green mountains around it.', 'Northern Spain') ]],
-    [1.85, [
-      it('ph-covadonga-mist', 'Lagos de Covadonga', 'The clouds came down to sit on the lake.', 'Northern Spain'),
-      it('ph-santiago', 'Santiago de Compostela', 'The cathedral, at the end of the Camino.', 'Northern Spain'),
-      it('ph-fisterra', 'Finisterre', 'The lighthouse at Finisterre, the old “end of the world”, where the land runs out.', 'Northern Spain') ]]]);
-  pictureLight(E, 2.85, 3.95, 5, 2.6);
-  sec(E, 11.25, 4.32, 'PARIS', 'New Year’s, 2024 into 2025', 5);
-  grid6(E, 9.55, [[3.35, [
-      it('ph-paris-rider', 'The tower and the rider', 'The last day of 2024, grey and windy. The Eiffel Tower and a statue on horseback.', 'Paris'),
-      it('ph-paris-above', 'From up high', 'January 2025. The whole city, and the tower small on the horizon.', 'Paris'),
-      it('ph-paris-night', 'Lit up', 'The Eiffel Tower at night, searchlight sweeping through the mist.', 'Paris') ]]]);
-  sec(E, 11.25, 2.66, 'ANDORRA', '', 3);
-  for (const [t, p] of [[10.3, it('ph-roc-del-quer', 'On the way to Roc del Quer', 'Flowers in focus, the valley behind them. On the path to the Mirador Roc del Quer, near the big suspension bridge. One of my favorites.', 'Andorra')],
-                        [12.2, it('ph-daisies', 'Daisies', 'Same path, June 2026.', 'Andorra')]]) hang(E, t, 1.75, { ...p, w:1.75, h:undefined });
-  pictureLight(E, 11.25, 3.95, 5, 2.6);
+  /* south wall (left): Paris left of the door, Letchworth and Niagara & Washington to the right of it */
+  wallSign(S, 2.75, 4.95, 'Paris', 'New Year’s, 2024 into 2025', 4.6);
+  block(S, 2.75, [3.3, 1.42], [[
+      it('ph-paris-rider', 'The tower and the rider', 'The last day of 2024, grey and windy. The Eiffel Tower and a statue on horseback.', 'Paris', D, { h:1.2 }),
+      it('ph-paris-above', 'From up high', 'January 2025. The whole city, and the tower small on the horizon.', 'Paris', D, { h:1.2 }) ], [
+      it('ph-paris-night', 'Lit up', 'The Eiffel Tower at night, searchlight sweeping through the mist.', 'Paris', D, { h:1.2 }) ]], .35);
+  wallSign(S, 13.6, 4.95, 'Letchworth', 'April 2026 · “the Grand Canyon of the East”, an hour from Rochester', 7.4);
+  block(S, 13.6, [3.3, 1.42], [[
+      it('ph-letch-rainbow', 'Rainbow falls', 'The spray throws a rainbow right across the gorge.', 'Letchworth', D, { h:1.2 }),
+      it('ph-letch-falls', 'Upper Falls', 'Spring melt, so the river was loud.', 'Letchworth', D, { h:1.2 }),
+      it('ph-letch-gorge', 'The gorge', 'Cliffs on both sides, and the falls at the bottom.', 'Letchworth', D, { h:1.2 }) ], [
+      it('ph-letch-bridge', 'The little bridge', 'An old stone culvert on the trail.', 'Letchworth', D, { h:1.2 }),
+      it('ph-letch-trail', 'The trail', 'Tall pines and the path along the rim.', 'Letchworth', D, { h:1.2 }),
+      it('ph-letch-bird', 'Spotted', 'A bird in the bare branches. I took about thirty to get one.', 'Letchworth', D, { h:1.2 }) ]], .35);
+  wallSign(S, 21.0, 4.95, 'Niagara & Washington', 'Spring 2026', 4.8);
+  block(S, 21.0, [3.3, 1.42], [[
+      it('ph-niagara-falls', 'Horseshoe Falls', 'Niagara, with a rainbow in the spray. May 2026.', 'Niagara & Washington', D, { h:1.2 }),
+      it('ph-niagara-boat', 'Into the mist', 'The boat full of red ponchos heads straight for the falls.', 'Niagara & Washington', D, { h:1.2 }) ], [
+      it('ph-dc-mall', 'The National Mall', 'Washington, D.C., from high above the Mall. March 2026.', 'Niagara & Washington', D, { h:1.2 }),
+      it('ph-dc-jefferson', 'The Jefferson Memorial', 'Across the Tidal Basin, with the ducks.', 'Niagara & Washington', D, { h:1.2 }) ]], .35);
 
-  /* south wall (door to Screen & stage): the US on both sides */
-  sec(S, 2.85, 4.32, 'NIAGARA & WASHINGTON', 'Spring 2026', 5);
-  for (const [t, y, p] of [
-      [1.6, 3.4, it('ph-niagara-falls', 'Horseshoe Falls', 'Niagara, with a rainbow in the spray. May 2026.', 'Niagara & Washington')],
-      [4.1, 3.4, it('ph-niagara-boat', 'Into the mist', 'The boat full of red ponchos heads straight for the falls.', 'Niagara & Washington')],
-      [1.6, 1.7, it('ph-dc-mall', 'The National Mall', 'Washington, D.C., from high above the Mall. March 2026.', 'Niagara & Washington')],
-      [4.1, 1.7, it('ph-dc-jefferson', 'The Jefferson Memorial', 'Across the Tidal Basin, with the ducks.', 'Niagara & Washington')]]) hang(S, t, y, { ...p, w:2.2, h:undefined });
-  pictureLight(S, 2.85, 4.15, 5, 2.6);
-  sec(S, 11.15, 4.32, 'LETCHWORTH', 'April 2026 · “the Grand Canyon of the East”, an hour from Rochester', 5);
-  grid6(S, 9.45, [[3.35, [
-      it('ph-letch-rainbow', 'Rainbow falls', 'The spray throws a rainbow right across the gorge.', 'Letchworth'),
-      it('ph-letch-falls', 'Upper Falls', 'Spring melt, so the river was loud.', 'Letchworth'),
-      it('ph-letch-gorge', 'The gorge', 'Cliffs on both sides, and the falls at the bottom.', 'Letchworth') ]],
-    [1.85, [
-      it('ph-letch-bridge', 'The little bridge', 'An old stone culvert on the trail.', 'Letchworth'),
-      it('ph-letch-trail', 'The trail', 'Tall pines and the path along the rim.', 'Letchworth'),
-      it('ph-letch-bird', 'Spotted', 'A bird in the bare branches. I took about thirty to get one.', 'Letchworth') ]]]);
-  pictureLight(S, 11.15, 3.95, 5, 2.6);
-  // a bench in the middle, to sit and look at the eclipse
-  { const b = new THREE.Group(); b.position.set(-15.5, 0, 14); b.rotation.y = Math.PI/2; world.add(b); OBST.push({ x:-15.5, z:14, r:.9 });
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(2.0, .08, .55), woodMat); seat.position.y = .45; b.add(seat); blockers.push(seat);
-    for (const sx of [-.85, .85]){ const leg = new THREE.Mesh(new THREE.BoxGeometry(.08, .45, .5), darkMat); leg.position.set(sx, .225, 0); b.add(leg); } }
+  /* east wall (the door you came in): Andorra on one side, the camera on the other */
+  wallSign(E, 2.85, 4.95, 'Andorra', 'June 2026', 4.6);
+  block(E, 2.85, [2.75], [[
+      it('ph-roc-del-quer', 'On the way to Roc del Quer', 'Flowers in focus, the valley behind them. On the path to the Mirador Roc del Quer, near the big suspension bridge. One of my favorites.', 'Andorra', D, { h:1.2 }),
+      it('ph-daisies', 'Daisies', 'Same path, June 2026.', 'Andorra', D, { h:1.2 }) ]], .35);
+  panel(E, 11.15, 2.6, 3.0, 1.9, { kicker:'The camera', title:'Nikon D5100', body:'Almost everything in here is from my D5100, and most of it on manual. Each card says how the photo was taken. Phone shots are from my Pixel.' });
+  // a bench in the middle, facing the eclipse
+  { const b = new THREE.Group(); b.position.set(-22, 0, 14); b.rotation.y = Math.PI/2; world.add(b); OBST.push({ x:-22, z:14, r:.9 });
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(2.4, .08, .55), woodMat); seat.position.y = .45; b.add(seat); blockers.push(seat);
+    for (const sx of [-1.05, 1.05]){ const leg = new THREE.Mesh(new THREE.BoxGeometry(.08, .45, .5), brassMat); leg.position.set(sx, .225, 0); b.add(leg); } }
 }
 let galaxyMesh;
 { // Builds
@@ -732,9 +782,9 @@ let galaxyMesh;
   g.add(backing, floor, bricks, frame, galaxyMesh);
   place(g, N, 7, 2.55, .06);
   pictureLight(N, 7, 2.55 + h/2 + .05, w);
-  const pl = placard('LEGO Milky Way', 'Hundreds of tiny pieces, and somewhere in there a “You are here” tile. I checked.', 'Built by hand'); place(pl, N, 7 + w/2 + .6, 1.25, .02);
-  addExhibit(galaxyMesh, { center:onWall(N, 7, 2.55, .1), normal:N.n.clone(), w, h, room:'builds', kick:'Built by hand', title:'LEGO Milky Way',
+  const galEx = addExhibit(galaxyMesh, { center:onWall(N, 7, 2.55, .1), normal:N.n.clone(), w, h, room:'builds', kick:'Built by hand', title:'LEGO Milky Way',
     cap:'Hundreds of tiny pieces, and somewhere in there a “You are here” tile. I checked. Rebuilt here stud by stud: 3,840 pieces stacked to the real heights, coloured from my photo of it. Layering checked against Stephan3321\u2019s Mecabricks model of the set.' });
+  photoCard(N, 7 + w/2 + .16 + .31, 2.55 - h/2 + .2 - .05, .62, .4, { how:'LEGO Art · set 31212', title:'LEGO Milky Way', short:'Hundreds of tiny pieces, and somewhere in there a “You are here” tile. I checked.' }, galEx);
   // the rest on pedestals, a framed photo on each until they get scanned
   const items = [
     [9.6, 10.6, 'ex/build-porsche', 'Porsche 911', 'Mid build. Too many pieces, one free afternoon.'],
@@ -755,8 +805,8 @@ let galaxyMesh;
     addExhibit(ph, { center:new THREE.Vector3(x, .95 + hh/2 + .2, z), normal:nrm, w:ww, h:hh, room:'builds', dist:1.9, kick:'Built by hand · scan coming', title, cap });
   }
   // the WALL-E pedestal faces the door
-  hang(E, 4.4, 2.3, { src:'ex/glasses-love', h:2.2, depth:.15, kick:'Built by hand', title:'Concert glasses', cap:'Heart sunglasses with letter beads, made for the GUTS tour.' });
-  hang(E, 9.6, 2.3, { src:'ex/glasses-american', h:2.2, depth:.15, kick:'Built by hand', title:'Work in progress', cap:'The second pair, one bead at a time.' });
+  hang(E, 4.2, 2.3, { src:'ex/glasses-love', h:2.2, depth:.15, kick:'Built by hand', how:'Pixel', title:'Concert glasses', cap:'Heart sunglasses with letter beads, made for the GUTS tour.' });
+  hang(E, 9.4, 2.3, { src:'ex/glasses-american', h:2.2, depth:.15, kick:'Built by hand', how:'Pixel', title:'Work in progress', cap:'The second pair, one bead at a time.' });
   panel(S, 4.0, 2.3, 3.0, 1.9, { kicker:'Coming soon', title:'3D scans', body:'Most of these builds live in Spain. When I’m home, each one gets scanned and replaces its photo on the pedestal.' });
 }
 /* ---------- small reusable props ---------- */
@@ -826,6 +876,125 @@ function seeds(count, spread, y0, mat, scale=[.006,.0035,.012], heap=0){
 const seedMat = new THREE.MeshStandardMaterial({ map:canvasTex(64, 64, (g,w,h)=>{ g.fillStyle='#2b2b2b'; g.fillRect(0,0,w,h); g.fillStyle='#d8d2c4'; for (let x=4;x<w;x+=12) g.fillRect(x,0,3,h); }), roughness:.6 });
 const shellMat = new THREE.MeshStandardMaterial({ color:0x6b665d, roughness:.9 });
 
+/* ---------- furniture and decor ---------- */
+// a soft round glow (no hard edges), for light spilling onto walls and tables
+const softGlow = canvasTex(256, 256, (g,w,h)=>{ const r = g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2); r.addColorStop(0,'rgba(255,255,255,1)'); r.addColorStop(.5,'rgba(255,255,255,.45)'); r.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=r; g.fillRect(0,0,w,h); });
+// a box with soft, rounded edges (cushions, sofa parts, table tops)
+function softBox(w, h, d, r, mat){ const sh = new THREE.Shape(), x = -w/2 + r, y = -h/2 + r, W = w - 2*r, Hh = h - 2*r;
+  sh.moveTo(x, y); sh.lineTo(x + W, y); sh.lineTo(x + W, y + Hh); sh.lineTo(x, y + Hh); sh.lineTo(x, y);
+  const geo = new THREE.ExtrudeGeometry(sh, { depth:Math.max(.001, d - 2*r), bevelEnabled:true, bevelThickness:r, bevelSize:r, bevelSegments:4, curveSegments:4 });
+  geo.translate(0, 0, -Math.max(.001, d - 2*r)/2); geo.computeVertexNormals(); return new THREE.Mesh(geo, mat); }
+// a wool rug with a patterned border, a medallion in the middle and fringe on the short ends
+function rug(x, z, w, d, rot = 0, { field = '#22306a', border = '#E8B44A', inner = '#8a2f45' } = {}){
+  const PX = 1800, PY = Math.round(PX*d/w);
+  const map = canvasTex(PX, PY, (g, cw, ch) => {
+    g.fillStyle = field; g.fillRect(0, 0, cw, ch);
+    const band = (m, wd, col) => { g.strokeStyle = col; g.lineWidth = wd; g.strokeRect(m, m, cw - 2*m, ch - 2*m); };
+    g.fillStyle = inner; g.fillRect(40, 40, cw - 80, ch - 80); g.fillStyle = field; g.fillRect(118, 118, cw - 236, ch - 236);
+    band(40, 10, border); band(118, 6, border); band(150, 3, 'rgba(232,180,74,.6)');
+    g.fillStyle = border; // little diamonds running round the border band
+    for (const [ax, ay, bx, by] of [[79,79,cw-79,79],[79,ch-79,cw-79,ch-79],[79,79,79,ch-79],[cw-79,79,cw-79,ch-79]]){ const L = Math.hypot(bx-ax, by-ay), n = Math.floor(L/52);
+      for (let i=0;i<=n;i++){ const px = ax + (bx-ax)*i/n, py = ay + (by-ay)*i/n; g.beginPath(); g.moveTo(px, py-15); g.lineTo(px+15, py); g.lineTo(px, py+15); g.lineTo(px-15, py); g.closePath(); g.fill(); } }
+    g.save(); g.translate(cw/2, ch/2); // medallion
+    for (let k=6;k>=1;k--){ const r = k*Math.min(cw, ch)*.055; g.fillStyle = k % 2 ? 'rgba(232,180,74,.85)' : inner; g.beginPath(); g.moveTo(0, -r); g.lineTo(r*1.5, 0); g.lineTo(0, r); g.lineTo(-r*1.5, 0); g.closePath(); g.fill(); }
+    g.fillStyle = field; g.beginPath(); g.arc(0, 0, Math.min(cw, ch)*.05, 0, 7); g.fill();
+    g.fillStyle = border; for (let i=0;i<8;i++){ g.save(); g.rotate(i*Math.PI/4); g.beginPath(); g.arc(0, Math.min(cw, ch)*.03, 6, 0, 7); g.fill(); g.restore(); }
+    g.restore();
+    for (const [cx, cy] of [[.22,.3],[.78,.3],[.22,.7],[.78,.7]]){ g.fillStyle='rgba(232,180,74,.55)'; g.beginPath(); g.arc(cw*cx, ch*cy, 14, 0, 7); g.fill(); g.strokeStyle='rgba(232,180,74,.35)'; g.lineWidth=3; g.beginPath(); g.arc(cw*cx, ch*cy, 30, 0, 7); g.stroke(); }
+    for (let i=0;i<50000;i++){ g.fillStyle = rnd() < .5 ? `rgba(0,0,0,${.05+rnd()*.08})` : `rgba(255,255,255,${.02+rnd()*.05})`; g.fillRect(rnd()*cw, rnd()*ch, 1 + rnd()*1.6, 1 + rnd()*1.6); }
+  });
+  map.anisotropy = MAXANI;
+  const side = new THREE.MeshStandardMaterial({ color:new THREE.Color(field).multiplyScalar(.7), roughness:1 });
+  const grp = new THREE.Group(); grp.position.set(x, 0, z); grp.rotation.y = rot; world.add(grp);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, .014, d), [side, side, new THREE.MeshStandardMaterial({ map, roughness:1 }), side, side, side]); m.position.y = .007; grp.add(m);
+  const n = Math.floor(d/.035), fr = new THREE.InstancedMesh(new THREE.CylinderGeometry(.005, .004, .1, 5), new THREE.MeshStandardMaterial({ color:0xefe2c2, roughness:1 }), n*2), m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+  for (let i=0;i<n;i++) for (const sx of [-1, 1]){ q.setFromEuler(new THREE.Euler(0, 0, Math.PI/2 + (rnd()-.5)*.25)); m4.compose(new THREE.Vector3(sx*(w/2 + .045), .006, -d/2 + (i + .5)*d/n), q, new THREE.Vector3(1, 1, 1)); fr.setMatrixAt(i*2 + (sx > 0 ? 1 : 0), m4); }
+  grp.add(fr); return grp;
+}
+// a potted plant: a ceramic pot and long leaves fanning out
+function plant(x, z, sc = 1){ const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(sc); world.add(g);
+  const pot = new THREE.Mesh(new THREE.LatheGeometry([[.0,0],[.16,0],[.18,.02],[.21,.34],[.23,.36],[.23,.38],[.2,.38]].map(([r,y]) => new THREE.Vector2(r, y)), 32), cachedMat('pot', () => new THREE.MeshStandardMaterial({ color:0xe9e0cf, roughness:.45 }))); g.add(pot);
+  const soil = new THREE.Mesh(new THREE.CircleGeometry(.2, 24), cachedMat('soil', () => new THREE.MeshStandardMaterial({ color:0x2a1d12, roughness:1 }))); soil.rotation.x = -Math.PI/2; soil.position.y = .35; g.add(soil);
+  const lg = new THREE.ConeGeometry(.05, 1, 6); lg.translate(0, .5, 0);
+  const mats = [0x2f6b35, 0x3f8a42, 0x4f7a2e].map(c => cachedMat('leaf'+c, () => new THREE.MeshStandardMaterial({ color:c, roughness:.7 })));
+  for (let i=0;i<11;i++){ const a = i*2.4, lean = .12 + rnd()*.28, L = .55 + rnd()*.5; const leaf = new THREE.Mesh(lg, mats[i%3]); leaf.scale.set(1, L, .3); leaf.position.set(Math.cos(a)*.05, .34, Math.sin(a)*.05); leaf.rotation.set(Math.sin(a)*lean, a, Math.cos(a)*lean); g.add(leaf); }
+  OBST.push({ x, z, r:.3*sc }); return g; }
+// a trophy shelf under the 100% panel: one gold cup per game finished at 100%
+function trophyShelf(W, t){
+  const cups = [['Marvel’s Spider-Man', '×8'], ['Hollow Knight', ''], ['Celeste', ''], ['Super Mario Galaxy 2', ''], ['Super Mario Odyssey', '']];
+  const g = new THREE.Group(); place(g, W, t, 0, 0);
+  const cupGeo = new THREE.LatheGeometry([[0,0],[.06,.0],[.06,.012],[.02,.02],[.014,.07],[.03,.09],[.075,.13],[.082,.21],[.074,.21],[.066,.14],[.02,.1],[0,.1]].map(([r,y]) => new THREE.Vector2(r, y)), 28);
+  for (const [y, list] of [[1.05, cups.slice(0, 3)], [1.95, cups.slice(3)]]){
+    const shelf = new THREE.Mesh(new THREE.BoxGeometry(2.6, .05, .28), woodMat); shelf.position.set(0, y, .14); g.add(shelf);
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(2.6, .012, .012), brassMat); lip.position.set(0, y + .02, .285); g.add(lip);
+    for (const sx of [-1.1, 1.1]){ const br = new THREE.Mesh(new THREE.BoxGeometry(.03, .16, .22), brassMat); br.position.set(sx, y - .1, .11); g.add(br); }
+    list.forEach(([name, tally], i) => { const x = (i - (list.length - 1)/2)*.8;
+      const base = new THREE.Mesh(new THREE.BoxGeometry(.2, .07, .16), darkMat); base.position.set(x, y + .06, .14); g.add(base);
+      const cup = new THREE.Mesh(cupGeo, trimMat); cup.scale.setScalar(1.6); cup.position.set(x, y + .095, .14); g.add(cup);
+      for (const s2 of [-1, 1]){ const h2 = new THREE.Mesh(new THREE.TorusGeometry(.055, .01, 6, 16, Math.PI), trimMat); h2.position.set(x + s2*.125, y + .36, .14); h2.rotation.z = s2 > 0 ? -Math.PI/2 : Math.PI/2; g.add(h2); }
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(.5, .1), new THREE.MeshBasicMaterial({ map:canvasTex(500, 100, (c,w,h)=>{ c.fillStyle='#c9a24a'; c.fillRect(0,0,w,h); c.fillStyle='#2a1d0a'; c.textAlign='center';
+        let f = 34; c.font = `600 ${f}px Fraunces, Georgia, serif`; while (c.measureText(tr(name)).width > w - 30 && f > 16){ f -= 2; c.font = `600 ${f}px Fraunces, Georgia, serif`; } c.fillText(name, w/2, 44);
+        c.font = '600 24px "JetBrains Mono", monospace'; c.fillText(tally ? '100% · ' + tally : '100%', w/2, 82); }) }));
+      pl.position.set(x, y - .015, .292); g.add(pl); });
+  }
+  return addExhibit(g, { center:onWall(W, t, 1.5, .2), normal:W.n.clone(), w:2.6, h:1.4, room:W.key, dist:2.3, kick:'Completionist', title:'The trophy shelf', cap:'One cup for every game here I’ve finished at 100%. Spider-Man’s says eight, because I did it eight times.' });
+}
+// the board game cabinet: stacked boxes with their names on the spines, decks, deck boxes and cubiletes
+function gameCabinet(W, t){
+  const g = new THREE.Group(); place(g, W, t, 0, 0);
+  const Wd = 3.2, Hc = 2.1, D = .46, carcass = new THREE.MeshStandardMaterial({ color:0x5a381e, roughness:.55 });
+  const back = new THREE.Mesh(new THREE.BoxGeometry(Wd, Hc, .02), new THREE.MeshStandardMaterial({ color:0x3a2414, roughness:.7 })); back.position.set(0, Hc/2, .01); g.add(back);
+  for (const sx of [-Wd/2, 0, Wd/2]){ const p = new THREE.Mesh(new THREE.BoxGeometry(.05, Hc, D), carcass); p.position.set(sx, Hc/2, D/2); g.add(p); }
+  const levels = [.05, .72, 1.39, Hc];
+  for (const y of levels){ const sh = new THREE.Mesh(new THREE.BoxGeometry(Wd + .05, .05, D), carcass); sh.position.set(0, y, D/2); g.add(sh); }
+  const crown = new THREE.Mesh(new THREE.BoxGeometry(Wd + .14, .06, D + .06), carcass); crown.position.set(0, Hc + .05, D/2); g.add(crown);
+  const spineMat = (label, col, fg = '#fff', w = 512, h = 64) => new THREE.MeshStandardMaterial({ roughness:.6, map:canvasTex(w, h, (c,cw,ch)=>{ c.fillStyle = col; c.fillRect(0,0,cw,ch); c.fillStyle='rgba(0,0,0,.18)'; c.fillRect(0, ch-6, cw, 6);
+    if (label){ c.fillStyle = fg; c.textAlign='center'; c.textBaseline='middle'; let f = ch*.56; c.font = `700 ${f}px Fraunces, Georgia, serif`; while (c.measureText(tr(label)).width > cw - 40 && f > 10){ f -= 1; c.font = `700 ${f}px Fraunces, Georgia, serif`; } c.fillText(label, cw/2, ch/2 + 2); } }) });
+  // a stack of lying-down boxes; each [label, colour, width, height, depth]
+  const stack = (x, y0, boxes) => { let y = y0 + .025; for (const [label, col, w, h, d, fg] of boxes){ const sm = label ? spineMat(label, col, fg) : cachedMat('box'+col, () => new THREE.MeshStandardMaterial({ color:new THREE.Color(col), roughness:.6 })), plain = cachedMat('boxd'+col, () => new THREE.MeshStandardMaterial({ color:new THREE.Color(col).multiplyScalar(.85), roughness:.6 }));
+      const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [plain, plain, plain, plain, sm, plain]); b.position.set(x + (rnd()-.5)*.03, y + h/2, D - d/2 - .02); g.add(b); y += h; } };
+  stack(-1.05, levels[0], [['CATAN', '#c8462a', .62, .1, .4], ['La ruta del tesoro', '#e8c24a', .58, .07, .38, '#3a2414'], ['Parchís', '#2f6fd6', .5, .06, .36]]);
+  stack(-.38, levels[0], [['', '#2f6b4a', .46, .08, .36], ['', '#6b2f5a', .44, .06, .34], ['', '#e0d6c0', .42, .07, .32]]);
+  // poker case: aluminium, with a handle
+  { const pc = new THREE.Mesh(new THREE.BoxGeometry(.62, .2, .34), new THREE.MeshStandardMaterial({ color:0xc9ccd1, metalness:.8, roughness:.35 })); pc.position.set(.95, levels[0] + .125, D - .2); g.add(pc);
+    const hd = new THREE.Mesh(new THREE.TorusGeometry(.06, .01, 8, 20, Math.PI), darkMat); hd.position.set(.95, levels[0] + .125, D - .02); hd.rotation.x = Math.PI/2; g.add(hd);
+    const lb = new THREE.Mesh(new THREE.PlaneGeometry(.3, .07), new THREE.MeshBasicMaterial({ transparent:true, map:canvasTex(300, 70, (c,w,h)=>{ c.fillStyle='#1b1b1b'; c.font='700 40px Fraunces, Georgia, serif'; c.textAlign='center'; c.fillText('POKER', w/2, 50); }) })); lb.position.set(.95, levels[0] + .16, D - .029); g.add(lb); }
+  stack(.35, levels[0], [['', '#24305e', .4, .05, .3], ['', '#c0392b', .38, .05, .3]]);
+  // middle shelf: the chess box, Magic deck boxes standing up, two card decks and the cubiletes
+  stack(-1.05, levels[1], [['Chess', '#6b4426', .5, .08, .5], ['', '#3a2a1a', .48, .04, .46]]);
+  [[0x6b1f2a], [0x1f3f6b], [0x2a5a2a], [0x3a3a3a]].forEach(([c], i) => { const b = new THREE.Mesh(new THREE.BoxGeometry(.08, .1, .1), new THREE.MeshStandardMaterial({ color:c, roughness:.45 })); b.position.set(-.38 + i*.1, levels[1] + .075, D - .08); b.rotation.y = (rnd()-.5)*.2; g.add(b); });
+  const mtgL = new THREE.Mesh(new THREE.PlaneGeometry(.36, .06), new THREE.MeshBasicMaterial({ transparent:true, map:canvasTex(360, 60, (c,w,h)=>{ c.fillStyle='#E8B44A'; c.font='600 30px "JetBrains Mono", monospace'; c.textAlign='center'; c.fillText('MAGIC DECKS', w/2, 40); }) })); mtgL.position.set(-.23, levels[1] + .03, D + .001); g.add(mtgL);
+  for (const [x, col] of [[.3, '#b3202f'], [.42, '#1f4fbf']]){ const dk = new THREE.Mesh(new THREE.BoxGeometry(.065, .095, .025), new THREE.MeshStandardMaterial({ color:new THREE.Color(col), roughness:.4 })); dk.position.set(x, levels[1] + .073, D - .06); dk.rotation.x = -.1; g.add(dk); }
+  const leather = new THREE.MeshStandardMaterial({ color:0x5a3a22, roughness:.7 });
+  for (const x of [.85, 1.05]){ const cup = new THREE.Mesh(new THREE.CylinderGeometry(.05, .042, .11, 24), leather); cup.position.set(x, levels[1] + .08, D - .12); g.add(cup); }
+  for (let i=0;i<3;i++){ const d = d6(.026, '#f5f1e8', '#b3202f'); d.position.set(1.25 + i*.04, levels[1] + .038, D - .1 + (i%2)*.04); g.add(d); }
+  // top shelf: more boxes standing up, spines out
+  for (let i=0;i<12;i++){ const col = ['#24305e','#5a2330','#234d3a','#6b4a2b','#3a3a3a','#7a5a1a'][i%6], th = .06 + (i*7%5)*.012, hh = .32 + (i*5%4)*.04;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(th, hh, .3), cachedMat('box'+col, () => new THREE.MeshStandardMaterial({ color:new THREE.Color(col), roughness:.6 }))); b.position.set(-1.45 + i*.105, levels[2] + .025 + hh/2, D - .17); g.add(b); }
+  { const jar = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, .18, 24), glassMat); jar.position.set(.6, levels[2] + .115, D - .2); g.add(jar);
+    for (let i=0;i<14;i++){ const d = d6(.024, ['#f5f1e8','#b3202f','#1f4fbf','#E8B44A'][i%4], i%4 === 0 ? '#1b1b1b' : '#fff'); d.position.set(.6 + (rnd()-.5)*.1, levels[2] + .04 + (i>>2)*.025, D - .2 + (rnd()-.5)*.1); g.add(d); } }
+  OBST.push(...[-1.1, 0, 1.1].map(dx => { const p = onWall(W, t + dx, 0, .45); return { x:p.x, z:p.z, r:.55 }; }));
+  return addExhibit(g, { center:onWall(W, t, 1.1, .3), normal:W.n.clone(), w:Wd, h:Hc, room:W.key, dist:3.0, kick:'Over the board', title:'The game cabinet', cap:'Where everything on the table lives when it’s not on the table: Catan, La ruta del tesoro, Parchís, the chess set, the poker case, the Magic decks and the cubiletes for El mentiroso.' });
+}
+// a chalkboard in a wooden frame, written in chalk
+function chalkboard(W, t, y, kicker, title, lines){
+  const w = 2.6, h = 1.75, g = new THREE.Group(); place(g, W, t, y, 0);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(w + .12, h + .12, .05), woodMat); frame.position.z = .025; g.add(frame);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ roughness:.95, map:canvasTex(1300, 875, (c,cw,ch)=>{
+    c.fillStyle='#1e2b26'; c.fillRect(0,0,cw,ch);
+    for (let i=0;i<40;i++){ c.fillStyle=`rgba(255,255,255,${.015 + rnd()*.03})`; c.beginPath(); c.ellipse(rnd()*cw, rnd()*ch, 80 + rnd()*200, 20 + rnd()*60, rnd()*3, 0, 7); c.fill(); }
+    const chalk = (txt, x, yy, font, col = 'rgba(245,242,230,.9)') => { c.font = font; c.fillStyle = col; c.fillText(txt, x, yy); c.fillStyle='rgba(30,43,38,.35)'; for (let i=0;i<120;i++) c.fillRect(x + rnd()*c.measureText(tr(txt)).width, yy - rnd()*40, 2, 2); };
+    chalk(kicker.toUpperCase(), 70, 100, '600 34px "JetBrains Mono", monospace', 'rgba(232,180,74,.85)');
+    chalk(title, 70, 190, 'italic 600 82px Fraunces, Georgia, serif');
+    c.strokeStyle='rgba(245,242,230,.5)'; c.lineWidth=3; c.beginPath(); c.moveTo(70, 220); c.quadraticCurveTo(300, 210, 560, 224); c.stroke();
+    lines.forEach((ln, i) => chalk(ln, 80, 310 + i*96, '400 48px "Bricolage Grotesque", sans-serif'));
+    for (let i=0;i<5;i++){ const x = 900 + i*60; c.strokeStyle='rgba(245,242,230,.75)'; c.lineWidth=4; c.strokeRect(x, 720, 40, 40); c.fillStyle='rgba(245,242,230,.8)'; c.beginPath(); c.arc(x + 20, 740, 6, 0, 7); c.fill(); } }) }));
+  face.position.z = .052; g.add(face);
+  const tray = new THREE.Mesh(new THREE.BoxGeometry(w, .03, .08), woodMat); tray.position.set(0, -h/2 - .07, .06); g.add(tray);
+  const stick = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .08, 8), paperMat); stick.rotation.z = Math.PI/2; stick.position.set(.6, -h/2 - .045, .07); g.add(stick);
+  return addExhibit(face, { center:onWall(W, t, y, .1), normal:W.n.clone(), w, h, room:W.key, kick:kicker, title, cap:'Everyone shakes their dice under a cubilete. Each bid has to beat the one before it, or you call the last person a liar. Lie well.' });
+}
+
 /* ---------- standees ---------- */
 const standeeArt = {
   lalaland: (g,w,h) => { const s = g.createLinearGradient(0,0,0,h); s.addColorStop(0,'#1b1550'); s.addColorStop(.6,'#5a3a8f'); s.addColorStop(1,'#e79a6b'); g.fillStyle=s; g.fillRect(0,0,w,h);
@@ -867,12 +1036,7 @@ function standee(room, x, z, yaw, { art, title, sub, photo, caption, kick, short
   OBST.push({ x, z, r:.7 });
   addExhibit(grp, { center:new THREE.Vector3(x, 1.25, z), normal:new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)), w:W, h:Hh, room, dist:2.7, kick, title, cap:caption });
 }
-function sectionLabel(W, t, y, text, w=4){
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, .5), new THREE.MeshBasicMaterial({ transparent:true, map:canvasTex(w*256, 128, (g,cw,ch)=>{ g.textAlign='center';
-    g.fillStyle='#E8B44A'; g.font='600 46px "JetBrains Mono", monospace'; g.fillText(text.toUpperCase(), cw/2, 80);
-    g.fillRect(cw/2 - 180 - g.measureText(text).width*0, 98, 0, 0); }) }));
-  place(m, W, t, y, .02);
-}
+
 
 /* =========================================================
    ROOM 3 · SCREEN & STAGE
@@ -888,21 +1052,23 @@ const MUSIC_TEXT = 'Fast video game soundtracks when I study, musicals like Hami
   const N = wf('screen','N'), S = wf('screen','S'), Wl = wf('screen','W'), E = wf('screen','E');
   infoStand('screen', doorOf('me','screen'), -1, { kicker:'Me · Room 3', title:'Screen & stage', body:'Movies on the biggest screen I can find, musicals, concerts, and a listening corner with my playlists.' }, DW/2 + .65);
   // south wall: the screen (La La Land) on the right, the stage on the left
-  sectionLabel(S, 3.4, 3.95, 'Screen'); sectionLabel(S, 12.4, 3.95, 'Stage', 6);
-  hang(S, 1.6, 2.25, { src:'ex/griffith', w:2.2, depth:.14, kick:'Screen · La La Land', title:'Griffith Observatory', cap:'When my brother and I went to LA, I basically begged to go here, just because of the La La Land scenes.' });
-  hang(S, 4.0, 2.25, { src:'ex/griffith-hollywood', w:2.2, depth:.14, kick:'Screen · La La Land', title:'Golden hour at Griffith', cap:'Same evening, looking out at the Hollywood sign. Worth every minute of begging.' });
+  wallSign(S, 3.3, 4.2, 'Screen', 'La La Land and Spider-Man', 4.4); wallSign(S, 13.9, 4.2, 'Stage', 'Hamilton and Olivia Rodrigo', 6.0);
+  block(S, 3.3, [2.3], [[
+    { src:'ex/griffith', w:2.0, depth:.14, kick:'Screen · La La Land', how:'Pixel', title:'Griffith Observatory', cap:'When my brother and I went to LA, I basically begged to go here, just because of the La La Land scenes.', short:'In LA with my brother. I basically begged to come here, just because of La La Land.' },
+    { src:'ex/griffith-hollywood', w:2.0, depth:.14, kick:'Screen · La La Land', how:'Pixel', title:'Golden hour at Griffith', cap:'Same evening, looking out at the Hollywood sign. Worth every minute of begging.' } ]], .45);
   standee('screen', -6.25, 33.5, Math.PI, { art:'lalaland', title:'La La Land', sub:'10th anniversary · Dolby Cinema', photo:'ex/lalaland-dolby', kick:'Screen', caption:'I went to the 10th anniversary re-release just to see it in Dolby. Worth it.' });
-  hang(S, 7.9, 2.25, { src:'ex/hamilton-poster', h:2.0, depth:.1, kick:'Stage', title:'Hamilton', cap:'The poster from the show.' });
-  hang(S, 10.2, 2.25, { src:'ex/hamilton-bows', w:2.3, depth:.14, kick:'Stage', title:'Curtain call', cap:'The whole cast bowing at the end of Hamilton.' });
+  block(S, 13.9, [2.3], [[
+    { src:'ex/hamilton-poster', h:1.9, depth:.1, kick:'Stage', how:'Pixel', title:'Hamilton', cap:'The poster from the show.' },
+    { src:'ex/hamilton-bows', w:2.0, depth:.14, kick:'Stage', how:'Pixel', title:'Curtain call', cap:'The whole cast bowing at the end of Hamilton.' },
+    { src:'ex/guts-stage', w:2.0, depth:.12, kick:'Stage', how:'Pixel', title:'GUTS', cap:'The stage before the show started.' },
+    { src:'ex/glasses-selfie', h:1.9, depth:.1, kick:'Stage', how:'Pixel', title:'Concert ready', cap:'Trying on the handmade glasses before the show.' } ]], .35);
   standee('screen', -12.3, 33.5, Math.PI, { art:'hamilton', title:'Hamilton', sub:'West Herr Auditorium Theatre', photo:'ex/hamilton-playbill', kick:'Stage', caption:'Hamilton live in Rochester, after years of listening to the cast album.' });
-  hang(S, 14.4, 2.25, { src:'ex/guts-stage', w:2.3, depth:.12, kick:'Stage', title:'GUTS', cap:'The stage before the show started.' });
-  hang(S, 16.5, 2.25, { src:'ex/glasses-selfie', h:2.0, depth:.1, kick:'Stage', title:'Concert ready', cap:'Trying on the handmade glasses before the show.' });
   standee('screen', -18.45, 33.5, Math.PI*.9, { art:'guts', title:'GUTS tour', sub:'Olivia Rodrigo · live', photo:'ex/guts-selfie', kick:'Stage', caption:'Glitter on, handmade glasses on, screaming every word.' });
   // west wall (straight ahead from the Play door): Spider-Man, the listening corner, music
-  hang(Wl, 3.4, 2.25, { src:'ex/spidey-popcorn', w:2.3, depth:.16, kick:'Screen', title:'Priorities', cap:'The Spider-Man popcorn bucket. Opening night needed it.' });
+  hang(Wl, 3.1, 2.25, { src:'ex/spidey-popcorn', w:2.2, depth:.16, kick:'Screen', how:'Pixel', title:'Priorities', cap:'The Spider-Man popcorn bucket. Opening night needed it.' });
   standee('screen', -18.4, 29.6, Math.PI/2, { art:'spidey', title:'Spider-Man', sub:'Opening night · VOSE', photo:'ex/spidey-booth', kick:'Screen',
     caption:'Months before we started dating, my girlfriend and I agreed to watch “the next Spider-Man movie” together: an excuse to keep seeing each other, whatever happened. Three years together later, we saw it on opening night, in VOSE.', short:'A promise made before we were even dating. Kept, three years later.' });
-  sectionLabel(Wl, 9.2, 3.95, 'Listening corner', 5);
+  wallSign(Wl, 9.2, 4.1, 'Listening corner', 'Three playlists. Click one to play it', 4.2);
   PLAYLISTS.forEach((p, i) => {
     const sl = canvasTex(512, 512, (g,w,h)=>{ const s = g.createLinearGradient(0,0,w,h); s.addColorStop(0,p.c[0]); s.addColorStop(1,p.c[1]); g.fillStyle=s; g.fillRect(0,0,w,h);
       g.globalAlpha=.25; g.strokeStyle='#fff'; g.lineWidth=3;
@@ -1056,7 +1222,7 @@ function drawTV(){
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(tw, th), new THREE.MeshBasicMaterial({ map:tvTex, toneMapped:false })); scr.position.z = .016; tv.add(scr);
   const led = new THREE.Mesh(new THREE.PlaneGeometry(.03, .008), new THREE.MeshBasicMaterial({ color:0xff4040 })); led.position.set(tw/2 - .1, -th/2 - .015, .016); tv.add(led);
   place(tv, E, 7, 2.1, .06);
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(tw + 1.4, th + 1.2), new THREE.MeshBasicMaterial({ color:0x5a7cff, transparent:true, opacity:.08, depthWrite:false, blending:THREE.AdditiveBlending })); place(glow, E, 7, 2.1, .02);
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(tw + 1.8, th + 1.6), new THREE.MeshBasicMaterial({ map:softGlow, color:0x5a7cff, transparent:true, opacity:.35, depthWrite:false, blending:THREE.AdditiveBlending })); place(glow, E, 7, 2.1, .02);
   // TV cabinet with doors, a console and two controllers
   const cab = new THREE.Group(); place(cab, E, 7, 0, .3);
   const cb = new THREE.Mesh(new THREE.BoxGeometry(2.6, .5, .5), woodMat); cb.position.y = .25; cab.add(cb); blockers.push(cb);
@@ -1072,13 +1238,39 @@ function drawTV(){
   pad(-.4, .3); pad(-.1, -.2);
   OBST.push({ x:19.4, z:26.8, r:.6 }, { x:19.4, z:28, r:.6 }, { x:19.4, z:29.2, r:.6 });
   addExhibit(scr, { center:onWall(E, 7, 2.1, .1), normal:E.n.clone(), w:tw, h:th, room:'play', kick:'The game shelf', title:'Pick a game', cap:'Click to open the menu. Every game here is one I’ve 100%’d or sunk way too many hours into.', action:openG, onVisit:() => openGames() });
-  // a rug and a beanbag in front of the TV
-  const rug = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.4), new THREE.MeshStandardMaterial({ roughness:1, map:canvasTex(512, 384, (g,w,h)=>{ g.fillStyle='#24305e'; g.fillRect(0,0,w,h);
-    g.strokeStyle='#E8B44A'; g.lineWidth=8; g.strokeRect(20,20,w-40,h-40); g.lineWidth=3; g.strokeRect(40,40,w-80,h-80);
-    g.fillStyle='rgba(232,180,74,.5)'; for (let i=0;i<5;i++){ g.beginPath(); g.arc(w/2, h/2, 30 + i*24, 0, 7); g.lineWidth=2; g.strokeStyle='rgba(232,180,74,.35)'; g.stroke(); } }) }));
-  rug.rotation.x = -Math.PI/2; rug.rotation.z = Math.PI/2; rug.position.set(17.4, .006, 28); world.add(rug);
-  const bean = new THREE.Mesh(new THREE.SphereGeometry(.45, 24, 16), new THREE.MeshStandardMaterial({ color:0xc8402e, roughness:.9 })); bean.scale.set(1, .6, 1); bean.position.set(16.8, .27, 26.3); world.add(bean);
-  OBST.push({ x:16.8, z:26.3, r:.5 });
+  // the lounge in front of the TV: a proper rug, a sofa, a beanbag, a coffee table and a floor lamp
+  rug(16.0, 28.0, 4.6, 3.4, Math.PI/2, { field:'#22306a', border:'#E8B44A', inner:'#8a2f45' });
+  { const sofa = new THREE.Group(); sofa.position.set(13.5, 0, 28); sofa.rotation.y = Math.PI/2; world.add(sofa);
+    const fab = new THREE.MeshStandardMaterial({ color:0x3a4a7a, roughness:.95 }), fabD = new THREE.MeshStandardMaterial({ color:0x2e3c66, roughness:.95 });
+    const base = softBox(2.5, .42, .95, .06, fabD); base.position.set(0, .25, 0); sofa.add(base);
+    const back = softBox(2.5, .62, .24, .09, fab); back.position.set(0, .72, -.38); back.rotation.x = -.12; sofa.add(back);
+    for (const sx of [-1.18, 1.18]){ const arm = softBox(.22, .58, .95, .08, fab); arm.position.set(sx, .5, 0); sofa.add(arm); }
+    for (const sx of [-.55, .55]){ const c = softBox(1.08, .17, .74, .07, fab); c.position.set(sx, .54, .07); sofa.add(c);
+      const bc = softBox(1.04, .5, .16, .07, fab); bc.position.set(sx, .86, -.24); bc.rotation.x = -.15; sofa.add(bc); }
+    const pil = softBox(.4, .36, .12, .06, new THREE.MeshStandardMaterial({ color:0xE8B44A, roughness:.9 })); pil.position.set(-.95, .76, -.1); pil.rotation.set(-.2, .3, .15); sofa.add(pil);
+    for (const sx of [-1.15, 1.15]) for (const sz of [-.38, .38]){ const f = new THREE.Mesh(new THREE.CylinderGeometry(.025, .02, .05, 10), darkMat); f.position.set(sx, .025, sz); sofa.add(f); }
+    OBST.push({ x:13.5, z:27.2, r:.75 }, { x:13.5, z:28.8, r:.75 }); }
+  { // beanbag: a soft pear shape with a dent where you sit
+    const pts = []; for (let i=0;i<=24;i++){ const t = i/24, r = .46*Math.sin(Math.PI*Math.min(1, .15 + t*.9)) * (1 - .3*t) + .03, y = t*.78; pts.push(new THREE.Vector2(Math.max(.001, r), y)); }
+    const geo = new THREE.LatheGeometry(pts, 40), pa = geo.attributes.position, v = new THREE.Vector3();
+    for (let i=0;i<pa.count;i++){ v.fromBufferAttribute(pa, i); const a = Math.atan2(v.z, v.x); v.x *= 1 + .05*Math.sin(a*5 + v.y*9); v.z *= 1 + .05*Math.sin(a*5 + v.y*9);
+      if (v.y > .55){ const d = Math.hypot(v.x + .05, v.z); v.y -= Math.max(0, .14 - d*.5)*.8; } pa.setXYZ(i, v.x, v.y, v.z); }
+    geo.computeVertexNormals();
+    const bean = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color:0xc8402e, roughness:.8 })); bean.position.set(15.0, 0, 25.4); bean.rotation.y = .6; world.add(bean);
+    OBST.push({ x:15.0, z:25.4, r:.55 }); }
+  { const ct = new THREE.Group(); ct.position.set(16.0, 0, 28); world.add(ct);
+    const top = softBox(.7, .05, 1.3, .02, woodMat); top.position.y = .42; ct.add(top);
+    for (const sx of [-.28, .28]) for (const sz of [-.55, .55]){ const l = new THREE.Mesh(new THREE.CylinderGeometry(.022, .018, .4, 10), darkMat); l.position.set(sx, .2, sz); ct.add(l); }
+    const remote = new THREE.Mesh(new THREE.BoxGeometry(.05, .02, .17), darkMat); remote.position.set(.12, .455, -.3); remote.rotation.y = .3; ct.add(remote);
+    const mug = new THREE.Mesh(new THREE.CylinderGeometry(.04, .036, .09, 20), new THREE.MeshStandardMaterial({ color:0xefe8d8, roughness:.4 })); mug.position.set(-.15, .49, .32); ct.add(mug);
+    OBST.push({ x:16.0, z:28, r:.65 }); }
+  { const fl = new THREE.Group(); fl.position.set(13.4, 0, 30.1); world.add(fl);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(.18, .2, .04, 24), brassMat); base.position.y = .02; fl.add(base);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, 1.6, 10), brassMat); pole.position.y = .82; fl.add(pole);
+    const shade = new THREE.Mesh(new THREE.CylinderGeometry(.17, .24, .28, 32, 1, true), new THREE.MeshStandardMaterial({ color:0xf2e6cc, roughness:.9, side:THREE.DoubleSide, emissive:0xffe2b0, emissiveIntensity:.5 })); shade.position.y = 1.72; fl.add(shade);
+    const glowL = new THREE.Mesh(new THREE.CircleGeometry(1.0, 32), new THREE.MeshBasicMaterial({ color:0xffd9a0, transparent:true, opacity:.06, depthWrite:false, blending:THREE.AdditiveBlending })); glowL.rotation.x = -Math.PI/2; glowL.position.y = .012; fl.add(glowL);
+    OBST.push({ x:13.4, z:30.1, r:.3 }); }
+  plant(19.3, 34.3, 1.1); plant(.8, 21.8, 1.0); plant(.8, 34.2, .9);
   // two bookcases with the games face-out, like a store shelf
   const shelfAt = (t, games) => {
     const sh = new THREE.Group(); place(sh, E, t, 0, .2);
@@ -1104,13 +1296,18 @@ function drawTV(){
     const p = onWall(E, t, 0, .4); OBST.push({ x:p.x, z:p.z, r:.75 });
   };
   shelfAt(3.0, [0,1,2,3]); shelfAt(11.0, [4,5,6,7]);
-  // north wall between the doors, and the south wall
-  panel(N, 8, 2.3, 3.2, 1.9, { kicker:'Over the board', title:'Game night', body:'The games we play at home, with family and friends. Click anything on the table.' });
-  panel(S, 6, 2.3, 3.0, 1.9, { kicker:'Completionist', title:'100%, every time', body:'Marvel’s Spider-Man eight times, Hollow Knight, Celeste, and most 3D Marios since Galaxy. If there’s a secret, I’m finding it.' });
-  panel(S, 14, 2.3, 3.0, 1.9, { kicker:'House rules', title:'El mentiroso', body:'Everyone shakes their dice under a cubilete. Each bid has to beat the one before it, or you call the last person a liar. Lie well.' });
+  // north wall between the doors: what the table is
+  panel(N, 7.5, 2.5, 3.0, 1.7, { kicker:'Over the board', title:'Game night', body:'The games we play at home, with family and friends. Click anything on the table.' });
+  // south wall, by the TV: the 100% panel and a trophy shelf under it
+  panel(S, 4.6, 3.55, 3.2, 1.45, { kicker:'Completionist', title:'100%, every time', body:'Marvel’s Spider-Man eight times, Hollow Knight, Celeste, and most 3D Marios since Galaxy. If there’s a secret, I’m finding it.' });
+  trophyShelf(S, 4.6);
+  // south wall, behind the table: the board game cabinet
+  gameCabinet(S, 13.0);
+  // west wall, left of the door: the El mentiroso rules on a chalkboard
+  chalkboard(Wl, 3.4, 2.1, 'House rules', 'El mentiroso', ['Everyone shakes their dice under a cubilete.', 'Each bid has to beat the one before it,', 'or you call the last person a liar.', 'Whoever’s caught loses a die.', 'Lie well.']);
 }
 { // the tabletop
-  const tx = 9.0, tz = 31.0, top = .76;
+  const tx = 7.0, tz = 28.6, top = .76;
   const tbl = new THREE.Group(); tbl.position.set(tx, 0, tz); world.add(tbl);
   const slab = new THREE.Mesh(new THREE.BoxGeometry(5.2, .07, 2.4), woodMat); slab.position.y = top - .035; tbl.add(slab); blockers.push(slab);
   const edge = new THREE.Mesh(new THREE.BoxGeometry(5.24, .02, 2.44), new THREE.MeshStandardMaterial({ color:0x4a2e18 })); edge.position.y = top - .075; tbl.add(edge);
@@ -1122,7 +1319,7 @@ function drawTV(){
     const back = new THREE.Mesh(new THREE.BoxGeometry(.48, .55, .04), woodMat); back.position.set(0, .74, -.21); ch.add(back);
     for (const lx of [-.2,.2]) for (const lz of [-.18,.18]){ const l = new THREE.Mesh(new THREE.BoxGeometry(.04,.46,.04), woodMat); l.position.set(lx,.23,lz); ch.add(l); } }
   for (const dx of [-1.9, -.65, .65, 1.9]) OBST.push({ x:tx + dx, z:tz, r:1.35 });
-  const pool = new THREE.Mesh(new THREE.CircleGeometry(2.4, 40), new THREE.MeshBasicMaterial({ color:0xffd9a0, transparent:true, opacity:.07, depthWrite:false, blending:THREE.AdditiveBlending })); pool.rotation.x = -Math.PI/2; pool.position.set(tx, top + .01, tz); world.add(pool);
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(5.0, 2.3), new THREE.MeshBasicMaterial({ map:softGlow, color:0xffd9a0, transparent:true, opacity:.22, depthWrite:false, blending:THREE.AdditiveBlending })); pool.rotation.x = -Math.PI/2; pool.position.set(tx, top + .01, tz); world.add(pool);
   const shade = new THREE.Mesh(new THREE.ConeGeometry(.45, .3, 32, 1, true), new THREE.MeshStandardMaterial({ color:0x1b3a2a, side:THREE.DoubleSide, roughness:.6 })); shade.position.set(tx, 2.75, tz); world.add(shade);
   const cord = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, H - 2.9, 6), darkMat); cord.position.set(tx, 2.9 + (H-2.9)/2, tz); world.add(cord);
   const Y = top + .006, add = (o, x, z, y=Y) => { o.position.set(x, y, z); tbl.add(o); return o; };
@@ -1171,34 +1368,41 @@ function drawTV(){
   const shells = seeds(45, .12, Y + .002, shellMat, [.006,.0012,.011]); shells.position.set(1.62, 0, .45); tbl.add(shells);
   item(par, 1.85, -.3, 'Parchís', 'Always with my grandparents, with a bowl of pipas in the middle. They don’t go easy on me.');
   addExhibit(pb, { center:new THREE.Vector3(tx + 1.95, top + .05, tz + .38), normal:new THREE.Vector3(0,0,-1), w:.5, h:.3, room:'play', dist:1.8, kick:'Over the board', title:'Pipas', cap:'Non-negotiable at the Parchís table. The shell pile tells you how long the game has been going.' });
-  // Dungeons & Dragons: DM screen (art facing the players), notes and the DM's notebook behind it, numbered dice in front
-  const dnd = new THREE.Group(); add(dnd, .65, .2);
-  const scrArt = canvasTex(512, 400, (g,w,h)=>{ g.fillStyle='#5a1420'; g.fillRect(0,0,w,h); g.strokeStyle='#E8B44A'; g.lineWidth=8; g.strokeRect(14,14,w-28,h-28);
-    g.strokeStyle='rgba(232,180,74,.5)'; g.lineWidth=3; g.beginPath(); g.moveTo(w/2,60); g.lineTo(w/2+70,140); g.lineTo(w/2,220); g.lineTo(w/2-70,140); g.closePath(); g.stroke();
-    g.fillStyle='#E8B44A'; g.textAlign='center'; g.font='600 60px Fraunces, Georgia, serif'; g.fillText('DM', w/2, 162); g.font='600 22px "JetBrains Mono", monospace'; g.fillText('NO PEEKING', w/2, 300); });
-  const scrIn = canvasTex(512, 400, (g,w,h)=>{ g.fillStyle='#efe4cc'; g.fillRect(0,0,w,h); g.fillStyle='#5a1420'; g.fillRect(0,0,w,40); g.fillStyle='#333';
-    for (let r=0;r<12;r++){ g.fillRect(24, 64 + r*27, 180 + (r*53)%200, 6); } });
-  const screenMatOut = new THREE.MeshStandardMaterial({ map:scrArt, roughness:.6 }), screenMatIn = new THREE.MeshStandardMaterial({ map:scrIn, roughness:.8 }), screenEdge = new THREE.MeshStandardMaterial({ color:0x3a0d14 });
-  [-1,0,1].forEach(i => { const p = new THREE.Mesh(new THREE.BoxGeometry(.3, .26, .008), [screenEdge,screenEdge,screenEdge,screenEdge,screenMatIn,screenMatOut]);
-    p.position.set(i*.285, .13, i === 0 ? -.02 : .03); p.rotation.y = i*.35; dnd.add(p); });
-  // the DM's side: a notebook, loose notes and a pencil
-  const book = flat([.22,.29], (g,w,h)=>{ g.fillStyle='#3b2416'; g.fillRect(0,0,w,h); g.strokeStyle='#c9a24a'; g.lineWidth=10; g.strokeRect(30,30,w-60,h-60);
-    g.fillStyle='#e8d6a0'; g.textAlign='center'; g.font='600 92px Fraunces, Georgia, serif'; g.fillText('Campaign', w/2, h*.42); g.fillText('notes', w/2, h*.42 + 110); g.font='italic 52px Fraunces, Georgia, serif'; g.fillText('Valencia', w/2, h*.7); }, .03);
-  book.position.set(-.18, .015, .3); book.rotation.y = .15; dnd.add(book);
-  for (let i=0;i<3;i++){ const note = flat([.15,.2], (g,w,h)=>{ g.fillStyle = i===1 ? '#fff4b8' : '#f7f3e8'; g.fillRect(0,0,w,h); g.fillStyle='#4a4a6a'; for (let r=0;r<11;r++) g.fillRect(70, 110 + r*110, 300 + ((r*97+i*31)%480), 14); }, .002);
-    note.position.set(.15 + i*.1, .002 + i*.002, .32 + (i%2)*.03); note.rotation.y = (rnd()-.5)*.6; dnd.add(note); }
-  const pencil = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, .17, 8), new THREE.MeshStandardMaterial({ color:0xf0b429 })); pencil.rotation.z = Math.PI/2; pencil.rotation.y = .5; pencil.position.set(.25, .006, .2); dnd.add(pencil);
-  // the players' side: numbered dice and my character sheet
-  const dm = 0x6b2cc9; const dice = [[new THREE.IcosahedronGeometry(.028), -.2, -.2, .028], [new THREE.DodecahedronGeometry(.024), -.09, -.25, .024], [new THREE.OctahedronGeometry(.022), .03, -.2, .022], [new THREE.TetrahedronGeometry(.026), .26, -.18, .026]];
-  for (const [geo, x, z, r] of dice){ const d = polyDie(geo, dm, r); d.position.set(x, .026, z); dnd.add(d); }
-  const dd6 = d6(.03, '#6b2cc9', '#fff4d6'); dd6.position.set(.15, .015, -.25); dnd.add(dd6);
-  const sheet = flat([.21,.297], (g,w,h)=>{ g.fillStyle='#f5f1e6'; g.fillRect(0,0,w,h); g.fillStyle='#222'; g.font='600 58px Fraunces, Georgia, serif'; g.fillText('Finnan', 60, 120);
-    g.font='italic 40px Fraunces, Georgia, serif'; g.fillText('“Cuentista” Tealeaf', 60, 180); g.font='30px "JetBrains Mono", monospace'; g.fillText('BARD / ROGUE', 60, 240);
-    const st = ['STR','DEX','CON','INT','WIS','CHA'], vals = [10,16,12,13,11,17];
-    st.forEach((s,i) => { const x = 60 + (i%3)*230, y = 300 + Math.floor(i/3)*170; g.strokeStyle='#444'; g.lineWidth=4; g.strokeRect(x, y, 200, 140); g.font='26px "JetBrains Mono", monospace'; g.fillText(s, x+20, y+40); g.font='600 64px Fraunces, Georgia, serif'; g.fillText(String(vals[i]), x+60, y+115); });
-    g.fillStyle='#bbb'; for (let y=680;y<h-60;y+=46) g.fillRect(60, y, w-120, 3); }, .002);
-  sheet.position.set(-.5, .0, -.32); sheet.rotation.y = .25; dnd.add(sheet);
-  item(dnd, .65, .2, 'Dungeons & Dragons', 'A campaign with friends in Valencia. I play Finnan “Cuentista” Tealeaf, a bard/rogue. The DM screen is there so nobody sees what’s coming.');
+  // chess: a game in the middle, a few pieces already taken
+  const chess = new THREE.Group(); add(chess, .72, .16);
+  const board = flat([.4,.4], (g,w,h)=>{ g.fillStyle='#5a3a22'; g.fillRect(0,0,w,h); const m = w*.06, c = (w-2*m)/8;
+    for (let i=0;i<8;i++) for (let j=0;j<8;j++){ g.fillStyle = (i+j)%2 ? '#6b4426' : '#e9d9b5'; g.fillRect(m + i*c, m + j*c, c, c); }
+    g.strokeStyle='#c9a24a'; g.lineWidth=4; g.strokeRect(m-3, m-3, w-2*m+6, h-2*m+6); }, .03);
+  chess.add(board);
+  const prof = { p:[[.42,0],[.42,.08],[.3,.14],[.18,.3],[.14,.5],[.26,.56],[.12,.62],[.2,.8],[.12,.96],[0,1]], r:[[.45,0],[.45,.1],[.32,.16],[.28,.6],[.38,.66],[.38,.92],[.28,.92],[.28,.84],[0,.84]],
+    b:[[.44,0],[.44,.08],[.3,.15],[.18,.5],[.3,.56],[.14,.62],[.24,.82],[.08,1.0],[.1,1.04],[0,1.08]], q:[[.46,0],[.46,.09],[.32,.15],[.18,.62],[.34,.7],[.16,.76],[.3,.98],[.12,1.02],[0,1.06]],
+    k:[[.46,0],[.46,.09],[.32,.15],[.2,.66],[.36,.74],[.18,.8],[.3,1.0],[.06,1.04],[.06,1.18],[0,1.18]], n:[[.44,0],[.44,.08],[.3,.15],[.26,.3],[0,.3]] };
+  const pieceGeo = {}; for (const k in prof) pieceGeo[k] = new THREE.LatheGeometry(prof[k].map(([r,y]) => new THREE.Vector2(r*.022, y*.05)), 20);
+  const whiteM = new THREE.MeshStandardMaterial({ color:0xf3ead6, roughness:.35 }), blackM = new THREE.MeshStandardMaterial({ color:0x1d1a18, roughness:.3 });
+  const sq = (f, r) => [-.17 + (f + .5)*.0425, .17 - (r + .5)*.0425];
+  const knight = (m) => { const g = new THREE.Group(); g.add(new THREE.Mesh(pieceGeo.n, m)); const hd = new THREE.Mesh(new THREE.BoxGeometry(.016, .032, .026), m); hd.position.set(0, .03, .002); hd.rotation.x = -.35; g.add(hd);
+    const sn = new THREE.Mesh(new THREE.BoxGeometry(.014, .012, .02), m); sn.position.set(0, .04, .016); g.add(sn); return g; };
+  const placeP = (type, white, f, r) => { const m = white ? whiteM : blackM, o = type === 'n' ? knight(m) : new THREE.Mesh(pieceGeo[type], m); const [x, z] = sq(f, r); o.position.set(x, .015, z); if (type === 'n') o.rotation.y = white ? Math.PI : 0; chess.add(o); };
+  [['r',0,0],['k',6,0],['r',5,0],['q',3,0],['b',2,3],['n',5,2]].forEach(([t,f,r]) => placeP(t, true, f, r));
+  for (const [f, r] of [[0,1],[1,1],[2,1],[4,3],[5,1],[6,1],[7,1]]) placeP('p', true, f, r);
+  [['r',0,7],['k',6,7],['r',5,7],['q',4,6],['b',2,7],['n',2,5],['b',6,6]].forEach(([t,f,r]) => placeP(t, false, f, r));
+  for (const [f, r] of [[0,6],[1,6],[2,6],[3,5],[4,4],[5,6],[6,5],[7,6]]) placeP('p', false, f, r);
+  [['p',true],['n',false],['p',false]].forEach(([t, w], i) => { const m = w ? whiteM : blackM, o = t === 'n' ? knight(m) : new THREE.Mesh(pieceGeo[t], m); o.position.set(.26 + i*.035, 0, -.12 + i*.03); if (i === 2){ o.rotation.z = Math.PI/2; o.position.y = .01; } chess.add(o); });
+  item(chess, .72, .16, 'Chess', 'A game in the middle. I’m white, and I’m pretending I planned this.');
+  // Magic: The Gathering: two decks in their boxes and a few cards in play
+  const mtg = new THREE.Group(); add(mtg, 1.25, .62);
+  const cardArt = (hue, k) => canvasTex(126, 176, (g,w,h)=>{ g.fillStyle='#14110e'; g.fillRect(0,0,w,h); g.fillStyle=`hsl(${hue},45%,62%)`; g.fillRect(6,6,w-12,h-12);
+    g.fillStyle='rgba(0,0,0,.25)'; g.fillRect(12,14,w-24,14); const s = g.createLinearGradient(0,34,0,104); s.addColorStop(0,`hsl(${hue+40},60%,70%)`); s.addColorStop(1,`hsl(${hue-30},50%,30%)`); g.fillStyle=s; g.fillRect(12,34,w-24,70);
+    g.fillStyle='rgba(255,255,255,.5)'; g.beginPath(); g.arc(30 + k*13 % 60, 70, 12, 0, 7); g.fill(); g.fillStyle='#f4ecd8'; g.fillRect(12,110,w-24,54); g.fillStyle='rgba(0,0,0,.35)'; for (let r=0;r<4;r++) g.fillRect(18, 118 + r*11, w-36 - (r*17)%30, 3); });
+  const cardBack = canvasTex(126, 176, (g,w,h)=>{ g.fillStyle='#3a2414'; g.fillRect(0,0,w,h); g.strokeStyle='#8a5a2a'; g.lineWidth=6; g.strokeRect(6,6,w-12,h-12); g.fillStyle='#5a3a22'; g.beginPath(); g.ellipse(w/2,h/2,38,58,0,0,7); g.fill(); });
+  const cm = (map) => new THREE.MeshBasicMaterial({ map });
+  [[30, -.08, -.1, .0], [210, .0, -.1, .05], [120, .08, -.1, -.04], [0, -.04, .02, 1.57], [280, .06, .03, .0]].forEach(([hue, x, z, ry], i) => { const c = new THREE.Mesh(new THREE.BoxGeometry(.063,.0015,.088), [paperMat,paperMat,cm(cardArt(hue, i)),paperMat,paperMat,paperMat]); c.position.set(x, .001 + i*.0005, z); c.rotation.y = ry; mtg.add(c); });
+  for (const [x, col, lbl] of [[-.2, 0x6b1f2a, 'MTG'], [.2, 0x1f3f6b, 'MTG']]){ const deck = new THREE.Mesh(new THREE.BoxGeometry(.068,.04,.092), [paperMat,paperMat,cm(cardBack),paperMat,paperMat,paperMat]); deck.position.set(x, .02, .1); mtg.add(deck);
+    const dbox = new THREE.Mesh(new THREE.BoxGeometry(.075,.085,.1), new THREE.MeshStandardMaterial({ color:col, roughness:.5 })); dbox.position.set(x, .043, -.06 + (x > 0 ? .0 : .02)); dbox.rotation.y = x > 0 ? .3 : -.2; mtg.add(dbox);
+    const lab = new THREE.Mesh(new THREE.PlaneGeometry(.06, .02), new THREE.MeshBasicMaterial({ transparent:true, map:canvasTex(240, 80, (g,w,h)=>{ g.fillStyle='#E8B44A'; g.font='700 50px Fraunces, Georgia, serif'; g.textAlign='center'; g.fillText(lbl, w/2, 58); }) }));
+    lab.position.set(0, .015, .0505); dbox.add(lab); }
+  const life = new THREE.Mesh(new THREE.IcosahedronGeometry(.02), new THREE.MeshStandardMaterial({ color:0x2a7a3a, roughness:.3 })); life.position.set(-.1, .02, .16); mtg.add(life);
+  item(mtg, 1.25, .62, 'Magic: The Gathering', 'Two decks out and a game in progress. Someone is about to play the card that ruins everyone’s plans.');
   // Poker, with friends
   const pk = new THREE.Group(); add(pk, -.75, -.72);
   const chipC = [0xc0392b, 0x1f4fbf, 0x111111, 0xf2f2f2, 0x27ae60];
@@ -1239,10 +1443,6 @@ function drawTV(){
   infoStand('exp', doorOf('lobby','exp'), 1, { kicker:'Wing II', title:'Experience', body:'Left wall: where I studied. Straight ahead: where I’ve worked, with the gear I worked with. Right wall: the groups I’ve led and what I bring.' });
 
   /* ---------- shared pieces for this room ---------- */
-  // big gold section title painted on the wall, with a thin rule under it
-  const wallTitle = (W, t, y, label, w) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, .5), new THREE.MeshBasicMaterial({ transparent:true, depthWrite:false, map:canvasTex(Math.round(w*200), 100, (g,cw,ch)=>{
-      g.textAlign='center'; g.fillStyle='#E8B44A'; g.font='600 46px "JetBrains Mono", monospace'; g.fillText(label.split('').join(String.fromCharCode(8202)), cw/2, 56);
-      const tw = Math.min(cw*.9, g.measureText(label).width*1.25 + 120); g.fillRect((cw-tw)/2, 80, tw, 3); }) })); place(m, W, t, y, .02); };
   // little white line drawings for the card headers
   const ART = {
     shield(g,x,y,w,h){ const cx = x+w/2, s = h*.95; g.beginPath(); g.moveTo(cx-s*.38,y); g.lineTo(cx+s*.38,y); g.lineTo(cx+s*.38,y+s*.5); g.quadraticCurveTo(cx+s*.36,y+s*.85,cx,y+s); g.quadraticCurveTo(cx-s*.36,y+s*.85,cx-s*.38,y+s*.5); g.closePath(); g.stroke();
@@ -1309,21 +1509,21 @@ function drawTV(){
   }
 
   /* ---------- north wall: where I studied ---------- */
-  wallTitle(N, 8, 5.0, 'WHERE I STUDIED', 8);
-  hang(N, 3.1, 3.2, { src:'ex/ur-meliora', w:2.5, h:2.5/1.328, depth:0, kick:'University of Rochester', title:'Meliora', cap:'The Meliora letters in front of Rush Rhees Library, at sunset. “Ever better” is the university’s motto.' });
-  hang(N, 5.75, 3.2, { src:'ex/ur-snow', w:1.4, h:1.4/.753, depth:0, kick:'University of Rochester', title:'First real snow', cap:'A Rochester winter, for someone from Valencia. The banners get it worst.' });
+  wallSign(N, 8, 5.05, 'Where I studied', '', 6);
+  hang(N, 2.55, 3.2, { src:'ex/ur-meliora', w:2.4, h:2.4/1.328, depth:0, kick:'University of Rochester', how:'Pixel', title:'Meliora', cap:'The Meliora letters in front of Rush Rhees Library, at sunset. “Ever better” is the university’s motto.' });
+  hang(N, 5.6, 3.2, { src:'ex/ur-snow', w:1.3, h:1.3/.753, depth:0, kick:'University of Rochester', how:'Pixel', title:'First real snow', cap:'A Rochester winter, for someone from Valencia. The banners get it worst.' });
   expCard(N, 4.4, 1.45, 4.6, 1.2, { brand:'University of Rochester', sub:'Hajim School of Engineering', c1:'#021e4d', c2:'#0a3a85', art:'shield', logo:'ex/logo-hajim.png', la:1.41,
     kicker:'2025 – 2029 · Rochester, NY', title:'B.S. Mechanical Engineering', body:'Minors in Aerospace Engineering and ECE (Robotics). Merit scholarship.' });
-  hang(N, 11.2, 3.2, { src:'ex/ies-building', w:3.1, h:3.1/1.778, depth:0, kick:'IES Maria Carbonell i Sánchez', title:'My high school', cap:'IES Maria Carbonell i Sánchez in Benetússer, Valencia, on one of its many sunny days.' });
-  { const m = photoMesh(tex('ex/ies-logo.jpg'), 1.6, 1.6/4.472, 0, 0); place(frameAround(m, 1.6, 1.6/4.472), N, 14.1, 3.75, .06); }
+  hang(N, 10.4, 3.2, { src:'ex/ies-building', w:2.8, h:2.8/1.778, depth:0, kick:'IES Maria Carbonell i Sánchez', title:'My high school', cap:'IES Maria Carbonell i Sánchez in Benetússer, Valencia, on one of its many sunny days.' });
+  { const m = photoMesh(tex('ex/ies-logo.jpg'), 1.6, 1.6/4.472, 0, 0); place(frameAround(m, 1.6, 1.6/4.472), N, 14.3, 3.75, .06); }
   { const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.6, .9), new THREE.MeshBasicMaterial({ map:canvasTex(480, 270, (g,w,h)=>{ g.fillStyle='#0f1d44'; g.fillRect(0,0,w,h); g.fillStyle='#E8B44A'; g.fillRect(0,0,w,5);
       g.font='600 20px "JetBrains Mono", monospace'; g.fillText('TWO DIPLOMAS', 26, 46); g.fillStyle='#EFE8D8'; g.font='600 30px Fraunces, Georgia, serif'; g.fillText('Academic Performance', 26, 104); g.fillText('Teamwork & Good Attitude', 26, 156);
-      g.fillStyle='#C9CFDE'; g.font='22px "Bricolage Grotesque", sans-serif'; g.fillText('Benetússer, Valencia, Spain', 26, 222); }) })); place(pl, N, 14.1, 2.85, .03); }
+      g.fillStyle='#C9CFDE'; g.font='22px "Bricolage Grotesque", sans-serif'; g.fillText('Benetússer, Valencia, Spain', 26, 222); }) })); place(pl, N, 14.3, 2.85, .03); }
   expCard(N, 12.0, 1.45, 4.6, 1.2, { brand:'IES Maria Carbonell i Sánchez', sub:'Benetússer · Valencia', c1:'#1b4fa8', c2:'#3d7be0', art:'cap', logo:'ex/ies-logo.jpg', la:4.47, fill:false,
     kicker:'Until 2025', title:'Middle and high school', body:'Diploma for Academic Performance, and Diploma for Teamwork and Good Attitude.' });
 
   /* ---------- west wall (straight ahead): where I've worked ---------- */
-  wallTitle(Wl, 7, 5.0, 'WHERE I’VE WORKED', 8);
+  wallSign(Wl, 7, 5.05, 'Where I’ve worked', '', 6);
   const tl = Wl, jobsT = [2.4, 7.0, 11.6], jobsWhen = ['SUMMER 2024', '2025 – NOW', 'SEPT 2026 – NOW'];
   { const line = new THREE.Mesh(new THREE.BoxGeometry(11.6, .03, .02), trimMat); place(line, tl, 7, 4.0, .03);
     jobsT.forEach((t, i) => { const dot = new THREE.Mesh(new THREE.SphereGeometry(.08, 16, 12), trimMat); place(dot, tl, t, 4.0, .05);
@@ -1449,7 +1649,7 @@ function drawTV(){
       kick:'Rettner Hall Media Lab', title:'The 3D printer', cap:'A Bambu Lab H2D with an AMS 2 Pro, like the lab’s. I ran the 3D printing service: prepping files, running the printer, pricing jobs, and telling people their print was ready.' }); }
 
   /* ---------- south wall (right): leading, clubs and the toolbox ---------- */
-  wallTitle(S, 7.5, 5.0, 'WHAT I’VE LED', 9);
+  wallSign(S, 7.5, 5.05, 'What I’ve led', '', 6);
   expCard(S, 1.9, 2.35, 2.75, 2.3, { brand:'Juniors MD', sub:'Benetússer, Valencia', c1:'#6a2a0c', c2:'#c8622a', art:'tent', logo:'ex/logo-juniors.png', la:.98,
     kicker:'2022 – 2025', title:'Youth group leader', body:'Weekly activities for kids, plus three-day and week-long camps with storylines we wrote ourselves.' });
   expCard(S, 5.0, 2.35, 2.75, 2.3, { brand:'American Space', sub:'Valencia', c1:'#0b2f5c', c2:'#b3202f', art:'pen', logo:'ex/logo-amspace.png', la:2.37,
@@ -1489,8 +1689,7 @@ function drawTV(){
     addExhibit(g, { center:new THREE.Vector3(-17.1, 1.2, 6.05), normal:new THREE.Vector3(0,0,-1), w:.6, h:2.1, room:'exp', dist:2.6,
       kick:'Rocketry Club', title:'A model rocket', cap:'A stand-in for now. When the club flies something I worked on, the real one goes here.' }); }
   // a rug in the middle so the room isn't just floor
-  { const rug = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 3.6), new THREE.MeshStandardMaterial({ roughness:1, map:canvasTex(550, 360, (g,w,h)=>{ g.fillStyle='#132457'; g.fillRect(0,0,w,h); g.strokeStyle='#E8B44A'; g.lineWidth=6; g.strokeRect(18,18,w-36,h-36); g.lineWidth=2; g.strokeRect(34,34,w-68,h-68); }) }));
-    rug.rotation.x = -Math.PI/2; rug.position.set(-15, .012, 0); world.add(rug); }
+  rug(-15, 0, 5.6, 3.8, 0, { field:'#132457', border:'#E8B44A', inner:'#1d3a7a' });
 }
 
 /* =========================================================
@@ -1508,25 +1707,27 @@ function drawTV(){
     const vt = new THREE.VideoTexture(v); vt.colorSpace = THREE.SRGBColorSpace;
     v.addEventListener('playing', () => { if (mat.map !== vt){ mat.map = vt; mat.needsUpdate = true; } });
     tvs.push({ v, room:'apollo' });
-    addExhibit(m, { center:onWall(W, t, y, .1), normal:W.n.clone(), w, h, room:'apollo', kick:'Apollo', title:'Stunt reel', cap:'Apollo does his own stunts. Two jumps in Santiago (caught both times) and one rock that did not go to plan.' }); })();
-  hang(N, 3.2, 2.15, { src:'ex/adoption-day', h:2.4, plac:true, title:'Day one', cap:'The shelf he came from. Out of all the identical dogs there, this one got picked.' });
-  hang(N, 10.9, 2.15, { src:'ex/bedtime', w:2.8, plac:true, title:'End of the day', cap:'Peace sign, mandatory.' });
-  const P = (src, title, cap) => ({ src, title, cap, h: A[src] < 1 ? 1.75 : undefined, w: A[src] >= 1 ? 1.95 : undefined, light:false });
+    const rex = addExhibit(m, { center:onWall(W, t, y, .1), normal:W.n.clone(), w, h, room:'apollo', kick:'Apollo', title:'Stunt reel', cap:'Apollo does his own stunts. Two jumps in Santiago (caught both times) and one rock that did not go to plan.' });
+    photoCard(W, t + w/2 + CARD_GAP + CARD[0]/2, y - h/2 + CARD[1]/2 - .05, CARD[0], CARD[1], { how:'Video · Pixel', title:'Stunt reel', short:'Two jumps in Santiago (caught both times) and one rock that did not go to plan.' }, rex); })();
+  hang(N, 2.6, 2.15, { src:'ex/adoption-day', h:2.4, plac:true, title:'Day one', cap:'The shelf he came from. Out of all the identical dogs there, this one got picked.' });
+  hang(N, 10.3, 2.15, { src:'ex/bedtime', w:2.6, plac:true, title:'End of the day', cap:'Peace sign, mandatory.' });
+  const P = (src, title, cap) => ({ src, title, cap, h: A[src] < 1 ? 1.5 : undefined, w: A[src] >= 1 ? 1.6 : undefined, light:false });
   const west = [ P('ex/paris-eiffel','Eiffel Tower','He wanted the whole tower in the shot. He did not get the whole tower in the shot.'), P('ex/paris-view','From the top','Trocadéro below, La Défense on the horizon, Apollo taking it all in.'), P('ex/paris-boat','On the Seine','The tower again, from the boat. Once was not enough.'), P('ex/paris-mona','The Louvre','Two famous faces in the room. Only one of them in focus.'), P('ex/paris-apollo-statue','Also the Louvre','Meeting someone with similar hair.'), P('ex/madrid-alcala','Madrid','Puerta de Alcalá. Apollo up close, the gate for scale.'),
     P('ex/astorga-palace','Astorga',"Gaudí's palace. He looked up the whole time."), P('ex/astorga-gate','Astorga, again','Same palace, through the gate. Holding on tight.'), P('ex/chocolate','Museo del Chocolate','Astorga’s chocolate museum. Apollo got the hug, not the chocolate.'), P('ex/covadonga-lion','Asturias','The lion was not impressed.'), P('ex/cangas-bridge','Cangas de Onís','The Roman bridge, with Apollo leaning on the railing like he owns it.') ];
   const east = [ P('ex/covadonga-lake','Lago Enol','Lagos de Covadonga. Front row seat; the mountain kept its head in the clouds.'), P('ex/irene-lake','Lago Enol, windy','So windy that only Apollo managed to keep his eyes open.'), P('ex/javi-covadonga','Lago Enol, with me','Me at the Lagos de Covadonga, with the usual travel buddy.'), P('ex/basilica-selfie','Covadonga','The basilica, and three of us squeezed into one selfie.'), P('ex/andorra','Andorra','At the second longest hanging bridge in the world. He was very brave.'), P('ex/santiago','Santiago de Compostela',"At the end of the Camino. We didn't walk it. We were just there."),
     P('ex/retiro','El Retiro','Madrid. Apollo as a hat.'), P('ex/beach','Beach day','On the turtle towel. Sand everywhere, no regrets.'), P('ex/nap','Too much sightseeing','Nap on the pavement. Backpack on standby.'), P('ex/vr','Trying VR','He says he saw everything.'), P('ex/straw-hat','Road trip','Sun hat on, ready for the next stop.') ];
-  const cols = [1.9, 4.35, 6.8, 9.25, 11.7, 14.15];
+
   // south wall, either side of the door: the Louvre, Benjamín, and the end of the world
-  { const Sa = wf('apollo','S'), Q = (src, title, cap, w) => ({ src, title, cap, w, depth:0, light:false });
-    hang(Sa, 1.6, 3.5, Q('ex/ap-galerie', 'His own gallery', 'The Louvre has a whole Galerie d’Apollon. He took it personally. January 2025.', 2.2));
-    hang(Sa, 4.1, 3.5, Q('ex/ap-crown', 'Apollo’s crown jewels', 'Inspecting the jewels in his gallery, January 2025. Ten months later, thieves got into this same room and took eight pieces of the crown jewels in under eight minutes. Apollo would like it noted that he was nowhere near Paris that day.', 2.2));
-    hang(Sa, 2.85, 1.65, Q('ex/ap-moto', 'Easy rider', 'A motorbike carved out of stone, in Asturias. He drove.', 2.2));
-    hang(Sa, 10.0, 3.25, Q('ex/tree', 'Meet Benjamín', 'This tree in Oviedo’s Campo de San Francisco has its own Google Maps pin, “Árbol - Benjamín Menéndez”, with five stars. Irene and I found that so funny that Apollo had to meet him.', 2.3));
-    hang(Sa, 12.6, 3.0, { src:'ex/ap-benjamin', title:'Up in Benjamín', cap:'Apollo in Benjamín’s branches. We posted this one to the tree’s Google Maps page.', h:2.6, depth:0, light:false });
-    hang(Sa, 10.0, 1.45, Q('ex/ap-fisterra', 'The end of the world', 'Finisterre, the old end of the world. Me and Apollo on my shoulder, looking at nothing but ocean.', 1.85));
-    pictureLight(Sa, 2.85, 4.3, 5, 2.6); pictureLight(Sa, 11.3, 4.4, 4.6, 3); }
-  for (const [list, W] of [[west, Wl], [east, E]]){ list.forEach((it, i) => hang(W, cols[i % 6], i < 6 ? 3.6 : 1.5, it)); pictureLight(W, 8, 4.55, 14); }
+  { const Sa = wf('apollo','S'), Q = (src, title, cap, w, more = {}) => ({ src, title, cap, w, depth:0, ...more });
+    block(Sa, 2.7, [3.35, 1.4], [[
+      Q('ex/ap-galerie', 'His own gallery', 'The Louvre has a whole Galerie d’Apollon. He took it personally. January 2025.', 1.6),
+      Q('ex/ap-crown', 'Apollo’s crown jewels', 'Inspecting the jewels in his gallery, January 2025. Ten months later, thieves got into this same room and took eight pieces of the crown jewels in under eight minutes. Apollo would like it noted that he was nowhere near Paris that day.', 1.6, { short:'January 2025. Ten months later, thieves took eight pieces from this same room. Apollo was nowhere near Paris that day.' }) ], [
+      Q('ex/ap-moto', 'Easy rider', 'A motorbike carved out of stone, in Asturias. He drove.', 1.7) ]], .3);
+    block(Sa, 11.15, [3.3, 1.35], [[
+      Q('ex/tree', 'Meet Benjamín', 'This tree in Oviedo’s Campo de San Francisco has its own Google Maps pin, “Árbol - Benjamín Menéndez”, with five stars. Irene and I found that so funny that Apollo had to meet him.', 1.75, { short:'A tree in Oviedo with its own Google Maps pin and five stars. Apollo had to meet him.' }),
+      { src:'ex/ap-benjamin', title:'Up in Benjamín', cap:'Apollo in Benjamín’s branches. We posted this one to the tree’s Google Maps page.', h:1.75, depth:0 } ], [
+      Q('ex/ap-fisterra', 'The end of the world', 'Finisterre, the old end of the world. Me and Apollo on my shoulder, looking at nothing but ocean.', 1.6) ]], .3); }
+  for (const [list, W] of [[west, Wl], [east, E]]){ row(W, 3.6, .2, 15.8, list.slice(0, 6)); row(W, 1.5, .2, 15.8, list.slice(6)); pictureLight(W, 8, 4.55, 14); }
 }
 /* Apollo in 360: 72 views cut out of my turntable video. The pedestal shows whichever view matches where you stand. */
 let apolloBoard, NEAR = null, NEAR_READY = false;
@@ -1591,7 +1792,7 @@ let apolloBoard, NEAR = null, NEAR_READY = false;
 let drone;
 {
   const N = wf('projects','N'), S = wf('projects','S'), E = wf('projects','E');
-  infoStand('projects', doorOf('lobby','projects'), -1, { kicker:'Wing IV', title:'Projects', body:'Things I’ve built, or am building right now. Some are stand-ins until I can film or scan the real thing.' });
+  infoStand('projects', doorOf('lobby','projects'), -1, { kicker:'Wing IV', title:'Projects', body:'Things I’ve built, or am building right now: Artemis, my own AI assistant, a drone, a Minecraft shader pack and a speaker. Some are stand-ins until I can film or scan the real thing.' });
   const mc = canvasTex(1280, 720, (g,w,h)=>{
     const sky = g.createLinearGradient(0,0,0,h); sky.addColorStop(0,'#2b2f6b'); sky.addColorStop(.55,'#d9775a'); sky.addColorStop(.8,'#f3c26b'); g.fillStyle=sky; g.fillRect(0,0,w,h);
     g.fillStyle='#ffe2a0'; g.fillRect(820,300,90,90);
@@ -1628,9 +1829,49 @@ let drone;
       drone.rotation.y = Math.atan2(-vel.x, -vel.z); drone.rotation.x = THREE.MathUtils.clamp(-vel.length()*.08, -.35, .35);
       for (const p of props) p.rotation.y += dt*40; shadow.position.set(x, .01, z); shadow.scale.setScalar(.8 + y*.12); });
     addExhibit(drone, { center:drone.position, normal:new THREE.Vector3(0,0,1), w:1, h:1, room:'projects', track:true, kick:'Group project · in progress', title:'Fly-Brain drone', cap:'A small quadcopter we’re building as a group, now on a custom PCB frame. This one is a stand-in until I can film the real one flying.', link:'https://github.com/akhleif-pixel/fly-brain-drone' }); }
-  const spTop = pedestal(15, 4.4, { r:.6, spot:true });
+
+  /* south wall: Artemis, my own AI assistant. Her chat on a big screen, the story beside it, and a link to how she works */
+  { const Sx = S, ART = '../artemis/how-it-works.html';
+    const scr = canvasTex(1600, 900, (g,w,h)=>{
+      const bg = g.createLinearGradient(0,0,w,h); bg.addColorStop(0,'#0A1640'); bg.addColorStop(.6,'#141a55'); bg.addColorStop(1,'#2a1a5a'); g.fillStyle=bg; g.fillRect(0,0,w,h);
+      g.globalCompositeOperation='lighter';
+      for (const [x,y,r,c] of [[1250,260,420,'150,110,240'],[300,700,380,'247,170,222'],[900,520,300,'96,126,240']]){ const gr = g.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,`rgba(${c},.22)`); gr.addColorStop(1,`rgba(${c},0)`); g.fillStyle=gr; g.fillRect(x-r,y-r,2*r,2*r); }
+      g.globalCompositeOperation='source-over';
+      for (let i=0;i<260;i++){ g.fillStyle=`rgba(255,250,255,${.2+rnd()*.6})`; g.beginPath(); g.arc(rnd()*w, rnd()*h, rnd()*1.6, 0, 7); g.fill(); }
+      // header: the Big Dipper and her name
+      const dip = [[70,58],[104,50],[134,62],[160,76],[196,74],[204,104],[166,106]]; g.strokeStyle='rgba(240,185,42,.7)'; g.lineWidth=2.5; g.beginPath(); dip.forEach(([x,y],i)=> i ? g.lineTo(x,y) : g.moveTo(x,y)); g.lineTo(160,76); g.stroke();
+      g.fillStyle='#F0B92A'; for (const [x,y] of dip){ g.beginPath(); g.arc(x,y,5,0,7); g.fill(); }
+      g.fillStyle='#FFE9A8'; g.font='500 56px Fraunces, Georgia, serif'; g.fillText('Artemis', 236, 96);
+      g.fillStyle='#A9B9E8'; g.font='400 24px "Bricolage Grotesque", sans-serif'; g.fillText('Online · Rochester time', 240, 128);
+      g.fillStyle='rgba(28,44,102,.9)'; g.fillRect(0, 160, w, 2);
+      // the chat
+      const bub = (mine, text, y) => { g.font='400 30px "Bricolage Grotesque", sans-serif'; const lines = [], words = tr(text).split(' '); let ln = '';
+        for (const wd of words){ const t2 = ln ? ln + ' ' + wd : wd; if (g.measureText(t2).width > 620 && ln){ lines.push(ln); ln = wd; } else ln = t2; } lines.push(ln);
+        const bw = Math.max(...lines.map(l => g.measureText(l).width)) + 56, bh = lines.length*40 + 30, x = mine ? w - 70 - bw : 70;
+        g.fillStyle = mine ? '#3BB4FF' : '#16255C'; g.beginPath(); g.roundRect(x, y, bw, bh, 26); g.fill();
+        g.fillStyle = mine ? '#071034' : '#E6ECFF'; lines.forEach((l, i) => g.fillText(l, x + 28, y + 48 + i*40)); return y + bh + 22; };
+      let y = 200;
+      y = bub(true, 'Do I have anything due soon?', y);
+      y = bub(false, 'Yes. Your ME 121 homework is due Friday night, and the next WeBWorK closes tomorrow. I haven’t seen progress on either.', y);
+      y = bub(true, 'I’ll do WeBWorK tomorrow', y);
+      y = bub(false, 'Sure, see you at 5 AM.', y);
+      g.fillStyle='#FFE066'; g.font='500 24px "Bricolage Grotesque", sans-serif'; g.textAlign='center'; g.fillText('✓ Added to your calendar: study block, Thursday 7 to 9 pm', w/2, y + 24); g.textAlign='left';
+      // input bar
+      g.fillStyle='rgba(16,29,75,.95)'; g.beginPath(); g.roundRect(60, h-96, w-120, 64, 32); g.fill(); g.strokeStyle='#2A3B7A'; g.lineWidth=2; g.stroke();
+      g.fillStyle='#A9B9E8'; g.font='400 26px "Bricolage Grotesque", sans-serif'; g.fillText('Message Artemis', 100, h-55);
+      g.fillStyle='#F0B92A'; g.beginPath(); g.arc(w-100, h-64, 22, 0, 7); g.fill(); });
+    const sw = 4.4, sh = sw*9/16;
+    const mon = new THREE.Group(); const bez = softBox(sw + .1, sh + .1, .06, .02, darkMat); bez.position.z = .03; mon.add(bez);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), new THREE.MeshBasicMaterial({ map:scr, toneMapped:false })); face.position.z = .062; mon.add(face);
+    place(mon, Sx, 6.0, 2.55, .02);
+    const glowA = new THREE.Mesh(new THREE.PlaneGeometry(sw + 2.2, sh + 2.0), new THREE.MeshBasicMaterial({ map:softGlow, color:0x9a7cff, transparent:true, opacity:.3, depthWrite:false, blending:THREE.AdditiveBlending })); place(glowA, Sx, 6.0, 2.55, .01);
+    const capA = 'My own AI assistant, built on Claude. She reads my email, my school sites and my calendar, keeps track of every deadline, and asks before she changes anything. I can text her from my phone or call her and just talk.';
+    addExhibit(face, { center:onWall(Sx, 6.0, 2.55, .1), normal:Sx.n.clone(), w:sw, h:sh, room:'projects', kick:'Personal project · in progress', title:'Artemis', cap:capA, link:ART, linkLabel:'How she works ↗' });
+    panel(Sx, 11.5, 2.55, 2.9, 2.5, { kicker:'Personal project · in progress', title:'Artemis', body:'Like Jarvis or Friday, but mine. She checks my email, Blackboard, WeBWorK, Gradescope and my calendar, keeps my deadlines, and writes me a morning brief. Anything she wants to change waits for my OK first.', link:ART });
+    exhibits.at(-1).linkLabel = 'How she works ↗'; }
+  const spTop = pedestal(10.6, 4.3, { r:.6, spot:true });
   const holo = hologram(spTop, 'Scan coming soon');
-  addExhibit(holo, { center:new THREE.Vector3(15, 1.8, 4.4), normal:new THREE.Vector3(0,0,-1), w:1, h:1.2, room:'projects', dist:2.6, kick:'High school project', title:'The speaker I built', cap:'A speaker I made in high school. It’s somewhere at home; when I find it, it gets scanned and goes on this pedestal.' });
+  addExhibit(holo, { center:new THREE.Vector3(10.6, 1.8, 4.3), normal:new THREE.Vector3(0,0,-1), w:1, h:1.2, room:'projects', dist:2.6, kick:'High school project', title:'The speaker I built', cap:'A speaker I made in high school. It’s somewhere at home; when I find it, it gets scanned and goes on this pedestal.' });
 }
 
 /* =========================================================
@@ -1689,7 +1930,7 @@ function standFor(ex){
   if (ex.track) return new THREE.Vector3(13.2, EYE, 3.0);
   const vt = Math.tan(THREE.MathUtils.degToRad(baseFov)/2), ht = vt*camera.aspect;
   const fit = Math.max((ex.w/2 + .55)/ht, (ex.h/2 + .55)/vt) + .1;
-  const dist = ex.dist ? ex.dist*(camera.aspect < .8 ? 1.25 : 1) : THREE.MathUtils.clamp(fit, 2.0, 6.5);
+  const dist = ex.dist ? ex.dist*(camera.aspect < .8 ? 1.25 : 1) : THREE.MathUtils.clamp(fit + Math.max(0, ex.center.y - EYE - .5)*1.1, 2.0, 6.5);
   const p = ex.center.clone().addScaledVector(ex.normal, dist); p.y = EYE;
   return clampInRoom(p, ex.room);
 }
@@ -1716,7 +1957,7 @@ function setFocus(ex){
   if (focus) setGlow(focus, 0); focus = ex;
   if (!ex){ showRoom(curRoom); return; }
   ui.kick.textContent = ex.kick || ''; ui.title.textContent = ex.title || ''; ui.cap.textContent = ex.cap || '';
-  if (ex.link){ ui.more.hidden = false; ui.more.href = ex.link; ui.more.textContent = tr('See the repo ↗'); } else ui.more.hidden = true;
+  if (ex.link){ ui.more.hidden = false; ui.more.href = ex.link; ui.more.textContent = tr(ex.linkLabel || 'See the repo ↗'); } else ui.more.hidden = true;
   if (ex.action){ ui.action.hidden = false; ui.action.textContent = ex.action.label; ui.action.onclick = ex.action.fn; } else ui.action.hidden = true;
   ui.close.classList.add('on');
 }
@@ -1732,7 +1973,7 @@ function say(msg){ toast.textContent = tr(msg); toast.classList.add('on'); clear
 const musicModal = document.getElementById('musicModal'), musicBtn = document.getElementById('musicBtn'), plWrap = document.getElementById('playlists');
 let musicOn = false;
 for (const p of PLAYLISTS){ const d = document.createElement('div'); d.className = 'pl';
-  d.innerHTML = `<h4></h4><p></p><button class="load"></button>`; d.querySelector('.load').textContent = LANG === 'es' ? `▶ Cargar el reproductor de ${p.name}` : `▶ Load the ${p.name} player`;
+  d.innerHTML = `<h4></h4><p></p><button class="load"></button>`; d.querySelector('.load').textContent = LANG === 'es' ? `▶ Abrir ${p.name}` : `▶ Load the ${p.name} player`;
   d.querySelector('h4').textContent = p.name; d.querySelector('p').textContent = tr(p.desc); d.dataset.id = p.id;
   d.querySelector('.load').onclick = () => loadPlayer(d); plWrap.appendChild(d); }
 function loadPlayer(d){ if (d.querySelector('iframe')) return; const f = document.createElement('iframe');
@@ -1760,7 +2001,7 @@ document.getElementById('gPlay').onclick = () => { closeModal(gameModal);
 
 /* minimap */
 const map = document.getElementById('map'), mg = map.getContext('2d');
-const MX0 = -24, MX1 = 24, MZ0 = -24, MZ1 = 36, msc = Math.min(map.width/(MX1-MX0), map.height/(MZ1-MZ0));
+const MX0 = -31, MX1 = 24, MZ0 = -24, MZ1 = 36, msc = Math.min(map.width/(MX1-MX0), map.height/(MZ1-MZ0));
 const mx = x => (x - MX0)*msc + (map.width - (MX1-MX0)*msc)/2, mz = z => (z - MZ0)*msc + (map.height - (MZ1-MZ0)*msc)/2;
 const SHORT = { lobby:'', apollo:'Apollo', exp:'Exper.', projects:'Projects', me:'Me', photo:'Photo', builds:'Builds', screen:'Screen', play:'Play' };
 function drawMap(){
@@ -1769,7 +2010,8 @@ function drawMap(){
     mg.fillStyle = k === curRoom ? 'rgba(232,180,74,.3)' : r.wing || k==='me' ? 'rgba(239,232,216,.12)' : 'rgba(239,232,216,.07)';
     mg.strokeStyle = 'rgba(239,232,216,.35)'; mg.lineWidth = 2;
     mg.fillRect(mx(r.x0), mz(r.z0), (r.x1-r.x0)*msc, (r.z1-r.z0)*msc); mg.strokeRect(mx(r.x0), mz(r.z0), (r.x1-r.x0)*msc, (r.z1-r.z0)*msc);
-    mg.fillStyle = 'rgba(239,232,216,.8)'; mg.font = '600 19px "Bricolage Grotesque", sans-serif'; mg.textAlign = 'center';
+    mg.fillStyle = 'rgba(239,232,216,.8)'; mg.textAlign = 'center'; let f = 19; mg.font = `600 ${f}px "Bricolage Grotesque", sans-serif`;
+    while (f > 11 && mg.measureText(SHORT[k]).width > (r.x1-r.x0)*msc - 8){ f -= 1; mg.font = `600 ${f}px "Bricolage Grotesque", sans-serif`; }
     mg.fillText(SHORT[k], mx((r.x0+r.x1)/2), mz((r.z0+r.z1)/2) + 7); }
   mg.fillStyle = '#0D1938'; for (const d of DOORS){ const w = DW*msc; d.along === 'x' ? mg.fillRect(mx(d.x)-w/2, mz(d.z)-3, w, 6) : mg.fillRect(mx(d.x)-3, mz(d.z)-w/2, 6, w); }
   const x = mx(cam.pos.x), y = mz(cam.pos.z);
@@ -1827,7 +2069,7 @@ canvas.addEventListener('pointerup', e => { const wasPinch = !!pinch; endTouch(e
 canvas.addEventListener('pointerleave', () => { mouse = null; });
 const keys = new Set();
 addEventListener('keydown', e => { if (document.querySelector('.modal.open')) return;
-  if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D'].includes(e.key)){ keys.add(e.key.toLowerCase()); if (e.key.startsWith('Arrow')) e.preventDefault(); }
+  if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D','Shift'].includes(e.key)){ keys.add(e.key.toLowerCase()); if (e.key.startsWith('Arrow')) e.preventDefault(); }
   if (e.key === 'Escape') setFocus(null); });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
 addEventListener('blur', () => keys.clear());
@@ -1848,7 +2090,7 @@ function frame(){
     cam.pos.copy(pointAt(k*move.L));
     if (move.toYaw !== null){ cam.yaw = move.fromYaw + (move.toYaw - move.fromYaw)*k; cam.pitch = move.fromPitch + (move.toPitch - move.fromPitch)*k; }
     if (move.t >= 1){ const cb = move.onArrive; move = null; cb && cb(); } }
-  if (keys.size){ move = null; const sp = 3.2*Math.min(raw,.15), turn = 1.8*Math.min(raw,.15);
+  if ([...keys].some(k => k !== 'shift')){ move = null; const sp = (keys.has('shift') ? 7.0 : 3.2)*Math.min(raw,.15), turn = 1.8*Math.min(raw,.15);
     if (keys.has('arrowleft')) cam.yaw -= turn; if (keys.has('arrowright')) cam.yaw += turn;
     fwd.set(Math.sin(cam.yaw), 0, -Math.cos(cam.yaw)); side.set(-fwd.z, 0, fwd.x);
     const d = new THREE.Vector3();
@@ -1909,6 +2151,17 @@ function bakeUnit(root){
     if (victims.some(v => blockers.includes(v))) blockers.push(mm); }
   for (const v of victims){ const bi = blockers.indexOf(v); if (bi >= 0) blockers.splice(bi, 1); }
 }
+/* picture lamps, their light on the wall and the photo cards' backs: hundreds of small pieces that never move.
+   Merged into one mesh per material for the whole museum (a handful of draw calls instead of hundreds). */
+world.updateMatrixWorld(true);
+{ const byMat = new Map();
+  world.traverse(o => { if (o.isMesh && o.userData.mergeAll && !Array.isArray(o.material)){ const L = byMat.get(o.material) || []; L.push(o); byMat.set(o.material, L); } });
+  for (const [mat, list] of byMat){ let n = 0; const parts = list.map(o => { const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); g.applyMatrix4(o.matrixWorld); n += g.attributes.position.count; return g; });
+    const pos = new Float32Array(n*3), nor = new Float32Array(n*3), uv = new Float32Array(n*2); let k = 0;
+    for (const g of parts){ const c = g.attributes.position.count; pos.set(g.attributes.position.array, k*3); nor.set(g.attributes.normal.array, k*3); if (g.attributes.uv) uv.set(g.attributes.uv.array, k*2); k += c; g.dispose(); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.computeBoundingSphere();
+    const m = new THREE.Mesh(geo, mat); m.userData.merged = true; world.add(m);
+    for (const o of list) o.parent.remove(o); } }
 world.updateMatrixWorld(true);
 for (let i = ARCH_END; i < world.children.length; i++){ const o = world.children[i]; if (!o.userData.dynamic && o.children.length) bakeUnit(o); }
 
