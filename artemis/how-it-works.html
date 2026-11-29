@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artemis · How she works</title>
+<meta name="description" content="Artemis is Javi Ibáñez Matles's own AI assistant, built on Claude. What she can see, what she does, and how she asks before she changes anything.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Outfit:wght@300..700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A1640;--her:#16255C;--her-text:#E6ECFF;--his:#3BB4FF;--his-text:#071034;--gold:#F0B92A;--wordmark:#FFE9A8;--muted:#A9B9E8;--line:#1C2C66;--card:#121f52;--soft:#DCE4FF;--link:#FFE066}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--soft);font:400 17px/1.6 'Outfit',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header.top{position:relative;z-index:1}
+a{color:var(--link)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1040px;margin:0 auto;padding:18px 22px}
+header.top a.back{color:var(--muted);text-decoration:none;font-size:15px}
+header.top a.back:hover{color:var(--wordmark)}
+.chip{font:500 14px 'Outfit',sans-serif;color:var(--muted);background:rgba(22,37,92,.7);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chip:hover{color:var(--wordmark);border-color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:30px 22px 60px}
+.hero h1{font:500 clamp(52px,8vw,92px)/1 'Fraunces',serif;color:var(--wordmark);letter-spacing:-.01em}
+.hero .tag{font:600 13px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.hero p.lede{font-size:clamp(18px,2.2vw,22px);line-height:1.5;margin-top:18px;color:var(--soft)}
+.logo-box{position:relative;aspect-ratio:900/360;border:1px solid var(--line);border-radius:22px;background:rgba(10,22,64,.6);overflow:hidden}
+.logo-box canvas{width:100%;height:100%;display:block}
+.logo-box button{position:absolute;right:14px;bottom:14px}
+section{padding:46px 0;border-top:1px solid rgba(28,44,102,.8)}
+h2{font:500 clamp(30px,4vw,42px)/1.15 'Fraunces',serif;color:var(--wordmark);margin-bottom:10px}
+section > .wrap > p{max-width:720px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.card{background:rgba(18,31,82,.82);border:1px solid var(--line);border-radius:18px;padding:18px 18px 20px;backdrop-filter:blur(4px)}
+.card h3{font:600 18px 'Outfit',sans-serif;color:#fff;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.card h3 i{font-style:normal;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(240,185,42,.14);color:var(--gold);font-size:16px;flex:none}
+.card p{font-size:15.5px;line-height:1.55;color:var(--soft)}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:24px;max-width:640px}
+.chat p{max-width:82%;padding:10px 16px;border-radius:20px;font-size:16px;line-height:1.45}
+.chat .me{align-self:flex-end;background:var(--his);color:var(--his-text)}
+.chat .her{align-self:flex-start;background:var(--her);color:var(--her-text)}
+.chat .act{align-self:center;color:var(--link);font-size:14px;background:none;padding:2px}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+.tier{border-radius:18px;padding:18px 20px;border:1px solid var(--line);background:rgba(18,31,82,.82)}
+.tier.ask{border-color:rgba(240,185,42,.55)}
+.tier h3{font:600 17px 'Outfit',sans-serif;color:#fff;margin-bottom:8px}
+.tier ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.tier li{font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(59,180,255,.14);color:var(--soft)}
+.tier.ask li{background:rgba(240,185,42,.16)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
+.flow span{background:rgba(18,31,82,.9);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}
+.flow b{color:var(--gold);font-weight:500}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stack span{font:500 13px 'JetBrains Mono',monospace;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:rgba(10,22,64,.7)}
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:14px;padding:40px 22px 60px;border-top:1px solid rgba(28,44,102,.8)}
+footer a{margin:0 10px}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.rules{grid-template-columns:1fr}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="back" href="../museum/" data-es="&larr; Volver al palacio mental">&larr; Back to the mind palace</a>
+  <button class="chip" id="lang" aria-label="Español / English">ES</button>
+</header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="tag" data-es="Proyecto personal · en marcha">Personal project · in progress</div>
+      <h1>Artemis</h1>
+      <p class="lede" data-es="Mi propia asistente con IA. Como Jarvis o Friday, pero mía. Lleva mis entregas, mi correo y mi calendario, me avisa de lo que se me escapa y no cambia nada sin preguntarme.">My own AI assistant. Like Jarvis or Friday, but mine. She keeps track of my deadlines, my email and my calendar, tells me what I'm about to miss, and doesn't change anything without asking.</p>
+    </div>
+    <div class="logo-box">
+      <canvas id="logo" aria-label="The Artemis logo: the Big Dipper"></canvas>
+      <button class="chip" id="think" data-es="Mírala pensar">Watch her think</button>
+    </div>
+  </div>
+
+  <section><div class="wrap">
+    <h2 data-es="Qué es">What she is</h2>
+    <p data-es="La he hecho yo, en Python, encima de Claude (con el Claude Agent SDK). Funciona en mi portátil, y hablo con ella desde una app en el móvil o en el ordenador. Ahora mismo son unas 5.000 líneas de Python, y sigo aprendiendo Python mientras la hago.">I built her myself, in Python, on top of Claude (through the Claude Agent SDK). She runs on my laptop, and I talk to her from an app on my phone or my computer. She's about 5,000 lines of Python so far, and I'm still learning Python while I build her.</p>
+    <p data-es="Tiene su propia forma de ser: va al grano, es un poco sarcástica y se preocupa si ve que llevo días durmiendo poco. Nunca usa emojis.">She has her own personality: straight to the point, a bit sarcastic, and she notices when I haven't been sleeping. She never uses emojis.</p>
+    <div class="chat" aria-label="An example chat">
+      <p class="me" data-es="¿Tengo algo que entregar pronto?">Do I have anything due soon?</p>
+      <p class="her" data-es="Sí. Los deberes de ME 121 son para el viernes por la noche, y el próximo WeBWorK cierra mañana. No he visto que hayas avanzado en ninguno.">Yes. Your ME 121 homework is due Friday night, and the next WeBWorK closes tomorrow. I haven't seen progress on either.</p>
+      <p class="me" data-es="El WeBWorK lo hago mañana">I'll do WeBWorK tomorrow</p>
+      <p class="her" data-es="Claro, nos vemos a las 5 de la mañana.">Sure, see you at 5 AM.</p>
+      <p class="act" data-es="✓ Añadido al calendario: estudiar, jueves de 7 a 9 de la tarde">✓ Added to your calendar: study block, Thursday 7 to 9 pm</p>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 data-es="Lo que ve">What she can see</h2>
+    <p data-es="Cada cosa es una conexión que he hecho yo, con su propio código.">Each of these is a connection I wrote myself.</p>
+    <div class="grid">
+      <div class="card"><h3><i>✉</i><span data-es="Correo">Email</span></h3><p data-es="Mis dos cuentas de Gmail, la personal y la de la uni. Busca, lee y prepara borradores.">Both of my Gmail accounts, personal and school. She searches, reads and writes drafts.</p></div>
+      <div class="card"><h3><i>B</i>Blackboard</h3><p data-es="El calendario de Blackboard con todas las tareas, ordenadas con mis propias reglas.">Blackboard's calendar feed with every assignment, sorted by my own rules.</p></div>
+      <div class="card"><h3><i>Σ</i>WeBWorK</h3><p data-es="Las fechas y las notas de mates. Guarda la lista un rato para no cerrarme la sesión cada vez que mira.">Math deadlines and grades. She keeps the list for a while so she doesn't log me out every time she checks.</p></div>
+      <div class="card"><h3><i>✓</i>Gradescope</h3><p data-es="Las notas de cada tarea, de todas mis asignaturas del semestre.">Grades for every assignment, in every class this semester.</p></div>
+      <div class="card"><h3><i>◷</i>Google Calendar</h3><p data-es="Mis clases, mis turnos y mis entregas, sincronizados. Puede añadir y mover eventos.">My classes, shifts and deadlines, kept in sync. She can add and move events.</p></div>
+      <div class="card"><h3><i>✎</i><span data-es="Sus notas">Her notes</span></h3><p data-es="Lo que tiene que recordar, con una fecha para volver a mirarlo. Si algo se queda viejo, lo archiva.">What she needs to remember, each with a date to check it again. Old notes get archived.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 data-es="Lo que hace sola">What she does on her own</h2>
+    <p data-es="Un “vigilante” va dando vueltas en segundo plano, aunque yo no esté hablando con ella.">A “watcher” runs in the background, even when I'm not talking to her.</p>
+    <div class="grid">
+      <div class="card"><h3><i>☀</i><span data-es="Resumen de la mañana">Morning brief</span></h3><p data-es="Cada mañana: las clases del día, lo que vence pronto y lo que se me puede estar olvidando.">Every morning: today's classes, what's due soon and what I might be forgetting.</p></div>
+      <div class="card"><h3><i>!</i><span data-es="Lista de entregas">Deadline list</span></h3><p data-es="Junta Blackboard, WeBWorK y los exámenes en una lista, y marca lo que es PRONTO, lo RECIENTE y lo que hay que COMPROBAR.">Blackboard, WeBWorK and exams in one list, flagged SOON, RECENT or CHECK.</p></div>
+      <div class="card"><h3><i>↻</i><span data-es="Correo nuevo">New email</span></h3><p data-es="Mira el correo cada pocos minutos y solo me avisa de lo que importa, con una notificación en el móvil.">She checks for new email every few minutes and only pings my phone for what matters.</p></div>
+      <div class="card"><h3><i>★</i><span data-es="Notas nuevas">New grades</span></h3><p data-es="Una vez al día mira si hay notas nuevas.">Once a day she checks for new grades.</p></div>
+      <div class="card"><h3><i>⚙</i><span data-es="Se revisa a sí misma">Self-check</span></h3><p data-es="Prueba cada conexión de verdad y me avisa si alguna deja de funcionar, o dos semanas antes de que caduque algún inicio de sesión.">She tests every connection for real and tells me if one breaks, or two weeks before a login expires.</p></div>
+      <div class="card"><h3><i>?</i><span data-es="Propuestas">Proposals</span></h3><p data-es="Si en segundo plano encuentra algo que cambiar, no lo cambia: me deja una tarjeta para que yo la acepte o no.">If she finds something to change in the background, she doesn't change it: she leaves me a card to accept or deny.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 data-es="Siempre pregunta antes">She asks before she acts</h2>
+    <p data-es="Esto era lo más importante para mí. Puede leer casi todo, pero cambiar cosas tiene reglas.">This was the part I cared about most. She can read almost anything, but changing things has rules.</p>
+    <div class="rules">
+      <div class="tier"><h3 data-es="Lo hace directamente si se lo pido">Does it right away when I ask</h3>
+        <ul><li data-es="Leer archivos">Read files</li><li data-es="Buscar y leer correos">Search and read email</li><li data-es="Editar mi horario y sus notas">Edit my schedule and her notes</li><li data-es="Añadir y mover eventos">Add and move events</li><li data-es="Escribir borradores">Write drafts</li><li data-es="Mirar mis notas">Check my grades</li><li data-es="Buscar en internet">Search the web</li></ul></div>
+      <div class="tier ask"><h3 data-es="Siempre me pide permiso">Always asks me first</h3>
+        <ul><li data-es="Enviar un correo">Send an email</li><li data-es="Borrar un evento">Delete an event</li><li data-es="Abrir una web que yo no he escrito">Open a web page I didn't type</li><li data-es="Cambiar un diseño de Canva">Change a Canva design</li></ul></div>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="card"><h3><i>⚑</i><span data-es="Después de leer un correo">After reading an email</span></h3><p data-es="Un correo puede llevar texto escrito para engañarla. Así que, si ha leído uno, cualquier cambio necesita mi OK. La única excepción: eventos del calendario que vienen de remitentes de la uni comprobados, como Blackboard o Gradescope.">An email could have text written to trick her. So after she reads one, any change needs my OK. The only exception: calendar events from verified school senders like Blackboard or Gradescope.</p></div>
+      <div class="card"><h3><i>⛔</i><span data-es="Archivos prohibidos">Off-limits files</span></h3><p data-es="Contraseñas, claves, tokens y carpetas como .ssh están bloqueados. No los puede leer ni aunque se lo pida.">Passwords, keys, tokens and folders like .ssh are blocked. She can't read them even if I ask.</p></div>
+      <div class="card"><h3><i>⇄</i><span data-es="Tarjetas de aprobación">Approval cards</span></h3><p data-es="Cada cambio que propone viene con el archivo, qué significa en palabras normales y cómo queda antes y después.">Every change she proposes shows the file, what it means in plain words, and a before and after.</p></div>
+      <div class="card"><h3><i>↶</i><span data-es="Deshacer">Undo</span></h3><p data-es="Guarda una copia antes de cada cambio, así que puedo deshacer lo que haya hecho en cualquier mensaje.">She backs up before every change, so I can undo what she did in any message.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 data-es="Cómo hablo con ella">How I talk to her</h2>
+    <p data-es="Tiene su propia app (una web que se instala en el móvil y en el portátil), con su logo animado: la Osa Mayor y la Osa Menor dando vueltas mientras piensa.">She has her own app (a web app I installed on my phone and laptop), with her animated logo: the Big and Little Dipper spinning while she thinks.</p>
+    <div class="flow">
+      <span data-es="📱 Móvil o portátil">📱 Phone or laptop</span><b>→</b>
+      <span data-es="Tailscale (solo mis aparatos)">Tailscale (only my devices)</span><b>→</b>
+      <span data-es="Servidor en mi portátil (FastAPI)">Server on my laptop (FastAPI)</span><b>→</b>
+      <span>Claude</span>
+    </div>
+    <p data-es="Nadie más puede entrar. Si algo que no es uno de mis aparatos lo intenta, ve una pantalla de intruso, me llega un aviso al móvil y, después de 5 intentos, queda bloqueado un día.">No one else can get in. If anything that isn't one of my devices tries, it gets an intruder screen, my phone gets an alert, and after 5 tries it's blocked for a day.</p>
+    <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="card"><h3><i>☎</i><span data-es="Llamadas">Calls</span></h3><p data-es="La puedo llamar y hablar con ella en voz alta. Me escucha con Whisper, sabe cuándo he terminado de hablar y contesta con su propia voz.">I can call her and just talk. She listens with Whisper, knows when I've finished talking, and answers in her own voice.</p></div>
+      <div class="card"><h3><i>Aa</i><span data-es="En dos idiomas">Two languages</span></h3><p data-es="Habla en inglés y en español, con una voz creada a partir de la misma grabación en los dos idiomas.">She speaks English and Spanish, with a voice made from the same recording in both.</p></div>
+    </div>
+    <div class="stack" aria-label="What she's built with">
+      <span>Python</span><span>Claude Agent SDK</span><span>FastAPI</span><span>Tailscale</span><span>Web push</span><span>Gmail API</span><span>Google Calendar API</span><span>faster-whisper</span><span>Pipecat</span><span>Qwen3-TTS</span><span>Chatterbox</span><span>Kokoro</span>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 data-es="Lo siguiente">What's next</h2>
+    <p data-es="Pasarla a un servidor propio para que no dependa de que mi portátil esté encendido, y darle más cosas que hacer, siempre con las mismas reglas: puede ayudar mucho, pero los cambios los decido yo.">Moving her to her own small server so she doesn't depend on my laptop being on, and giving her more to do, always with the same rule: she can help a lot, but I decide the changes.</p>
+  </div></section>
+</main>
+<footer>
+  <a href="../museum/" data-es="Palacio mental">Mind palace</a>
+  <a href="../portfolio/" data-es="Portafolio">Portfolio</a>
+  <a href="./" data-es="Página de Artemis">Artemis home</a>
+  <a href="privacy.html" data-es="Privacidad">Privacy</a>
+</footer>
+<script src="dipper.js"></script>
+<script>
+(function(){
+  const q = new URLSearchParams(location.search).get('lang');
+  let lang = 'en'; try { lang = q === 'es' || q === 'en' ? q : (localStorage.getItem('lang') === 'es' ? 'es' : 'en'); if (q) localStorage.setItem('lang', q); } catch(e){}
+  const orig = new Map();
+  function apply(){ document.documentElement.lang = lang; document.title = lang === 'es' ? 'Artemis · Cómo funciona' : 'Artemis · How she works';
+    for (const el of document.querySelectorAll('[data-es]')){ if (!orig.has(el)) orig.set(el, el.innerHTML); el.innerHTML = lang === 'es' ? el.dataset.es : orig.get(el); }
+    document.getElementById('lang').textContent = lang === 'es' ? 'EN' : 'ES';
+    for (const a of document.querySelectorAll('a[href^="../museum/"],a[href^="../portfolio/"]')) a.href = a.getAttribute('href').split('?')[0] + '?lang=' + lang; }
+  document.getElementById('lang').onclick = () => { lang = lang === 'es' ? 'en' : 'es'; try { localStorage.setItem('lang', lang); } catch(e){} apply(); };
+  apply();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typeof createDipper === 'function'){
+    createDipper(document.getElementById('sky'), { stars:false, nebula:true, fps:30, reduced });
+    const logo = createDipper(document.getElementById('logo'), { boost:1.3, fps:60, reduced });
+    logo.intro();
+    let t; document.getElementById('think').onclick = () => { clearTimeout(t); logo.think(); t = setTimeout(() => logo.done(), 5200); };
+  }
+})();
+</script>
+</body>
+</html>
