@@ -140,6 +140,14 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .btn{font:inherit;font-size:.95rem;color:var(--deep);background:var(--gold);border:0;border-radius:999px;padding:9px 18px;cursor:pointer;margin-top:18px}
 .btn[aria-pressed=false]{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
 .build .more{margin-top:18px;display:inline-block}
+.artemis-mock{display:flex;flex-direction:column;gap:10px;padding:22px 22px 26px;min-height:340px;border-radius:14px;
+  background:radial-gradient(ellipse at 80% 20%,rgba(150,110,240,.35),transparent 55%),radial-gradient(ellipse at 15% 90%,rgba(247,170,222,.22),transparent 55%),#0A1640}
+.artemis-mock .am-head{font-family:'Fraunces',serif;color:#FFE9A8;font-size:1.45rem;display:flex;align-items:center;gap:10px;margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid #1C2C66}
+.artemis-mock .am-head svg{width:44px;height:22px}
+.artemis-mock p.am-msg{max-width:80%;margin:0;padding:10px 15px;border-radius:18px;font-size:.95rem;line-height:1.4}
+.artemis-mock p.am-msg.me{align-self:flex-end;background:#3BB4FF;color:#071034}
+.artemis-mock p.am-msg.her{align-self:flex-start;background:#16255C;color:#E6ECFF}
+.artemis-mock p.am-note{align-self:center;margin:4px 0 0;color:#FFE066;font-size:.85rem}
 @media(max-width:860px){.build,.build.flip{grid-template-columns:1fr}.build.flip .stage{order:0}#drone{height:340px}}
 
 /* about portrait */
@@ -523,6 +531,23 @@ details.moreprints summary::-webkit-details-marker{display:none}
         <button class="btn" id="vividBtn" aria-pressed="true">Shaders: on</button>
       </div>
     </div>
+
+    <div class="build">
+      <div class="stage artemis-mock" aria-hidden="true">
+        <div class="am-head"><svg viewBox="0 0 88 44"><polyline points="4,14 22,10 38,16 52,24 72,23 76,38 56,39 52,24" fill="none" stroke="#F0B92A" stroke-width="1.6" opacity=".7"/><g fill="#F0B92A"><circle cx="4" cy="14" r="2.6"/><circle cx="22" cy="10" r="2.6"/><circle cx="38" cy="16" r="2.6"/><circle cx="52" cy="24" r="2.6"/><circle cx="72" cy="23" r="2.6"/><circle cx="76" cy="38" r="2.6"/><circle cx="56" cy="39" r="2.6"/></g></svg>Artemis</div>
+        <p class="am-msg me">Do I have anything due soon?</p>
+        <p class="am-msg her">Yes. Your ME 121 homework is due Friday night, and the next WeBWorK closes tomorrow. I haven’t seen progress on either.</p>
+        <p class="am-msg me">I’ll do WeBWorK tomorrow</p>
+        <p class="am-msg her">Sure, see you at 5 AM.</p>
+        <p class="am-note">✓ Added to your calendar: study block, Thursday 7 to 9 pm</p>
+      </div>
+      <div>
+        <h3>Artemis</h3>
+        <p>My own AI assistant, built on Claude. Like Jarvis or Friday, but mine. She reads my email, Blackboard, WeBWorK, Gradescope and my calendar, keeps every deadline, and writes me a morning brief.</p>
+        <p>She can't change anything without my OK, and I can text her from my phone or call her and just talk, in English or Spanish.</p>
+        <a class="more" href="../artemis/how-it-works.html">How she works</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -743,9 +768,8 @@ details.moreprints summary::-webkit-details-marker{display:none}
       <div class="notes">
         <div><h3>On repeat</h3><p>Fast video game soundtracks when I study, musicals like Hamilton, Olivia Rodrigo, and weird, theatrical, story-like songs from bands like Bear Ghost and Lovejoy. Plus the Persona soundtracks, even though I've never played the games.</p><div class="pl"><a href="https://open.spotify.com/playlist/0tYoK6UNNgzSv1BfW91dSx">INTENSE</a><a href="https://open.spotify.com/playlist/62Op5QmRp2kFne7rZ0sumh">Yez</a><a href="https://open.spotify.com/playlist/0Az10vq22U6EaCMjunGRg6">Weird and Cool</a></div></div>
         <div><h3>Big screen</h3><p>IMAX or Dolby Cinema whenever I can. Caught the La La Land 10th anniversary re-release in Dolby, and begged my brother to visit Griffith Observatory in LA because of it. Also: Hamilton live in Rochester, Olivia Rodrigo’s GUTS tour, and the next Spider-Man on opening night, a promise kept from before my girlfriend and I were dating.</p></div>
-        <div><h3>At the table</h3><p>D&amp;D with friends back in Valencia, where I play Finnan "Cuentista" Tealeaf, a bard and rogue. Catan, Parchís with my grandparents (and a bowl of pipas), El mentiroso, poker nights, and La ruta del tesoro with my girlfriend's family. Also Magic: The Gathering and chess.</p></div>
-        <div><h3>Football</h3><p>Spain. 2026 World Cup champions. Still not over it.</p></div>
-        <div><h3>Also</h3><p>Photography, astronomy, model kits, and learning new instruments, one at a time.</p></div>
+        <div><h3>At the table</h3><p>Catan, Parchís with my grandparents (and a bowl of pipas), El mentiroso, poker nights with friends, and La ruta del tesoro with my girlfriend's family. Also Magic: The Gathering and chess.</p></div>
+        <div><h3>Also</h3><p>Photography, astronomy and model kits.</p></div>
       </div>
     </div>
   </div>
