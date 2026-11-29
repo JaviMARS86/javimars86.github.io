@@ -167,8 +167,6 @@ window.ES_PORTFOLIO = {
 "Not everything is a photo": "No todo son fotos",
 "I've always wished I was better at drawing and painting. This one came out right. It took about two hours, and it's one of my favorite things I've ever made.": "Siempre he querido dibujar y pintar mejor. Este me salió bien. Tardé unas dos horas y es de las cosas que más me gustan de todo lo que he hecho.",
 "The subject? Space, obviously.": "¿El tema? El espacio, obviamente.",
-"Looking up": "Mirando arriba",
-"August 12, 2026. Total solar eclipse from Rubielos de Mora, Teruel, with my family. The Sun was low, so I spent days checking horizon lines and totality times so a mountain wouldn't ruin it. It didn't. Scroll through it.": "12 de agosto de 2026. Eclipse total de sol desde Rubielos de Mora, Teruel, con mi familia. El Sol estaba bajo, así que me pasé días mirando el horizonte y las horas de la totalidad para que no nos lo tapara una montaña. No lo tapó. Baja para verlo.",
 "Before first contact, with my girlfriend. Glasses on, pipas ready.": "Antes del primer contacto, con mi novia. Gafas puestas, pipas listas.",
 "Phone selfie": "Selfi con el móvil",
 "Meet Apollo": "Este es Apollo",
@@ -268,5 +266,16 @@ window.ES_PORTFOLIO = {
 "Yes. Your ME 121 homework is due Friday night, and the next WeBWorK closes tomorrow. I haven’t seen progress on either.": "Sí. Los deberes de ME 121 son para el viernes por la noche, y el próximo WeBWorK cierra mañana. No he visto que hayas avanzado en ninguno.",
 "I’ll do WeBWorK tomorrow": "El WeBWorK lo hago mañana",
 "Sure, see you at 5 AM.": "Claro, nos vemos a las 5 de la mañana.",
-"✓ Added to your calendar: study block, Thursday 7 to 9 pm": "✓ Añadido al calendario: estudiar, jueves de 7 a 9 de la tarde"
+"✓ Added to your calendar: study block, Thursday 7 to 9 pm": "✓ Añadido al calendario: estudiar, jueves de 7 a 9 de la tarde",
+"The eclipse": "El eclipse",
+"<b>Partial</b>The Moon takes its first bite.": "<b>Parcial</b>La Luna le da el primer mordisco.",
+"<b>Totality</b>My favorite photo I’ve ever taken.": "<b>Totalidad</b>La mejor foto que he hecho.",
+"<b>The corona</b>The pink spot is a solar prominence.": "<b>La corona</b>El punto rosa es una protuberancia solar.",
+"<b>Same moment, phone</b>Not bad for a phone.": "<b>El mismo momento, con el móvil</b>No está mal para un móvil.",
+"<b>Town lights</b>The streetlights came on. In August, before sunset.": "<b>Las luces del pueblo</b>Se encendieron las farolas. En agosto, antes del atardecer.",
+"<b>Diamond ring</b>Totality is over.": "<b>Anillo de diamante</b>Se acaba la totalidad.",
+"<b>Partial again</b>Through a solar filter.": "<b>Parcial otra vez</b>Con filtro solar.",
+"<a href=\"../photography/\">How I take my photos, and how I planned the eclipse →</a>": "<a href=\"../photography/\">Cómo hago mis fotos, y cómo planeé el eclipse →</a>",
+"How I take my photos, and how I planned the eclipse →": "Cómo hago mis fotos, y cómo planeé el eclipse →",
+"How it works": "Cómo funciona"
 };
