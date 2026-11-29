@@ -23,6 +23,13 @@ export const ES = {
 "The stand by the door says what’s in here.": "El atril de la puerta te dice lo que hay aquí.",
 "A lobby and four wings. Click anywhere on the floor to walk there, or click a piece to look closer.": "Una entrada y cuatro alas. Haz clic en el suelo para ir a ese sitio, o en algo para verlo de cerca.",
 "See the repo ↗": "Ver el código ↗",
+"How it works ↗": "Cómo funciona ↗",
+"More about my photos ↗": "Más sobre mis fotos ↗",
+"The stage": "El escenario",
+"Musicals and concerts I’ve seen live, on the wall behind it. The mic is there if you want it.": "Musicales y conciertos que he visto en directo, en la pared de detrás. El micro está ahí por si lo quieres.",
+"Tickets & candy": "Entradas y chuches",
+"A tiny quadcopter we’re building as a group, steered by a simulation of a real fruit fly’s brain. The one flying around this room is a stand-in.": "Un dron muy pequeño que estamos haciendo en grupo, que se mueve con una simulación del cerebro de una mosca de verdad. El que vuela por la sala es uno de prueba.",
+"A tiny quadcopter we’re building as a group, steered by a simulation of a real fruit fly’s brain running on a laptop. This one is a stand-in until I can film the real one flying.": "Un dron muy pequeño que estamos haciendo en grupo, que se mueve con una simulación del cerebro de una mosca de verdad que corre en un portátil. Este es de prueba hasta que pueda grabar el de verdad volando.",
 "How she works ↗": "Cómo funciona ↗",
 
 "Welcome": "Bienvenido",
