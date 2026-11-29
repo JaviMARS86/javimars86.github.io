@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-title-es="Dron Fly-Brain · Cómo funciona">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fly-Brain drone · How it works</title>
+<meta name="description" content="The Fly-Brain drone: a tiny quadcopter steered by a simulated fruit fly brain. A group project by Javi Ibáñez Matles and friends.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../pages.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" data-site="../museum/" href="../museum/" data-es="&larr; Volver al palacio mental">&larr; Back to the mind palace</a>
+  <button class="chip" id="lang" aria-label="Español / English">ES</button>
+</header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="tag" data-es="Proyecto en grupo · en marcha">Group project · in progress</div>
+      <h1>Fly-Brain <em data-es="dron">drone</em></h1>
+      <p class="lede" data-es="Un dron muy pequeño que queremos que vuele con el cerebro de una mosca. No un dron con forma de mosca: un dron que se mueve según lo que decide una simulación del cerebro de una mosca de verdad.">A tiny quadcopter we want to fly with the brain of a fruit fly. Not a drone shaped like a fly: a drone steered by a simulation of a real fly's brain.</p>
+    </div>
+    <figure><img src="img/assembly.jpg" alt="3D render of the drone: an orange printed frame with four motors and propellers, a green circuit board and the camera board on top"><figcaption data-es="Render del diseño actual: el marco impreso, la placa y el ESP32 con la cámara encima.">Render of the current design: the printed frame, the board, and the ESP32 with its camera on top.</figcaption></figure>
+  </div>
+
+  <section><div class="wrap">
+    <h2 data-es="La idea">The idea</h2>
+    <p data-es="Hay un modelo del cerebro entero de la mosca de la fruta, hecho a partir de su mapa de conexiones (FlyWire, unas 139.000 neuronas, el modelo de Shiu et al. de 2024). Es demasiado grande para un dron, así que corre en un portátil. El dron le manda lo que ve, y el cerebro le dice hacia dónde ir.">There's a model of the whole fruit fly brain, built from its wiring map (FlyWire, about 139,000 neurons, Shiu et al.'s 2024 model). It's far too big for a drone, so it runs on a laptop. The drone sends it what it sees, and the brain tells it where to go.</p>
+    <div class="flow">
+      <span data-es="📷 La cámara del dron">📷 The drone's camera</span><b>→</b>
+      <span data-es="WiFi al portátil">WiFi to the laptop</span><b>→</b>
+      <span data-es="OpenCV busca cosas que se acercan o se mueven">OpenCV finds things coming closer or moving</span><b>→</b>
+      <span data-es="Activa las neuronas de la mosca que ven eso">Activates the fly neurons that see that</span><b>→</b>
+      <span data-es="Lee las neuronas que mandan girar o escapar">Reads the neurons that say turn or escape</span><b>→</b>
+      <span data-es="WiFi de vuelta: girar, subir, avanzar">WiFi back: turn, climb, go forward</span>
+    </div>
+    <p data-es="Por ejemplo: si algo se acerca muy rápido, en una mosca de verdad se activa la “Giant Fiber”, la neurona de escape. La idea es que el dron haga lo mismo. El objetivo es que el cerebro tome entre 5 y 10 decisiones por segundo.">For example: when something comes at a real fly fast, its “Giant Fiber”, the escape neuron, fires. The plan is for the drone to do the same. The goal is 5 to 10 brain decisions a second.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 data-es="El dron">The drone</h2>
+    <p data-es="Todo pedido en AliExpress, unos 43 $ en total. Una regla: solo piezas que se puedan soldar a mano.">Everything from AliExpress, about $43 in total. One rule: only parts we can solder by hand.</p>
+    <div class="parts">
+      <div class="part"><img src="img/part-esp.jpg" alt=""><div>ESP32-S3 CAM<small data-es="El ordenador de a bordo">The onboard computer</small></div></div>
+      <div class="part"><img src="img/part-cam.jpg" alt=""><div>OV2640<small data-es="El ojo de la mosca">The fly's eye</small></div></div>
+      <div class="part"><img src="img/part-mpu.jpg" alt=""><div>MPU6050<small data-es="Para mantener el equilibrio">Keeps it balanced</small></div></div>
+      <div class="part"><img src="img/part-m8520.jpg" alt=""><div data-es="4 motores 8520<small>Coreless, 2 en cada sentido</small>">4 × 8520 motors<small>Coreless, 2 each way</small></div></div>
+      <div class="part"><img src="img/part-props.jpg" alt=""><div data-es="Hélices de 55 mm<small>Y motores de repuesto para probar</small>">55 mm props<small>Plus spare motors for testing</small></div></div>
+      <div class="part"><img src="img/part-batt.jpg" alt=""><div data-es="Batería de 500 mAh<small>Entre 3 y 5 minutos de vuelo</small>">500 mAh battery<small>3 to 5 minutes of flight</small></div></div>
+      <div class="part"><img src="img/part-tps.jpg" alt=""><div>TPS63020<small data-es="3,3 V estables para el ESP32">Steady 3.3 V for the ESP32</small></div></div>
+      <div class="part"><img src="img/part-irlb.jpg" alt=""><div data-es="4 MOSFET IRLB8721<small>Encienden y apagan cada motor</small>">4 × IRLB8721 MOSFETs<small>Switch each motor</small></div></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 data-es="Dos versiones">Two versions</h2>
+    <div class="split">
+      <figure><img src="img/reva.jpg" alt="Render of the first version: an X-shaped green circuit board"><figcaption data-es="<b>Versión A: la placa es el marco</b>Una PCB en forma de X de 83 × 83 mm, unos 8,6 g. Sin marco aparte, pero grande para lo que hacía falta.">
+        <b>Rev A: the board is the frame</b>An X-shaped PCB, 83 × 83 mm, about 8.6 g. No separate frame, but bigger than it needed to be.</figcaption></figure>
+      <figure><img src="img/board-angle.jpg" alt="Render of the second version: a small square circuit board"><figcaption data-es="<b>Versión B, la actual: placa pequeña y marco impreso</b>Una placa de 46 × 44 mm (4,7 g) dentro de un marco impreso en 3D de una pieza (5,7 g en PLA), con 95 mm entre motores.">
+        <b>Rev B, the current one: small board, printed frame</b>A 46 × 44 mm board (4.7 g) inside a one-piece 3D-printed frame (5.7 g of PLA), with 95 mm between motors.</figcaption></figure>
+    </div>
+    <div class="grid four">
+      <div class="card"><div class="num">~10 g</div><div class="unit" data-es="marco + placa">frame + board</div></div>
+      <div class="card"><div class="num">12 mm</div><div class="unit" data-es="entre puntas de hélice">between prop tips</div></div>
+      <div class="card"><div class="num">60</div><div class="unit" data-es="agujeros para soldar">holes to solder</div></div>
+      <div class="card"><div class="num">0</div><div class="unit" data-es="errores en el DRC de KiCad">KiCad DRC errors</div></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 data-es="Dónde estamos">Where it's at</h2>
+    <ol class="steps">
+      <li class="done" data-es="Piezas pedidas, recibidas y medidas.">Parts ordered, arrived and measured.</li>
+      <li class="done" data-es="Placa de la versión B diseñada y comprobada, lista para pedir.">Rev B board designed and checked, ready to order.</li>
+      <li class="done" data-es="Marco impreso diseñado.">Printed frame designed.</li>
+      <li class="next" data-es="Imprimir el marco, soldar y montar.">Print the frame, solder and assemble.</li>
+      <li class="next" data-es="Poner en marcha el modelo del cerebro (la primera prueba: activar las neuronas del azúcar y que responda la neurona MN9).">Get the brain model running (first test: activate the sugar-sensing neurons and see MN9 fire).</li>
+      <li class="next" data-es="Los ojos: una webcam que detecte cosas acercándose y active la Giant Fiber.">The eyes: a webcam that spots things coming closer and fires the Giant Fiber.</li>
+      <li class="next" data-es="El firmware del dron, y el primer vuelo con el cerebro al mando.">The drone's firmware, and the first flight with the brain in charge.</li>
+    </ol>
+    <p><a href="https://github.com/akhleif-pixel/fly-brain-drone" data-es="Ver el código en GitHub ↗">See the code on GitHub ↗</a></p>
+  </div></section>
+</main>
+<footer>
+  <a data-site="../museum/" href="../museum/" data-es="Palacio mental">Mind palace</a>
+  <a data-site="../portfolio/" href="../portfolio/" data-es="Portafolio">Portfolio</a>
+  <a href="../artemis/how-it-works.html">Artemis</a>
+  <a href="../photography/" data-es="Fotografía">Photography</a>
+</footer>
+<script src="../pages.js"></script>
+</body>
+</html>
