@@ -61,6 +61,7 @@ nav.top ul a:hover{color:var(--chalk)}
 #globe:active{cursor:grabbing}
 #globe canvas{width:100%!important;height:100%!important}
 .glabel{position:absolute;left:0;top:0;font-family:var(--serif);font-size:.95rem;color:var(--gold);pointer-events:none;white-space:nowrap;transition:opacity .3s;text-shadow:0 1px 8px var(--deep)}
+.glabel.pin{color:#ff9384;font-size:.85rem;opacity:0;transition:opacity .15s}
 .reveal{opacity:0;transform:translateY(24px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
 .reveal.d1{animation-delay:.15s}.reveal.d2{animation-delay:.35s}.reveal.d3{animation-delay:.6s}.reveal.d4{animation-delay:.8s}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -325,7 +326,7 @@ details.moreprints summary::-webkit-details-marker{display:none}
   <div>
     <h1><span class="reveal d1">Javi A.</span><span class="l2 reveal d2">Ibáñez Matles</span></h1>
     <p class="sub reveal d3">Mechanical engineering student at the University of Rochester. I build things, break some of them, and fix most of those.</p>
-    <p class="route reveal d4"><i></i>Benetússer, Valencia to Rochester, NY. Drag the globe.</p>
+    <p class="route reveal d4"><i></i>Benetússer, Valencia to Rochester, NY. The red pins are everywhere else I’ve been. Drag the globe.</p>
   </div>
   <div id="globe" aria-label="3D globe with a flight path from Valencia, Spain to Rochester, New York" role="img">
     <span class="glabel" id="gA">Benetússer</span>
@@ -961,6 +962,54 @@ function whileVisible(el, frame){
     lbl.style.opacity = facing > 0.15 && arcP > 0.98 ? 1 : 0;
   }
 
+  // red pins: places I've been (Benetússer and Rochester are the gold ones). Hover or tap one to see where it is.
+  const PINS = [
+    ['San Diego','San Diego',32.72,-117.16], ['Los Angeles','Los Ángeles',34.05,-118.24],
+    ['Michigan (Detroit, Ann Arbor)','Míchigan (Detroit, Ann Arbor)',42.4,-83.3],
+    ['Niagara Falls','Cataratas del Niágara',43.08,-79.07], ['Washington, D.C.','Washington D. C.',38.9,-77.04],
+    ['London','Londres',51.51,-0.13], ['Brighton','Brighton',50.82,-0.14], ['Paris','París',48.86,2.35],
+    ['Munich','Múnich',48.14,11.58], ['Neuschwanstein','Neuschwanstein',47.56,10.75],
+    ['Rome','Roma',41.9,12.5], ['Florence','Florencia',43.77,11.26], ['Andorra','Andorra',42.51,1.52],
+    ['Madrid','Madrid',40.42,-3.7], ['Oviedo','Oviedo',43.36,-5.85], ['Cangas de Onís','Cangas de Onís',43.35,-5.13],
+    ['Picos de Europa & Covadonga','Picos de Europa y Covadonga',43.23,-4.9], ['León','León',42.6,-5.57], ['Astorga','Astorga',42.46,-6.06],
+    ['Santiago de Compostela','Santiago de Compostela',42.88,-8.54], ['Finisterre','Finisterre',42.91,-9.26], ['Islas Cíes','Islas Cíes',42.22,-8.9],
+    ['Rubielos de Mora (the eclipse)','Rubielos de Mora (el eclipse)',40.19,-0.65], ['Denia','Denia',38.84,0.11], ['La Manga','La Manga',37.64,-0.72]
+  ];
+  const heads = PINS.map(p => vec(p[2], p[3], 1.034));
+  { const up = new THREE.Vector3(0, 1, 0), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1);
+    const headI = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0085, 12, 8), new THREE.MeshBasicMaterial({ color: 0xE0473C }), PINS.length);
+    const stemI = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.0018, 0.0018, 0.034, 6), new THREE.MeshBasicMaterial({ color: 0xd9d4c8 }), PINS.length);
+    heads.forEach((P, i) => { const n = P.clone().normalize(); q.setFromUnitVectors(up, n);
+      m4.compose(P, q, one); headI.setMatrixAt(i, m4);
+      m4.compose(n.clone().multiplyScalar(1.017), q, one); stemI.setMatrixAt(i, m4); });
+    spin.add(stemI, headI); }
+  const gP = document.createElement('span'); gP.className = 'glabel pin'; el.appendChild(gP);
+  let hot = -1, mx = -1e4, my = -1e4;
+  function pickPin(){
+    let best = -1, bd = 16 * 16;
+    heads.forEach((P, i) => {
+      tmp.copy(P); spin.localToWorld(tmp); nrm.copy(tmp).normalize(); camDir.copy(cam.position).sub(tmp).normalize();
+      if (nrm.dot(camDir) < 0.2) return;
+      tmp.project(cam); const x = (tmp.x * 0.5 + 0.5) * W, y = (-tmp.y * 0.5 + 0.5) * H, d = (x - mx) ** 2 + (y - my) ** 2;
+      if (d < bd){ bd = d; best = i; } });
+    return best;
+  }
+  function placePin(){
+    if (hot < 0){ gP.style.opacity = 0; return; }
+    tmp.copy(heads[hot]); spin.localToWorld(tmp); nrm.copy(tmp).normalize(); camDir.copy(cam.position).sub(tmp).normalize();
+    if (nrm.dot(camDir) < 0.2){ hot = -1; gP.style.opacity = 0; return; }
+    tmp.project(cam);
+    gP.textContent = PINS[hot][document.documentElement.lang === 'es' ? 1 : 0];
+    gP.style.transform = `translate(${Math.round((tmp.x * 0.5 + 0.5) * W + 10)}px, ${Math.round((-tmp.y * 0.5 + 0.5) * H - 12)}px)`;
+    gP.style.opacity = 1;
+  }
+  const aim = e => { const r = el.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; };
+  let downX = 0, downY = 0;
+  el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || dragging) return; aim(e); const h = pickPin(); if (h !== hot){ hot = h; kick(); } el.style.cursor = h >= 0 ? 'pointer' : ''; });
+  el.addEventListener('pointerleave', () => { hot = -1; kick(); });
+  el.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; });
+  el.addEventListener('pointerup', e => { if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) return; aim(e); hot = pickPin(); kick(); });
+
   // drag to spin
   let vel = 0, dragging = false, lx = 0, ly = 0, tiltT = 0.42;
   el.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; el.setPointerCapture(e.pointerId); });
@@ -1001,6 +1050,7 @@ function whileVisible(el, frame){
     renderer.render(scene, cam);
     placeLabel(gA, A, W, H, 12);
     placeLabel(gB, B, W, H, -gB.offsetWidth - 12);
+    placePin();
   });
 })();
 

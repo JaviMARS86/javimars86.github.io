@@ -20,7 +20,7 @@ window.ES_PORTFOLIO = {
 "Javi A.": "Javi A.",
 "Ibáñez Matles": "Ibáñez Matles",
 "Mechanical engineering student at the University of Rochester. I build things, break some of them, and fix most of those.": "Estudio Ingeniería Mecánica en la University of Rochester. Construyo cosas, rompo algunas y arreglo casi todas.",
-"<i></i>Benetússer, Valencia to Rochester, NY. Drag the globe.": "<i></i>De Benetússer, Valencia, a Rochester, NY. Arrastra el globo.",
+"<i></i>Benetússer, Valencia to Rochester, NY. The red pins are everywhere else I’ve been. Drag the globe.": "<i></i>De Benetússer, Valencia, a Rochester, NY. Los pines rojos son los demás sitios donde he estado. Arrastra el globo.",
 "I've wanted a lot of jobs. Actor, writer, YouTuber, astronaut. The common thread is building whatever I want. So: engineering.": "He querido ser muchas cosas. Actor, escritor, youtuber, astronauta. Lo que tienen en común es construir lo que yo quiera. Así que: ingeniería.",
 "Me and Apollo. He gets his own section further down.": "Apollo y yo. Tiene su propia sección más abajo.",
 "I'm Javi. Spanish and American, raised in Benetússer, Valencia, with a mom from Michigan. That means pretty much every summer on this side of the Atlantic.": "Soy Javi. Español y americano, de Benetússer, Valencia, con una madre de Michigan. Así que casi todos los veranos los paso en este lado del Atlántico.",
