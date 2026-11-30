@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>The Pawsitive Cafe — concept design</title>
+  <meta name="description" content="Concept redesign for The Pawsitive Cafe, Rochester's downtown cat cafe. Not the official website.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Icon sprite (hand-drawn simple shapes; social glyphs are simplified marks used only to link to the cafe's own accounts) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-paw" viewBox="0 0 64 64"><ellipse cx="18" cy="22" rx="6" ry="8"/><ellipse cx="32" cy="14" rx="6" ry="8"/><ellipse cx="46" cy="22" rx="6" ry="8"/><ellipse cx="54" cy="36" rx="5" ry="7"/><path d="M32 30c-10 0-18 12-18 20 0 6 5 8 10 7 4-1 5-3 8-3s4 2 8 3c5 1 10-1 10-7 0-8-8-20-18-20z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 64 64"><path d="M32 56S6 40 6 22C6 13 13 7 21 7c5 0 9 3 11 7 2-4 6-7 11-7 8 0 15 6 15 15 0 18-26 34-26 34z"/></symbol>
+    <symbol id="i-yarn" viewBox="0 0 64 64"><circle cx="30" cy="30" r="22"/><path d="M12 22c10 2 26 14 30 28M18 12c10 6 22 22 24 36M40 10c-8 10-20 16-30 30M50 20c-14 6-26 20-30 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M50 46c6 4 8 10 4 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-cat" viewBox="0 0 64 64"><path d="M14 8l8 12c3-1 7-2 10-2s7 1 10 2l8-12 2 18c3 4 4 8 4 12 0 12-11 20-24 20S8 50 8 38c0-4 1-8 4-12z"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 64 64"><path d="M6 32c8-12 20-16 32-14 6 1 11 4 14 8l8-8v28l-8-8c-3 4-8 7-14 8-12 2-24-2-32-14z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 011 1v11a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>
+
+  <div class="concept-banner" role="note">
+    Concept design by Javi Ibanez Matles — not the official website of The Pawsitive Cafe.
+  </div>
+
+  <div class="topbar">
+    <p class="topbar-info">115 East Ave, Rochester · Reservations required</p>
+    <div class="socials" aria-label="Social media">
+      <a href="https://www.instagram.com/pawsitivecaferoc" target="_blank" rel="noopener" aria-label="Instagram @pawsitivecaferoc"><svg class="ico"><use href="#i-insta"/></svg><span>@pawsitivecaferoc</span></a>
+      <a href="https://www.facebook.com/pawsitivecaferoc" target="_blank" rel="noopener" aria-label="Facebook /pawsitivecaferoc"><svg class="ico"><use href="#i-fb"/></svg><span>Facebook</span></a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="The Pawsitive Cafe, back to top">
+      <span class="logo-slot" title="Logo placeholder: replace with the cafe's logo"><svg class="ico-lg"><use href="#i-paw"/></svg></span>
+      <span class="brand-name">The Pawsitive Cafe</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <details class="nav-menu">
+        <summary>Menu</summary>
+        <ul>
+          <li><a href="#visit">Visit &amp; Book</a></li>
+          <li><a href="#rules">Rules of the Cat Cafe</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#parties">Parties &amp; Private Events</a></li>
+          <li><a href="#offerings">Cafe Offerings</a></li>
+          <li><a href="#adopt">Cats for Adoption</a></li>
+          <li><a href="#kitties">Meet Our Management Kitties</a></li>
+          <li><a href="#team">Meet Our Team</a></li>
+          <li><a href="#volunteer">Volunteer With Us</a></li>
+          <li><a href="#donate">Donate</a></li>
+          <li><a href="#found">Found or Cat Surrender</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </details>
+      <a class="btn btn-small" href="https://thepawsitivecafe.as.me" target="_blank" rel="noopener">Reserve</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <svg class="deco deco-1" aria-hidden="true"><use href="#i-paw"/></svg>
+      <svg class="deco deco-2" aria-hidden="true"><use href="#i-heart"/></svg>
+      <svg class="deco deco-3" aria-hidden="true"><use href="#i-yarn"/></svg>
+      <div class="hero-text">
+        <p class="eyebrow">Downtown Rochester's first cat cafe</p>
+        <h1>Coffee, cuddles &amp; cats looking for a home.</h1>
+        <p class="lead">Sip something local, relax in our cat lounge, and meet rescue cats who are all hoping to find their forever family.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://thepawsitivecafe.as.me" target="_blank" rel="noopener">Reserve your spot</a>
+          <a class="btn btn-ghost" href="#adopt">Meet the adoptables</a>
+        </div>
+      </div>
+      <div class="hero-collage">
+        <div class="photo p-tall" role="img" aria-label="Photo placeholder: cats lounging in the cafe"><svg class="ico"><use href="#i-camera"/></svg><span>Lounge photo</span></div>
+        <div class="photo p-pink" role="img" aria-label="Photo placeholder: a cat close-up"><svg class="ico"><use href="#i-camera"/></svg><span>Cat close-up</span></div>
+        <div class="photo p-yellow" role="img" aria-label="Photo placeholder: a latte or drink"><svg class="ico"><use href="#i-camera"/></svg><span>Latte / drinks</span></div>
+      </div>
+    </section>
+
+    <!-- QUICK INFO -->
+    <section class="quick-info" aria-label="Hours and location at a glance">
+      <div class="qi qi-teal"><h2>Open</h2><p>Mon, Thu, Fri · 1–9 PM<br>Sat · 11 AM–9 PM<br>Sun · 11 AM–7 PM <span class="confirm">confirm</span></p></div>
+      <div class="qi qi-coral"><h2>Closed</h2><p>Tuesday &amp; Wednesday</p></div>
+      <div class="qi qi-yellow"><h2>Find us</h2><p>115 East Ave<br>Rochester, NY 14604<br><a href="https://www.google.com/maps/search/?api=1&amp;query=115+East+Ave+Rochester+NY+14604" target="_blank" rel="noopener">Open in Maps →</a></p></div>
+    </section>
+
+    <!-- VISIT -->
+    <section id="visit" class="section">
+      <div class="section-head"><svg class="ico-head" aria-hidden="true"><use href="#i-paw"/></svg><h2>Plan your visit</h2></div>
+      <ol class="steps">
+        <li><span class="step-num">1</span><div><h3>Reserve a time</h3><p>Visits are by reservation so the cats stay happy and relaxed. <a href="https://thepawsitivecafe.as.me" target="_blank" rel="noopener">Book online</a>.</p></div></li>
+        <li><span class="step-num">2</span><div><h3>Check in &amp; grab a drink</h3><p>Coffee, tea, matcha, sodas and treats from Rochester-area makers.</p></div></li>
+        <li><span class="step-num">3</span><div><h3>Hang out with the cats</h3><p>Wash up, read the <a href="#rules">cafe rules</a>, and let the cats come to you.</p></div></li>
+      </ol>
+      <div class="note-card">
+        <h3>Admission</h3>
+        <p>Your admission fee goes straight to caring for the cats. <span class="confirm">Session lengths &amp; prices: confirm with owner</span></p>
+        <p class="small">There are no refunds, but we're happy to reschedule. Just email us.</p>
+      </div>
+    </section>
+
+    <!-- RULES -->
+    <section id="rules" class="section alt">
+      <div class="section-head"><svg class="ico-head" aria-hidden="true"><use href="#i-heart"/></svg><h2>Rules of the Cat Cafe</h2></div>
+      <p>A few simple rules keep our cats healthy, safe and happy.</p>
+      <ol class="rules">
+        <li><strong>Clean hands.</strong> Wash or sanitize before and after the lounge, and before touching any cat.</li>
+        <li><strong>Stay calm.</strong> Please don't chase cats. If a cat walks away, it's done for now.</li>
+        <li><strong>Paws on the ground.</strong> Most cats don't like being picked up, so keep them on the floor. Playing is encouraged!</li>
+        <li><strong>Keep it quiet.</strong> No yelling or squealing.</li>
+        <li><strong>Move slowly.</strong> No running or jumping. Approach cats slowly and quietly.</li>
+        <li><strong>Let sleeping cats lie.</strong> Gentle pets are okay, but don't wake or lift them. Some cats are a little sassy, and staff will point them out.</li>
+        <li><strong>Be observant.</strong> <span class="confirm">add wording from owner</span></li>
+        <li><strong>Photos welcome.</strong> Please, no flash. Tag us <a href="https://www.instagram.com/pawsitivecaferoc" target="_blank" rel="noopener">@pawsitivecaferoc</a>!</li>
+        <li><strong>No outside treats.</strong> Only feed cats what staff give you, and never leave food unattended, even when they beg.</li>
+        <li><strong>Watch your kids.</strong> All ages are welcome with supervision. Play at cat level, don't whip wands or throw toys, put toys away when you're done, and don't tug back if a cat catches a toy.</li>
+        <li><strong>Spread positivity.</strong> <span class="confirm">add wording from owner</span></li>
+        <li><strong>Respect other guests.</strong> Please don't take a cat away from someone else.</li>
+        <li><strong>Be a happy pack.</strong> Follow staff requests, and don't move decorations, cat furniture, tunnels or hides. Hang coats on the airlock rack and keep your things in the designated areas.</li>
+      </ol>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="section-head"><svg class="ico-head" aria-hidden="true"><use href="#i-yarn"/></svg><h2>FAQ</h2></div>
+      <div class="faq">
+        <details><summary>Do I need a reservation?</summary><p>Yes. Please <a href="https://thepawsitivecafe.as.me" target="_blank" rel="noopener">book online</a> before you come.</p></details>
+        <details><summary>Is there an age limit?</summary><p>Guests 16 and older may visit on their own. Younger guests need a parent or guardian, who should book a spot too.</p></details>
+        <details><summary>Where does my admission fee go?</summary><p>Straight to the cats' care: food, litter and vet visits.</p></details>
+        <details><summary>Can I get a refund?</summary><p>We don't offer refunds, but we're happy to reschedule. Just email <a href="mailto:pawsitivecafe@gmail.com">pawsitivecafe@gmail.com</a>.</p></details>
+        <details><summary>Where do I park?</summary><p>Street parking on East Ave is $2/hour, and free on weekends. The East End Garage is $2/hour, with entrances on Swan, Scio and East Main Streets. Evening Eastman Theatre events can fill parking fast, so leave extra time.</p></details>
+        <details><summary>Are all the cats adoptable?</summary><p>All our lounge cats are! Our resident "management kitties" stay with us. See <a href="#adopt">Cats for Adoption</a>.</p></details>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events" class="section alt">
+      <div class="section-head"><svg class="ico-head" aria-hidden="true"><use href="#i-paw"/></svg><h2>Upcoming events</h2></div>
+      <p class="small">December 2026 <span class="confirm">confirm dates before publishing</span></p>
+      <div class="cards events">
+        <article class="card ev-lavender">
+          <p class="date"><span>Dec</span><strong>6</strong></p>
+          <div><h3>D&amp;D One-Shots in the Lounge</h3><p>Sun · 6:00 PM · $30/person · 6 per table</p><p class="small">Three game masters, three adventures: a murder mystery, a Blades in the Dark heist and a Root RPG one-shot.</p></div>
+        </article>
+        <article class="card ev-teal">
+          <p class="date"><span>Dec</span><strong>8</strong></p>
+          <div><h3>Beginner Yoga with Cats</h3><p>Tue · 6:30 PM · $20/person · 20 spots</p><p class="small">Led by a local yoga instructor. <span class="confirm">Special event on a usually-closed day? Confirm.</span></p></div>
+        </article>
+        <article class="card ev-coral">
+          <p class="date"><span>Dec</span><strong>13</strong></p>
+          <div><h3>Ornament Painting &amp; Cocoa</h3><p>Sun · 6–8 PM · $20/person · 16 spots</p><p class="small">Paint a wooden ornament with hot cocoa. All supplies included.</p></div>
+        </article>
+        <article class="card ev-yellow">
+          <p class="date"><span>Dec</span><strong>17</strong></p>
+          <div><h3>Coloring with Cats</h3><p>Thu · 6–8 PM · $20 admission</p><p class="small">Relax with cat-themed coloring pages and lounge kitties.</p></div>
+        </article>
+      </div>
+      <p><a class="btn" href="https://thepawsitivecafe.as.me" target="_blank" rel="noopener">Book an event</a></p>
+    </section>
+
+    <!-- PARTIES -->
+    <section id="parties" class="section">
+      <div class="section-head"><svg class="ico-head" aria-hidden="true"><use href="#i-heart"/></svg><h2>Parties &amp; private events</h2></div>
+      <div class="split">
+        <div>
+          <p>Have the whole cafe and cat lounge to yourselves for birthdays, pre-wedding parties or office team building.</p>
+          <div class="price-row">
+            <div class="price"><strong>$180</strong><span>1 hour</span></div>
+            <div class="price"><strong>$350</strong><span>2 hours</span></div>
+          </div>
+          <ul class="ticks">
+            <li>Free movement between the cafe and cat lounge</li>
+            <li>Paper plates and cups provided, and the cats, of course</li>
+            <li>Bring your own food and drinks (no alcohol, please)</li>
+            <li>Book at least two weeks ahead and arrive 15 minutes early</li>
+            <li>A $50 deposit holds your date</li>
+          </ul>
+          <p class="small">Group size: <span class="confirm">confirm with owner</span></p>
+          <a class="btn" href="https://forms.gle/yisAeaskZ3kaUsWZ6" target="_blank" rel="noopener">Request a private event</a>
+        </div>
+        <div class="photo p-lavender p-wide" role="img" aria-label="Photo placeholder: a party in the cat lounge"><svg class="ico"><use href="#i-camera"/></svg><span>Party photo</span></div>
+      </div>
+    </section>
+
+    <!-- OFFERINGS -->
+    <section id="offerings" class="section alt">
+      <div class="section-head"><svg class="ico-head" aria-hidden="true"><use href="#i-fish"/></svg><h2>Cafe offerings</h2></div>
+      <p>We proudly pour and bake with Rochester-area makers.</p>
+      <div class="cards menu">
+        <div class="card m-brown"><h3>Coffee</h3><p>Regular and flavored drip coffee from <strong>Canal Town Coffee Roasters</strong>.</p></div>
+        <div class="card m-teal"><h3>Tea</h3><p>Herbal, black, chai, green and white teas from <strong>Happy Earth Tea</strong>.</p></div>
+        <div class="card m-green"><h3>Matcha</h3><p>Ceremonial matcha shots and lattes with oat, almond or dairy milk. Try lavender or vanilla.</p></div>
+        <div class="card m-coral"><h3>Hot chocolate</h3><p>Dark or Peppermint, from <strong>Laughing Gull Chocolates</strong>.</p></div>
+        <div class="card m-yellow"><h3>Sodas</h3><p>Hand-mixed signature sodas, or build your own.</p></div>
+        <div class="card m-pink"><h3>Treats</h3><p>Vegan, gluten-free brownies, cookies, blondies and peanut butter rice crispy treats from <strong>Red Fern</strong>.</p></div>
+      </div>
+      <p class="small"><span class="confirm">Menu prices &amp; drink names: confirm with owner</span></p>
+    </section>
+
+    <!-- ADOPT -->
+    <section id="adopt" class="section">
+      <div class="section-head"><svg class="ico-head" aria-hidden="true"><use href="#i-cat"/></svg><h2>Cats for adoption</h2></div>
+      <p>Every cat in our lounge is looking for a home. Fall in love during your visit? Here's how adoption works:</p>
+      <ol class="mini-steps">
+        <li>Talk to a staff member first. We work with several rescues, so we'll point you to the right one.</li>
+        <li>Apply with that cat's rescue partner. You must be 21 or older.</li>
+        <li>If your application looks good, the rescue will email you. All applications for the same cat are considered equally.</li>
+      </ol>
+      <p class="small">Questions about your application? Email <a href="mailto:pawsitivecafe@gmail.com">pawsitivecafe@gmail.com</a>. <span class="confirm">Rescue partner names &amp; adoption fees: confirm</span></p>
+      <div class="gallery">
+        <figure class="photo p-pink"><svg class="ico"><use href="#i-camera"/></svg><figcaption>Adoptable cat<br><small>name · age</small></figcaption></figure>
+        <figure class="photo p-teal"><svg class="ico"><use href="#i-camera"/></svg><figcaption>Adoptable cat<br><small>name · age</small></figcaption></figure>
+        <figure class="photo p-yellow"><svg class="ico"><use href="#i-camera"/></svg><figcaption>Adoptable cat<br><small>name · age</small></figcaption></figure>
+        <figure class="photo p-lavender"><svg class="ico"><use href="#i-camera"/></svg><figcaption>Adoptable cat<br><small>name · age</small></figcaption></figure>
+        <figure class="photo p-coral"><svg class="ico"><use href="#i-camera"/></svg><figcaption>Adoptable cat<br><small>name · age</small></figcaption></figure>
+        <figure class="photo p-green"><svg class="ico"><use href="#i-camera"/></svg><figcaption>Adoptable cat<br><small>name · age</small></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- KITTIES -->
+    <section id="kitties" class="section alt">
+      <svg class="deco deco-4" aria-hidden="true"><use href="#i-yarn"/></svg>
+      <div class="section-head"><svg class="ico-head" aria-hidden="true"><use href="#i-paw"/></svg><h2>Meet our management kitties</h2></div>
+      <p>Our resident cats run the place. Say hi when you visit!</p>
+      <div class="cards kitties">
+        <article class="kitty"><div class="photo p-brown" role="img" aria-label="Photo placeholder: Chester"><svg class="ico"><use href="#i-camera"/></svg></div><h3>Chester</h3><p class="role">Greeter Cat · 4 yrs</p><p>A snuggly orange dilute who greets guests at the door and looks after the kittens. He came as a foster and never left.</p></article>
+        <article class="kitty"><div class="photo p-lavender" role="img" aria-label="Photo placeholder: Onyx"><svg class="ico"><use href="#i-camera"/></svg></div><h3>Onyx</h3><p class="role">The Fortuitous, Slayer of Your Valuables · 2 yrs</p><p>A playful, high-energy black cat who shadows her favorite humans.</p></article>
+        <article class="kitty"><div class="photo p-yellow" role="img" aria-label="Photo placeholder: Nova"><svg class="ico"><use href="#i-camera"/></svg></div><h3>Nova</h3><p class="role">The Brightest Star · 2 yrs</p><p>Gentle and affectionate, loves climbing high, and is a little bossy with the other cats. Greta's mom.</p></article>
+        <article class="kitty"><div class="photo p-coral" role="img" aria-label="Photo placeholder: Greta"><svg class="ico"><use href="#i-camera"/></svg></div><h3>Greta</h3><p class="role">Our Little Gremlin · 1 yr</p><p>A chaotic, playful calico who loves wand toys, shoes and laps.</p></article>
+        <article class="kitty"><div class="photo p-teal" role="img" aria-label="Photo placeholder: Augustus"><svg class="ico"><use href="#i-camera"/></svg></div><h3>Augustus</h3><p class="role">The Regal King Cat</p><p>Lived outdoors for about four years before coming inside. Now he's calm and loves a good lap.</p></article>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="section">
+      <div class="section-head"><svg class="ico-head" aria-hidden="true"><use href="#i-heart"/></svg><h2>Meet our team</h2></div>
+      <p>The humans who keep the coffee hot and the cats happy. <span class="confirm">Team names, photos &amp; bios: provided by owner</span></p>
+      <div class="gallery team">
+        <figure class="photo p-yellow"><svg class="ico"><use href="#i-camera"/></svg><figcaption>Team member<br><small>name · role</small></figcaption></figure>
+        <figure class="photo p-pink"><svg class="ico"><use href="#i-camera"/></svg><figcaption>Team member<br><small>name · role</small></figcaption></figure>
+        <figure class="photo p-teal"><svg class="ico"><use href="#i-camera"/></svg><figcaption>Team member<br><small>name · role</small></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- VOLUNTEER -->
+    <section id="volunteer" class="section alt">
+      <div class="section-head"><svg class="ico-head" aria-hidden="true"><use href="#i-paw"/></svg><h2>Volunteer with us</h2></div>
+      <div class="split">
+        <div>
+          <p>Help care for 25–30 cats and keep the lounge sparkling. It's real work, and it's really rewarding.</p>
+          <ul class="ticks">
+            <li>Litter boxes, surfaces, sweeping, mopping and dishes</li>
+            <li>Morning wet-food feedings, plus tidying toys and helping guests</li>
+            <li>Social media help (including TikTok) is a bonus!</li>
+            <li>Shifts: mornings 9:30–10:30 AM or afternoons from 12:30 PM</li>
+            <li>Volunteers must be 18 or older and commit to a weekly slot. Give 48 hours' notice if you can't make it.</li>
+          </ul>
+          <p class="small">The process: apply, we email you, then a meet &amp; greet and training.</p>
+          <div class="btn-row">
+            <a class="btn" href="https://forms.gle/wKktyus5GNuYiG7MA" target="_blank" rel="noopener">Apply to volunteer</a>
+            <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSelrIdzLCBDQ6pw8Lsu9-ahI6gBXWpVAuZcKVU03zuCpzUBYQ/viewform" target="_blank" rel="noopener">Apply to foster</a>
+          </div>
+        </div>
+        <div class="photo p-green p-wide" role="img" aria-label="Photo placeholder: volunteers with cats"><svg class="ico"><use href="#i-camera"/></svg><span>Volunteers photo</span></div>
+      </div>
+    </section>
+
+    <!-- DONATE -->
+    <section id="donate" class="section">
+      <div class="section-head"><svg class="ico-head" aria-hidden="true"><use href="#i-heart"/></svg><h2>Donate</h2></div>
+      <p>Food, litter and medical care (vaccines, spay/neuter and medication) are our biggest needs. Wishlist gifts go to Pawsitive Cat Rescue, a 501(c)(3).</p>
+      <div class="cards donate">
+        <div class="card d-coral"><svg class="ico-card" aria-hidden="true"><use href="#i-heart"/></svg><h3>Sponsor a cat</h3><p>$25, tax-deductible. You'll get a thank-you card and photos.</p><p class="small"><span class="confirm">donation button link: from owner</span></p></div>
+        <div class="card d-teal"><svg class="ico-card" aria-hidden="true"><use href="#i-fish"/></svg><h3>Shop a wishlist</h3><p><a href="https://www.amazon.com/hz/wishlist/ls/1PDGDM9UITWUF" target="_blank" rel="noopener">Amazon wishlist</a><br><a href="https://www.chewy.com/g/pawsitive-cat-rescue_b136977167" target="_blank" rel="noopener">Chewy wishlist</a></p></div>
+        <div class="card d-yellow"><svg class="ico-card" aria-hidden="true"><use href="#i-yarn"/></svg><h3>Drop off supplies</h3><p>During open hours: litter, canned food, unopened dry food, carriers, gently used cat furniture, towels and blankets.</p></div>
+        <div class="card d-lavender"><svg class="ico-card" aria-hidden="true"><use href="#i-paw"/></svg><h3>Give monthly</h3><p>Email us or send a DM on Instagram to set up a monthly gift.</p></div>
+      </div>
+    </section>
+
+    <!-- FOUND / SURRENDER -->
+    <section id="found" class="section alt">
+      <div class="section-head"><svg class="ico-head" aria-hidden="true"><use href="#i-cat"/></svg><h2>Found a cat, or need to rehome one?</h2></div>
+      <div class="faq">
+        <details open><summary>I found a cat</summary>
+          <ol>
+            <li>Check for a collar or ID, and have a vet or pet store scan for a microchip.</li>
+            <li>Post on social media, <a href="https://www.lollypop.org" target="_blank" rel="noopener">Lollypop Farm</a> and <a href="https://www.24petconnect.com" target="_blank" rel="noopener">24Petconnect</a>, and check those sites for lost-cat matches.</li>
+            <li>If it's safe, keep the cat in a separate room away from your pets.</li>
+            <li>If the cat seems abandoned, email <a href="mailto:pawsitivecafe@gmail.com">pawsitivecafe@gmail.com</a> with details. We'll help if we have space.</li>
+          </ol>
+        </details>
+        <details><summary>Community (feral) cats</summary><p>We can't take in feral cats. Please contact <a href="https://rockats.org" target="_blank" rel="noopener">RocKats</a> or <a href="https://19wca.org" target="_blank" rel="noopener">19th Ward Community Cats</a> for trap-neuter-return help.</p></details>
+        <details><summary>Surrendering a cat</summary>
+          <p>Space is limited and we can't guarantee we can accept a cat. Cats we take in may live at the cafe or with a foster. Email <a href="mailto:pawsitivecafe@gmail.com">pawsitivecafe@gmail.com</a> and include:</p>
+          <ul class="ticks cols">
+            <li>Reason for surrender</li><li>Health history</li><li>Litter habits</li><li>Current food</li><li>Spayed or neutered?</li><li>Microchipped?</li><li>Indoor or outdoor?</li><li>Good with cats, dogs or kids?</li><li>OK with loud noises?</li><li>Any bites, scratches or fears?</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <div class="split">
+        <div>
+          <div class="section-head"><svg class="ico-head" aria-hidden="true"><use href="#i-paw"/></svg><h2>Visit &amp; contact</h2></div>
+          <p class="address">115 East Ave<br>Rochester, NY 14604</p>
+          <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=115+East+Ave+Rochester+NY+14604" target="_blank" rel="noopener">Open in Maps</a></p>
+          <ul class="contact-list">
+            <li>Email: <a href="mailto:pawsitivecafe@gmail.com">pawsitivecafe@gmail.com</a></li>
+            <li>Phone: <a href="tel:+15854344104">(585) 434-4104</a> <span class="confirm">confirm</span></li>
+          </ul>
+        </div>
+        <table class="hours">
+          <caption>Hours</caption>
+          <tr><th scope="row">Monday</th><td>1–9 PM</td></tr>
+          <tr><th scope="row">Tuesday</th><td>Closed</td></tr>
+          <tr><th scope="row">Wednesday</th><td>Closed</td></tr>
+          <tr><th scope="row">Thursday</th><td>1–9 PM</td></tr>
+          <tr><th scope="row">Friday</th><td>1–9 PM</td></tr>
+          <tr><th scope="row">Saturday</th><td>11 AM–9 PM</td></tr>
+          <tr><th scope="row">Sunday</th><td>11 AM–7 PM <span class="confirm">confirm</span></td></tr>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <svg class="footer-paws" aria-hidden="true"><use href="#i-paw"/></svg>
+    <p class="footer-name">The Pawsitive Cafe</p>
+    <p>115 East Ave, Rochester, NY 14604 · <a href="mailto:pawsitivecafe@gmail.com">pawsitivecafe@gmail.com</a></p>
+    <div class="socials socials-footer" aria-label="Social media">
+      <a href="https://www.instagram.com/pawsitivecaferoc" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-insta"/></svg><span>Instagram</span></a>
+      <a href="https://www.facebook.com/pawsitivecaferoc" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico"><use href="#i-fb"/></svg><span>Facebook</span></a>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#visit">Book</a><a href="#offerings">Menu</a><a href="#events">Events</a><a href="#adopt">Adopt</a><a href="#volunteer">Volunteer</a><a href="#donate">Donate</a><a href="#rules">Rules</a><a href="#contact">Contact</a>
+    </nav>
+    <p class="small">Concept design by Javi Ibanez Matles. Not the official website. Official site: <a href="https://www.pawsitivecatcafe.com/">pawsitivecatcafe.com</a></p>
+  </footer>
+
+  <a class="sticky-reserve btn" href="https://thepawsitivecafe.as.me" target="_blank" rel="noopener">Reserve your spot</a>
+  <script>
+    // Close the menu after picking a section
+    document.querySelectorAll('.nav-menu a').forEach(function (a) {
+      a.addEventListener('click', function () { a.closest('details').open = false; });
+    });
+  </script>
+</body>
+</html>
