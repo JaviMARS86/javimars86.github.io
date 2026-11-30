@@ -336,7 +336,7 @@ function box(w, h, d, x, y, z, mat=wallMat){ const m = new THREE.Mesh(new THREE.
 const SEATS = [], SEAT_EYE = 1.14;
 const seatHitMat = new THREE.MeshBasicMaterial({ transparent:true, opacity:0, depthWrite:false, colorWrite:false });
 function addSeat(x, z, _unused, room, look, h = .47){
-  const hit = new THREE.Mesh(new THREE.BoxGeometry(.62, .7, .62), seatHitMat); hit.position.set(x, h + .1, z); hit.visible = false; hit.updateMatrixWorld(); scene.add(hit);
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(.8, h + .62, .8), seatHitMat); hit.position.set(x, (h + .62)/2, z); hit.visible = false; hit.updateMatrixWorld(); scene.add(hit);
   const yaw = Math.atan2(look.x - x, -(look.z - z));
   const st = { hit, room, look, h, yaw, pos:new THREE.Vector3(x - Math.sin(yaw)*.06, h + SEAT_EYE - .47, z + Math.cos(yaw)*.06) };
   hit.userData.seat = st; SEATS.push(st); return st; }
@@ -694,7 +694,7 @@ const ARCH_END = world.children.length;
   const ec = (s, title, cap, how, more = {}) => ({ src:'../images/'+s, h:1.32, depth:0, kick:'The eclipse', title, cap, how, ...more });
   block(Wl, 7, [3.3, 1.42], [[
       ec('eclipse-1-partial', 'Partial', 'The Moon takes its first bite. Through eclipse glasses.', 'Pixel'),
-      ec('eclipse-2-totality-wide', 'Totality', 'My favorite photo I’ve ever taken. Totality right where the planning said it would be, almost everything black, and a faint rainbow along the edge.', D + ' · manual', { short:'My favorite photo I’ve ever taken. Totality right where I planned it, and a faint rainbow along the edge.' }),
+      ec('eclipse-2-totality-wide', 'Totality', 'My favorite photo I’ve ever taken. Almost everything black, and a faint rainbow along the edge.', D + ' · manual', { short:'My favorite photo I’ve ever taken. Almost everything black, and a faint rainbow along the edge.' }),
       ec('eclipse-3-totality-close', 'The corona', 'That pink spot on the edge is a solar prominence.', D + ' · manual'),
       ec('eclipse-4-corona-phone', 'Same moment, phone', 'Not bad for a phone.', 'Pixel') ], [
       ec('eclipse-5-town-lights', 'Town lights', 'The streetlights below switched on. In August, before sunset.', 'Pixel'),
@@ -1102,11 +1102,11 @@ const MUSIC_TEXT = 'Fast video game soundtracks when I study, musicals like Hami
     { src:'ex/griffith', w:2.0, depth:.14, kick:'Screen · La La Land', how:'Pixel', title:'Griffith Observatory', cap:'When my brother and I went to LA, I basically begged to go here, just because of the La La Land scenes.', short:'In LA with my brother. I basically begged to come here, just because of La La Land.' },
     { src:'ex/griffith-hollywood', w:2.0, depth:.14, kick:'Screen · La La Land', how:'Pixel', title:'Golden hour at Griffith', cap:'Same evening, looking out at the Hollywood sign. Worth every minute of begging.' } ]], .45);
   standee('screen', -2.4, 31.2, -2.4, { art:'lalaland', title:'La La Land', sub:'10th anniversary · Dolby Cinema', photo:'ex/lalaland-dolby', kick:'Screen', caption:'I went to the 10th anniversary re-release just to see it in Dolby. Worth it.' });
-  block(S, 13.9, [2.3], [[
-    { src:'ex/hamilton-poster', h:1.9, depth:.1, kick:'Stage', how:'Pixel', title:'Hamilton', cap:'The poster from the show.' },
-    { src:'ex/hamilton-bows', w:2.0, depth:.14, kick:'Stage', how:'Pixel', title:'Curtain call', cap:'The whole cast bowing at the end of Hamilton.' },
-    { src:'ex/guts-stage', w:2.0, depth:.12, kick:'Stage', how:'Pixel', title:'GUTS', cap:'The stage before the show started.' },
-    { src:'ex/glasses-selfie', h:1.9, depth:.1, kick:'Stage', how:'Pixel', title:'Concert ready', cap:'Trying on the handmade glasses before the show.' } ]], .35);
+  block(S, 13.9, [2.45], [[
+    { src:'ex/hamilton-poster', h:1.7, depth:.1, kick:'Stage', how:'Pixel', title:'Hamilton', cap:'The poster from the show.' },
+    { src:'ex/hamilton-bows', w:1.8, depth:.14, kick:'Stage', how:'Pixel', title:'Curtain call', cap:'The whole cast bowing at the end of Hamilton.' },
+    { src:'ex/guts-stage', w:1.8, depth:.12, kick:'Stage', how:'Pixel', title:'GUTS', cap:'The stage before the show started.' },
+    { src:'ex/glasses-selfie', h:1.7, depth:.1, kick:'Stage', how:'Pixel', title:'Concert ready', cap:'Trying on the handmade glasses before the show.' } ]], .25);
   standee('screen', -7.2, 31.7, -2.45, { art:'hamilton', title:'Hamilton', sub:'West Herr Auditorium Theatre', photo:'ex/hamilton-playbill', kick:'Stage', caption:'Hamilton live in Rochester, after years of listening to the cast album.' });
   standee('screen', -19.0, 32.0, 2.3, { art:'guts', title:'GUTS tour', sub:'Olivia Rodrigo · live', photo:'ex/guts-selfie', kick:'Stage', caption:'Glitter on, handmade glasses on, screaming every word.' });
   // west wall (straight ahead from the Play door): Spider-Man, the listening corner, music
@@ -1173,18 +1173,35 @@ const MUSIC_TEXT = 'Fast video game soundtracks when I study, musicals like Hami
     const lip = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, .04, .04), trimMat); lip.position.set((x0+x1)/2, top - .02, z0); st.add(lip);
     for (let x = x0 + .4; x < x1 - .2; x += .6){ const fl = new THREE.Mesh(new THREE.CylinderGeometry(.05, .06, .06, 14), darkMat); fl.position.set(x, top + .03, z0 + .14); st.add(fl);
       const bulb = new THREE.Mesh(new THREE.SphereGeometry(.03, 10, 8), lampMat); bulb.position.set(x, top + .065, z0 + .12); st.add(bulb); }
-    const mic = new THREE.Group(); mic.position.set(-14.0, top, 34.1); st.add(mic);
-    const mb = new THREE.Mesh(new THREE.CylinderGeometry(.14, .16, .02, 24), darkMat); mb.position.y = .01; mic.add(mb);
-    const mp = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 1.45, 10), brassMat); mp.position.y = .74; mic.add(mp);
-    const mh = new THREE.Mesh(new THREE.CapsuleGeometry(.025, .06, 4, 10), darkMat); mh.position.set(0, 1.5, -.03); mh.rotation.x = -.5; mic.add(mh);
+    // a proper mic stand at the front of the stage: tripod legs, a pole, a clip and a ball-grille mic
+    const mic = new THREE.Group(); mic.position.set(-13.85, top, 33.85); st.add(mic);
+    const chrome = new THREE.MeshStandardMaterial({ color:0xbfc3c8, roughness:.25, metalness:.9 }), blackM = new THREE.MeshStandardMaterial({ color:0x141416, roughness:.45, metalness:.3 });
+    for (let k=0;k<3;k++){ const a = k*Math.PI*2/3 + .3, ft = new THREE.Vector3(Math.cos(a)*.27, .012, Math.sin(a)*.27), hb = new THREE.Vector3(0, .19, 0), dl = hb.clone().sub(ft);
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(.009, .009, dl.length(), 8), blackM);
+      leg.position.copy(ft).add(hb).multiplyScalar(.5); leg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dl.normalize()); mic.add(leg);
+      const foot = new THREE.Mesh(new THREE.SphereGeometry(.014, 8, 6), blackM); foot.position.set(Math.cos(a)*.27, .012, Math.sin(a)*.27); mic.add(foot); }
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(.022, .026, .06, 12), blackM); hub.position.y = .2; mic.add(hub);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.011, .011, .78, 10), blackM); pole.position.y = .6; mic.add(pole);
+    const pole2 = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .5, 10), chrome); pole2.position.y = 1.2; mic.add(pole2);
+    const knob = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, .03, 12), blackM); knob.position.y = .99; mic.add(knob);
+    const head = new THREE.Group(); head.position.set(0, 1.47, 0); head.rotation.x = -.45; mic.add(head);
+    const clip = new THREE.Mesh(new THREE.CylinderGeometry(.02, .018, .05, 12), blackM); clip.position.y = -.02; head.add(clip);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(.019, .014, .14, 16), blackM); body.position.y = .07; head.add(body);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(.024, .02, .016, 16), chrome); band.position.y = .145; head.add(band);
+    const grilleTex = canvasTex(128, 64, (c,w,h)=>{ c.fillStyle='#8d9196'; c.fillRect(0,0,w,h); c.strokeStyle='#2a2c30'; c.lineWidth=2; for (let x=-h;x<w+h;x+=7){ c.beginPath(); c.moveTo(x,0); c.lineTo(x+h,h); c.stroke(); c.beginPath(); c.moveTo(x+h,0); c.lineTo(x,h); c.stroke(); } });
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(.032, 20, 14), new THREE.MeshStandardMaterial({ map:grilleTex, roughness:.4, metalness:.7 })); ball.position.y = .18; ball.scale.y = 1.15; head.add(ball);
     const velvet = new THREE.MeshStandardMaterial({ color:0x7a1020, roughness:.85, side:THREE.DoubleSide });
-    const curtain = (x, flip) => { const W2 = 1.1, H2 = 4.55, geo = new THREE.PlaneGeometry(W2, H2, 40, 1), pa = geo.attributes.position;
-      for (let i=0;i<pa.count;i++){ const u = pa.getX(i)/W2 + .5, v = pa.getY(i)/H2 + .5; const gather = 1 - .45*v*(flip ? u : 1 - u); pa.setX(i, (u - .5)*W2*gather); pa.setZ(i, Math.sin(u*Math.PI*9)*.05); }
-      geo.computeVertexNormals(); const m = new THREE.Mesh(geo, velvet); m.position.set(x, H2/2, 34.55); st.add(m);
-      const tie = new THREE.Mesh(new THREE.TorusGeometry(.12, .018, 8, 20), trimMat); tie.position.set(x + (flip ? .25 : -.25), 1.3, 34.5); tie.rotation.y = Math.PI/2; st.add(tie); };
-    curtain(-19.3, false); curtain(-8.7, true);
-    const val = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0 + 1.2, .45, .12), velvet); val.position.set((x0+x1)/2, 4.95, 34.75); st.add(val);
-    const valT = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0 + 1.2, .04, .14), trimMat); valT.position.set((x0+x1)/2, 4.72, 34.75); st.add(valT);
+    // curtains sit outside the photos, gathered with a gold tie-back that wraps around them
+    const curtain = (x, flip) => { const W2 = .85, H2 = 4.5, geo = new THREE.PlaneGeometry(W2, H2, 36, 24), pa = geo.attributes.position;
+      for (let i=0;i<pa.count;i++){ const u = pa.getX(i)/W2 + .5, v = pa.getY(i)/H2 + .5;
+        const pinch = Math.exp(-(((v - .3)/.09)**2)), gather = 1 - .55*pinch, edge = flip ? u : 1 - u;
+        pa.setX(i, (u - .5)*W2*gather + (flip ? 1 : -1)*.12*pinch*edge); pa.setZ(i, Math.sin(u*Math.PI*8)*.045*(1 - .5*pinch)); }
+      geo.computeVertexNormals(); const m = new THREE.Mesh(geo, velvet); m.position.set(x, H2/2, 34.6); st.add(m);
+      const tie = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .06, 20, 1, true), new THREE.MeshStandardMaterial({ color:0xE8B44A, roughness:.4, metalness:.5, side:THREE.DoubleSide }));
+      tie.scale.set(.82, 1, .22); tie.position.set(x + (flip ? .1 : -.1), H2*.3, 34.6); st.add(tie); };
+    curtain(-19.45, false); curtain(-8.55, true);
+    const val = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0 + .8, .45, .12), velvet); val.position.set((x0+x1)/2, 4.95, 34.75); st.add(val);
+    const valT = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0 + .8, .04, .14), trimMat); valT.position.set((x0+x1)/2, 4.72, 34.75); st.add(valT);
     addExhibit(deck, { center:new THREE.Vector3(-14, 1.2, 34.2), normal:new THREE.Vector3(0,0,-1), w:10.8, h:2.4, room:'screen', dist:4.5, kick:'Stage', title:'The stage', cap:'Musicals and concerts I’ve seen live, on the wall behind it. The mic is there if you want it.' }); }
   // three rows of cinema seats facing the stage (click one to sit)
   const seatRed = new THREE.MeshStandardMaterial({ color:0x8a1a28, roughness:.85 });
@@ -1209,8 +1226,30 @@ const MUSIC_TEXT = 'Fast video game soundtracks when I study, musicals like Hami
     const ctop = softBox(L + .08, .05, .62, .02, new THREE.MeshStandardMaterial({ color:0x1b1b1f, roughness:.25, metalness:.3 })); ctop.position.set(0, .97, .3); cg.add(ctop);
     const strip = new THREE.Mesh(new THREE.BoxGeometry(L, .04, .01), trimMat); strip.position.set(0, .8, .58); cg.add(strip);
     const glass = new THREE.Mesh(new THREE.BoxGeometry(1.2, .32, .45), glassMat); glass.position.set(-.8, 1.16, .3); cg.add(glass);
-    const candy = [0xd63a2f, 0xf2c230, 0x2f9e4a, 0x2f6fd6, 0xe86fb0];
-    for (let i=0;i<10;i++){ const b = new THREE.Mesh(new THREE.BoxGeometry(.16, .05, .1), cachedMat('candy'+candy[i%5], () => new THREE.MeshStandardMaterial({ color:candy[i%5], roughness:.4 }))); b.position.set(-1.28 + (i%5)*.24, 1.03 + Math.floor(i/5)*.07, .22 + (i%2)*.12); b.rotation.y = (rnd()-.5)*.4; cg.add(b); }
+    // movie-theater candy: tall printed boxes standing in the case, chocolate bars and a bag of gummies in front (made-up brands)
+    const CANDY = [
+      { n:'GUMMY', n2:'BEARS', bg:'#d63a2f', fg:'#fff4d6', dots:['#f2c230','#2f9e4a','#fff'] },
+      { n:'SOUR', n2:'STRIPS', bg:'#2f9e4a', fg:'#fff8a8', dots:['#f2c230','#e86fb0'] },
+      { n:'CHOCO', n2:'BITES', bg:'#5a2f1a', fg:'#f2d08a', dots:['#8a5230','#c98a4a'] },
+      { n:'FIZZ', n2:'DROPS', bg:'#2f6fd6', fg:'#ffffff', dots:['#e86fb0','#f2c230','#7fd6ff'] },
+      { n:'CARAMEL', n2:'CHEWS', bg:'#f2c230', fg:'#6a2a10', dots:['#c9842f','#fff'] },
+      { n:'BERRY', n2:'TWISTS', bg:'#e86fb0', fg:'#ffffff', dots:['#b3202f','#fff'] } ];
+    const boxTex = (c) => canvasTex(160, 224, (g,w,h)=>{ g.fillStyle = c.bg; g.fillRect(0,0,w,h);
+      g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.moveTo(0,h*.62); g.lineTo(w,h*.48); g.lineTo(w,h*.62); g.lineTo(0,h*.76); g.fill();
+      g.fillStyle = c.fg; g.textAlign = 'center'; g.font = '900 34px "Bricolage Grotesque", Arial, sans-serif'; g.fillText(c.n, w/2, 58); g.font = '900 30px "Bricolage Grotesque", Arial, sans-serif'; g.fillText(c.n2, w/2, 92);
+      for (let i=0;i<9;i++){ const x = 24 + (i%3)*56 + (i>2 && i<6 ? 14 : 0), y = 130 + Math.floor(i/3)*28; g.fillStyle = c.dots[i % c.dots.length]; g.beginPath(); g.ellipse(x, y, 13, 10, i*.7, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.ellipse(x-4, y-4, 4, 3, 0, 0, 7); g.fill(); }
+      g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, h-18, w, 18); g.fillStyle = c.fg; g.font = '600 12px "JetBrains Mono", monospace'; g.fillText('THEATER SIZE', w/2, h-5); });
+    CANDY.forEach((c, i) => { const side = cachedMat('cs'+c.n, () => new THREE.MeshStandardMaterial({ color:c.bg, roughness:.45 })), front = new THREE.MeshStandardMaterial({ map:boxTex(c), roughness:.4 });
+      const b = new THREE.Mesh(new THREE.BoxGeometry(.11, .16, .035), [side, side, side, side, front, side]); b.position.set(-1.3 + i*.19, 1.08, .2); b.rotation.set(-.12, (rnd()-.5)*.12, 0); cg.add(b); });
+    // chocolate bars lying in front, in shiny wrappers
+    const barTex = (bg, fg, t) => canvasTex(256, 96, (g,w,h)=>{ g.fillStyle = bg; g.fillRect(0,0,w,h); g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(0, 10, w, 10);
+      g.fillStyle = fg; g.font = 'italic 900 44px Fraunces, Georgia, serif'; g.textAlign = 'center'; g.fillText(t, w/2, 66); for (const x of [6, w-14]){ g.fillStyle = 'rgba(0,0,0,.25)'; for (let y=0;y<h;y+=6) g.fillRect(x, y, 8, 3); } });
+    [['#6b2a14','#f2d08a','Cocoa'],['#1f3f8a','#ffffff','Nutty'],['#b3202f','#ffe6a8','Crunch']].forEach(([bg, fg, t], i) => {
+      const wrap = new THREE.MeshStandardMaterial({ map:barTex(bg, fg, t), roughness:.25, metalness:.35 }), sideM = new THREE.MeshStandardMaterial({ color:bg, roughness:.3, metalness:.35 });
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(.16, .018, .06), [sideM, sideM, wrap, sideM, sideM, sideM]); bar.position.set(-1.25 + i*.2, 1.01 + (i%2)*.002, .4 + (i%2)*.03); bar.rotation.y = (rnd()-.5)*.25; cg.add(bar); });
+    // a bag of gummies, puffed up
+    { const bag = new THREE.Mesh(new THREE.SphereGeometry(.07, 20, 14), new THREE.MeshStandardMaterial({ map:canvasTex(256, 128, (g,w,h)=>{ g.fillStyle='#ffd23a'; g.fillRect(0,0,w,h); for (let i=0;i<26;i++){ g.fillStyle=['#d63a2f','#2f9e4a','#2f6fd6','#e86fb0','#ff8a2a'][i%5]; g.beginPath(); g.arc(rnd()*w, 50 + rnd()*70, 7, 0, 7); g.fill(); } g.fillStyle='#b3202f'; g.font='900 30px "Bricolage Grotesque", Arial, sans-serif'; g.textAlign='center'; g.fillText('GUMMIES', w*.75, 38); g.fillText('GUMMIES', w*.25, 38); }), roughness:.3, metalness:.2 }));
+      bag.scale.set(1, .45, .75); bag.position.set(-.55, 1.035, .4); bag.rotation.y = .4; cg.add(bag); }
     for (let i=0;i<3;i++){ const cup = new THREE.Mesh(new THREE.CylinderGeometry(.05, .04, .16, 16), new THREE.MeshStandardMaterial({ map:canvasTex(128, 64, (c,w,h)=>{ c.fillStyle='#fff'; c.fillRect(0,0,w,h); c.fillStyle='#b3202f'; for (let x=0;x<w;x+=24) c.fillRect(x,0,12,h); }) }));
       cup.position.set(.4 + i*.18, 1.08, .3); cg.add(cup); }
     const reg2 = new THREE.Mesh(new THREE.BoxGeometry(.3, .12, .25), darkMat); reg2.position.set(1.2, 1.06, .32); cg.add(reg2);
@@ -1341,14 +1380,21 @@ function drawTV(){
     for (const sx of [-1.15, 1.15]) for (const sz of [-.38, .38]){ const f = new THREE.Mesh(new THREE.CylinderGeometry(.025, .02, .05, 10), darkMat); f.position.set(sx, .025, sz); sofa.add(f); }
     OBST.push({ x:13.5, z:27.2, r:.75 }, { x:13.5, z:28.8, r:.75 });
     for (const zz of [27.45, 28.55]) addSeat(13.62, zz, 0, 'play', new THREE.Vector3(20, 1.7, zz), .5); }
-  { // beanbag: a soft pear shape with a dent where you sit
-    const pts = []; for (let i=0;i<=24;i++){ const t = i/24, r = .46*Math.sin(Math.PI*Math.min(1, .15 + t*.9)) * (1 - .3*t) + .03, y = t*.78; pts.push(new THREE.Vector2(Math.max(.001, r), y)); }
-    const geo = new THREE.LatheGeometry(pts, 40), pa = geo.attributes.position, v = new THREE.Vector3();
-    for (let i=0;i<pa.count;i++){ v.fromBufferAttribute(pa, i); const a = Math.atan2(v.z, v.x); v.x *= 1 + .05*Math.sin(a*5 + v.y*9); v.z *= 1 + .05*Math.sin(a*5 + v.y*9);
-      if (v.y > .55){ const d = Math.hypot(v.x + .05, v.z); v.y -= Math.max(0, .14 - d*.5)*.8; } pa.setXYZ(i, v.x, v.y, v.z); }
+  { // beanbag: a soft pear shape, closed at the bottom, with a smooth dent where you sit
+    const pts = [new THREE.Vector2(0, 0)];
+    for (let i=0;i<=28;i++){ const t = i/28, r = .46*Math.sin(Math.PI*Math.min(1, .15 + t*.85)) * (1 - .3*t) + .02, y = t*.66; pts.push(new THREE.Vector2(Math.max(.002, r), y)); }
+    pts.push(new THREE.Vector2(0, .665));
+    const geo = new THREE.LatheGeometry(pts, 48), pa = geo.attributes.position, v = new THREE.Vector3();
+    for (let i=0;i<pa.count;i++){ v.fromBufferAttribute(pa, i); const a = Math.atan2(v.z, v.x), rr = Math.hypot(v.x, v.z), wob = 1 + .04*Math.sin(a*5 + v.y*9)*Math.min(1, rr*6);
+      v.x *= wob; v.z *= wob;
+      // the dent: a smooth bowl pressed into the top, deepest in the middle
+      const k = THREE.MathUtils.smoothstep(v.y, .38, .62); v.y -= .15*Math.exp(-((rr/.22)**2))*k;
+      pa.setXYZ(i, v.x, v.y, v.z); }
     geo.computeVertexNormals();
-    const bean = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color:0xc8402e, roughness:.8 })); bean.position.set(15.0, 0, 25.4); bean.rotation.y = .6; world.add(bean);
-    OBST.push({ x:15.0, z:25.4, r:.55 }); addSeat(15.0, 25.4, 0, 'play', new THREE.Vector3(20, 1.9, 27.5), .4); }
+    const bean = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color:0xc8402e, roughness:.8, side:THREE.DoubleSide })); bean.position.set(15.0, 0, 25.4); bean.rotation.y = .6; world.add(bean);
+    // you sit in the dent with your knees just past the front, so your legs hang over the edge instead of through it
+    const lk = new THREE.Vector3(20, 1.9, 27.5), dir = new THREE.Vector3(lk.x - 15.0, 0, lk.z - 25.4).normalize();
+    OBST.push({ x:15.0, z:25.4, r:.55 }); addSeat(15.0 + dir.x*.24, 25.4 + dir.z*.24, 0, 'play', lk, .43); }
   { const ct = new THREE.Group(); ct.position.set(16.0, 0, 28); world.add(ct);
     const top = softBox(.7, .05, 1.3, .02, woodMat); top.position.y = .42; ct.add(top);
     for (const sx of [-.28, .28]) for (const sz of [-.55, .55]){ const l = new THREE.Mesh(new THREE.CylinderGeometry(.022, .018, .4, 10), darkMat); l.position.set(sx, .2, sz); ct.add(l); }
@@ -2048,6 +2094,17 @@ function walkTo(target, look, onArrive){
   let toYaw = null, toPitch = null; if (look){ const a = lookAngles(target, look); toYaw = angTo(cam.yaw, a.yaw); toPitch = a.pitch; }
   sitting = null; move = { pts, segL, L, t:0, dur: Math.min(6, .45 + L/4), fromYaw:cam.yaw, fromPitch:cam.pitch, toYaw, toPitch, onArrive };
 }
+/* standing up: step forward out of the seat (or to the nearest free spot around it) in a quick little move */
+function standUp(){
+  const st = sitting; sitting = null; if (!st) return;
+  const f = new THREE.Vector3(Math.sin(st.yaw), 0, -Math.cos(st.yaw)), up = new THREE.Vector3(0, 1, 0);
+  for (const r of [.7, .9, 1.1, 1.4, 1.8]) for (const a of [0, .5, -.5, 1, -1, 1.6, -1.6, 3.14]){
+    const d = f.clone().applyAxisAngle(up, a).multiplyScalar(r), x = st.hit.position.x + d.x, z = st.hit.position.z + d.z;
+    if (!walkable(x, z)) continue;
+    const from = cam.pos.clone(), to = new THREE.Vector3(x, EYE, z), l = from.distanceTo(to);
+    move = { pts:[from, to], segL:[l], L:l, t:0, dur:.4, fromYaw:cam.yaw, fromPitch:cam.pitch, toYaw:null, toPitch:null, standing:true };
+    return; }
+}
 function pointAt(s){ let acc = 0; for (let i=0;i<move.segL.length;i++){ if (acc + move.segL[i] >= s || i === move.segL.length-1){ const k = move.segL[i] ? (s-acc)/move.segL[i] : 1; return new THREE.Vector3().lerpVectors(move.pts[i], move.pts[i+1], THREE.MathUtils.clamp(k,0,1)); } acc += move.segL[i]; } return move.pts.at(-1).clone(); }
 function standFor(ex){
   if (ex.track) return new THREE.Vector3(13.2, EYE, 3.0);
@@ -2165,6 +2222,8 @@ function pick(cx, cy){
     if (h.object.userData.ex) return { ex:h.object.userData.ex };
     if (h.object.userData.seat) return { seat:h.object.userData.seat };
     if (floors.includes(h.object)) return { floor:h.point, room:h.object.userData.room };
+    { let best = null, bd = .85; for (const st of SEATS){ if (st.room !== curRoom) continue; const d = Math.hypot(st.hit.position.x - h.point.x, st.hit.position.z - h.point.z); if (d < bd && h.point.y < st.h + 1.0){ bd = d; best = st; } }
+      if (best) return { seat:best }; }
     return null; }
   return null;
 }
@@ -2284,14 +2343,16 @@ function frame(){
     cam.pos.copy(pointAt(k*move.L));
     if (move.toYaw !== null){ cam.yaw = move.fromYaw + (move.toYaw - move.fromYaw)*k; cam.pitch = move.fromPitch + (move.toPitch - move.fromPitch)*k; }
     if (move.t >= 1){ const cb = move.onArrive, st = move.seat; move = null; if (st) sitting = st; cb && cb(); } }
-  if ([...keys].some(k => k !== 'shift')){ move = null; sitting = null; const sp = (keys.has('shift') ? 7.0 : 3.2)*Math.min(raw,.15), turn = 1.8*Math.min(raw,.15);
+  if (sitting && [...keys].some(k => k !== 'shift') && !move) standUp();
+  if (move?.standing) {}
+  else if ([...keys].some(k => k !== 'shift')){ move = null; sitting = null; const sp = (keys.has('shift') ? 7.0 : 3.2)*Math.min(raw,.15), turn = 1.8*Math.min(raw,.15);
     if (keys.has('arrowleft')) cam.yaw -= turn; if (keys.has('arrowright')) cam.yaw += turn;
     fwd.set(Math.sin(cam.yaw), 0, -Math.cos(cam.yaw)); side.set(-fwd.z, 0, fwd.x);
     const d = new THREE.Vector3();
     if (keys.has('w') || keys.has('arrowup')) d.add(fwd); if (keys.has('s') || keys.has('arrowdown')) d.sub(fwd);
     if (keys.has('d')) d.add(side); if (keys.has('a')) d.sub(side);
     if (d.lengthSq()){ d.normalize().multiplyScalar(sp); if (focus) setFocus(null);
-      if (walkable(cam.pos.x + d.x, cam.pos.z + d.z)) { cam.pos.x += d.x; cam.pos.z += d.z; }
+      if (!walkable(cam.pos.x, cam.pos.z) || walkable(cam.pos.x + d.x, cam.pos.z + d.z)) { cam.pos.x += d.x; cam.pos.z += d.z; } // never get stuck inside furniture
       else if (walkable(cam.pos.x + d.x, cam.pos.z)) cam.pos.x += d.x; else if (walkable(cam.pos.x, cam.pos.z + d.z)) cam.pos.z += d.z; } }
   if (!move && !sitting && Math.abs(cam.pos.y - EYE) > .001) cam.pos.y += (EYE - cam.pos.y)*Math.min(1, dt*6);
   if (focus?.track && !down?.moved && !move){ const a = lookAngles(cam.pos, focus.center); cam.yaw = angTo(cam.yaw, cam.yaw + (angTo(cam.yaw, a.yaw) - cam.yaw)*.08); cam.pitch += (a.pitch - cam.pitch)*.08; }
