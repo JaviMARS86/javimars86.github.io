@@ -61,6 +61,9 @@ nav.top ul a:hover{color:var(--chalk)}
 #globe:active{cursor:grabbing}
 #globe canvas{width:100%!important;height:100%!important}
 .glabel{position:absolute;left:0;top:0;font-family:var(--serif);font-size:.95rem;color:var(--gold);pointer-events:none;white-space:nowrap;transition:opacity .3s;text-shadow:0 1px 8px var(--deep)}
+#globe .gzoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+#globe .gzoom button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(13,25,56,.75);color:var(--chalk);font:500 1.2rem/1 var(--sans,system-ui);cursor:pointer}
+#globe .gzoom button:hover{border-color:var(--gold);color:var(--gold)}
 .glabel.pin{color:#ff9384;font-size:.85rem;opacity:0;transition:opacity .15s}
 .reveal{opacity:0;transform:translateY(24px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
 .reveal.d1{animation-delay:.15s}.reveal.d2{animation-delay:.35s}.reveal.d3{animation-delay:.6s}.reveal.d4{animation-delay:.8s}
@@ -196,20 +199,6 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .print figcaption{font-family:var(--serif);color:var(--deep);font-size:1rem;line-height:1.3;margin-top:10px;font-variation-settings:"SOFT" 100,"WONK" 1}
 @media(max-width:600px){.print,.print:nth-child(n){--r:0deg}}
 
-/* lego stacker */
-.brickbox{margin-top:clamp(32px,4vw,48px);border:1px solid var(--line);border-radius:4px;background:rgba(20,37,77,.38);padding:clamp(18px,3vw,28px)}
-.brick-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
-.brick-head p{color:var(--dim);max-width:44ch}
-.brick-tools{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-.swatches{display:flex;gap:8px}
-.swatches button{width:28px;height:28px;border-radius:6px;background:var(--c);border:2px solid transparent;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
-.swatches button[aria-pressed=true]{border-color:var(--chalk);outline:2px solid var(--gold);outline-offset:2px}
-.sizes{display:flex;gap:6px}
-.sizes button{font:inherit;font-size:.88rem;color:var(--chalk);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
-.sizes button[aria-pressed=true]{background:var(--gold);color:var(--deep);border-color:var(--gold)}
-.sizes button:hover{border-color:var(--gold)}
-#bricks{width:100%;height:clamp(280px,36vw,440px);cursor:crosshair;touch-action:manipulation;border-radius:3px;background:linear-gradient(#10204a,#0D1938)}
-
 /* built by hand */
 .bento{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(200px,22vw,280px);gap:clamp(12px,1.6vw,20px);margin-top:48px;
   grid-template-areas:"galaxy galaxy porsche" "spidey walle porsche" "balloon ship ship"}
@@ -246,7 +235,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 
 /* next */
 #next{overflow:hidden;min-height:90vh;display:flex;align-items:center}
-#flow{position:absolute;inset:0;width:100%;height:100%}
+#flow{position:absolute;inset:0;width:100%;height:100%;background:#0D1938}
 #next .wrap{position:relative;width:100%}
 #next .card{max-width:620px;background:rgba(13,25,56,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:clamp(24px,4vw,44px);border-radius:4px;border:1px solid var(--line)}
 #next p{color:var(--chalk)}
@@ -331,6 +320,7 @@ details.moreprints summary::-webkit-details-marker{display:none}
   <div id="globe" aria-label="3D globe with a flight path from Valencia, Spain to Rochester, New York" role="img">
     <span class="glabel" id="gA">Benetússer</span>
     <span class="glabel" id="gB">Rochester</span>
+    <div class="gzoom"><button type="button" id="gIn" data-en-label="Zoom in" data-es-label="Acercar" aria-label="Zoom in">+</button><button type="button" id="gOut" data-en-label="Zoom out" data-es-label="Alejar" aria-label="Zoom out">&minus;</button></div>
   </div>
 </section>
 
@@ -564,7 +554,7 @@ details.moreprints summary::-webkit-details-marker{display:none}
     <div class="shelf">
       <h3>More from the camera</h3>
       <p class="shelf-note">Pick a shelf and scroll sideways. The mind palace has all of these hung on the walls, with the stories behind them.</p>
-      <p class="shelf-note"><a href="../photography/">How I take my photos, and how I planned the eclipse →</a></p>
+      <p class="shelf-note"><a href="../photography/">More about how I take my photos →</a></p>
       <div class="shelf-tabs" role="tablist" aria-label="Photo shelves"><button role="tab" aria-selected="true" data-i="0">After dark</button><button role="tab" aria-selected="false" data-i="5">The eclipse</button><button role="tab" aria-selected="false" data-i="1">Up close</button><button role="tab" aria-selected="false" data-i="2">Northern Spain</button><button role="tab" aria-selected="false" data-i="3">Paris & Andorra</button><button role="tab" aria-selected="false" data-i="4">New York & D.C.</button></div>
       <div class="strip" role="tabpanel" data-i="0"><figure><img src="../museum/ex/ph-sueb-sunset.jpg" loading="lazy" alt=""><figcaption><b>From my window</b>Sunset from my room on the 5th floor of Sue B.</figcaption></figure><figure><img src="../museum/ex/ph-dusk.jpg" loading="lazy" alt=""><figcaption><b>Blue hour</b>The last orange line over the mountains.</figcaption></figure><figure class="tall"><img src="../museum/ex/ph-night-redhill.jpg" loading="lazy" alt=""><figcaption><b>Stars over a red hill</b>A long exposure on my phone.</figcaption></figure><figure><img src="../museum/ex/ph-night-us.jpg" loading="lazy" alt=""><figcaption><b>Stargazing</b>Lying in the grass under the stars. Apollo came too.</figcaption></figure><figure class="tall"><img src="../museum/ex/ph-night-hill.jpg" loading="lazy" alt=""><figcaption><b>Last light</b>The hill goes black and the stars come out.</figcaption></figure></div><div class="strip" role="tabpanel" data-i="5" hidden><figure class="tall"><img src="../images/eclipse-1-partial.jpg" loading="lazy" alt=""><figcaption><b>Partial</b>The Moon takes its first bite.</figcaption></figure><figure><img src="../images/eclipse-2-totality-wide.jpg" loading="lazy" alt=""><figcaption><b>Totality</b>My favorite photo I’ve ever taken.</figcaption></figure><figure><img src="../images/eclipse-3-totality-close.jpg" loading="lazy" alt=""><figcaption><b>The corona</b>The pink spot is a solar prominence.</figcaption></figure><figure><img src="../images/eclipse-4-corona-phone.jpg" loading="lazy" alt=""><figcaption><b>Same moment, phone</b>Not bad for a phone.</figcaption></figure><figure><img src="../images/eclipse-5-town-lights.jpg" loading="lazy" alt=""><figcaption><b>Town lights</b>The streetlights came on. In August, before sunset.</figcaption></figure><figure><img src="../images/eclipse-6-diamond-ring.jpg" loading="lazy" alt=""><figcaption><b>Diamond ring</b>Totality is over.</figcaption></figure><figure><img src="../images/eclipse-7-partial-filter.jpg" loading="lazy" alt=""><figcaption><b>Partial again</b>Through a solar filter.</figcaption></figure></div><div class="strip" role="tabpanel" data-i="1" hidden><figure><img src="../museum/ex/ph-morning-glory.jpg" loading="lazy" alt=""><figcaption><b>Morning glories</b>Two open at once, first thing in the morning.</figcaption></figure><figure><img src="../museum/ex/ph-scabious.jpg" loading="lazy" alt=""><figcaption><b>Pincushion</b>One wildflower in focus, the field melting away.</figcaption></figure><figure><img src="../museum/ex/ph-butterflies.jpg" loading="lazy" alt=""><figcaption><b>Two butterflies</b>One flower each, on the way to Roc del Quer.</figcaption></figure><figure><img src="../museum/ex/ph-blue-butterfly.jpg" loading="lazy" alt=""><figcaption><b>Blue</b>It held still just long enough.</figcaption></figure></div><div class="strip" role="tabpanel" data-i="2" hidden><figure><img src="../museum/ex/ph-leon-gaudi.jpg" loading="lazy" alt=""><figcaption><b>Drawing with Gaudí</b>León, in front of Casa Botines.</figcaption></figure><figure><img src="../museum/ex/ph-covadonga-cave.jpg" loading="lazy" alt=""><figcaption><b>Through the cave</b>Covadonga, from the Santa Cueva.</figcaption></figure><figure><img src="../museum/ex/ph-covadonga-basilica.jpg" loading="lazy" alt=""><figcaption><b>The basilica</b>Covadonga, pink stone and green mountains.</figcaption></figure><figure><img src="../museum/ex/ph-covadonga-mist.jpg" loading="lazy" alt=""><figcaption><b>Lagos de Covadonga</b>The clouds came down to sit on the lake.</figcaption></figure><figure><img src="../museum/ex/ph-santiago.jpg" loading="lazy" alt=""><figcaption><b>Santiago de Compostela</b>The cathedral, at the end of the Camino.</figcaption></figure><figure><img src="../museum/ex/ph-fisterra.jpg" loading="lazy" alt=""><figcaption><b>Finisterre</b>The lighthouse at the old end of the world.</figcaption></figure></div><div class="strip" role="tabpanel" data-i="3" hidden><figure><img src="../museum/ex/ph-paris-rider.jpg" loading="lazy" alt=""><figcaption><b>The tower and the rider</b>Paris, the last day of 2024.</figcaption></figure><figure><img src="../museum/ex/ph-paris-above.jpg" loading="lazy" alt=""><figcaption><b>From up high</b>The whole city, January 2025.</figcaption></figure><figure><img src="../museum/ex/ph-paris-night.jpg" loading="lazy" alt=""><figcaption><b>Lit up</b>The Eiffel Tower at night, in the mist.</figcaption></figure><figure><img src="../museum/ex/ph-roc-del-quer.jpg" loading="lazy" alt=""><figcaption><b>On the way to Roc del Quer</b>Andorra. Flowers in focus, the valley behind. One of my favorites.</figcaption></figure><figure><img src="../museum/ex/ph-daisies.jpg" loading="lazy" alt=""><figcaption><b>Daisies</b>Same path, June 2026.</figcaption></figure></div><div class="strip" role="tabpanel" data-i="4" hidden><figure><img src="../museum/ex/ph-letch-rainbow.jpg" loading="lazy" alt=""><figcaption><b>Rainbow falls</b>Letchworth, an hour from Rochester.</figcaption></figure><figure><img src="../museum/ex/ph-letch-falls.jpg" loading="lazy" alt=""><figcaption><b>Upper Falls</b>Letchworth in spring melt.</figcaption></figure><figure><img src="../museum/ex/ph-letch-gorge.jpg" loading="lazy" alt=""><figcaption><b>The gorge</b>Cliffs on both sides.</figcaption></figure><figure><img src="../museum/ex/ph-letch-bird.jpg" loading="lazy" alt=""><figcaption><b>Spotted</b>About thirty tries to get one.</figcaption></figure><figure><img src="../museum/ex/ph-niagara-falls.jpg" loading="lazy" alt=""><figcaption><b>Horseshoe Falls</b>Niagara, with a rainbow in the spray.</figcaption></figure><figure><img src="../museum/ex/ph-niagara-boat.jpg" loading="lazy" alt=""><figcaption><b>Into the mist</b>Red ponchos, straight for the falls.</figcaption></figure><figure><img src="../museum/ex/ph-dc-mall.jpg" loading="lazy" alt=""><figcaption><b>The National Mall</b>Washington, D.C., from high above.</figcaption></figure><figure><img src="../museum/ex/ph-dc-jefferson.jpg" loading="lazy" alt=""><figcaption><b>The Jefferson Memorial</b>Across the Tidal Basin.</figcaption></figure></div>
     </div>
@@ -687,35 +677,7 @@ details.moreprints summary::-webkit-details-marker{display:none}
         <figcaption>Wooden sailing ship, rigging and all.</figcaption>
       </figure>
     </div>
-    <div class="brickbox">
-      <div class="brick-head">
-        <div>
-          <h3>Your turn</h3>
-          <p>Pick a color and a size, then click to drop a brick. Arrow keys and space work too.</p>
-        </div>
-        <div class="brick-tools">
-          <div class="swatches" id="brickColors" role="group" aria-label="Brick color">
-            <button aria-pressed="true" data-c="#D01012" style="--c:#D01012" aria-label="Red"></button>
-            <button aria-pressed="false" data-c="#0055BF" style="--c:#0055BF" aria-label="Blue"></button>
-            <button aria-pressed="false" data-c="#F2CD37" style="--c:#F2CD37" aria-label="Yellow"></button>
-            <button aria-pressed="false" data-c="#237841" style="--c:#237841" aria-label="Green"></button>
-            <button aria-pressed="false" data-c="#FE8A18" style="--c:#FE8A18" aria-label="Orange"></button>
-            <button aria-pressed="false" data-c="#F4F4F4" style="--c:#F4F4F4" aria-label="White"></button>
-          </div>
-          <div class="sizes" id="brickSizes" role="group" aria-label="Brick size">
-            <button aria-pressed="false" data-w="2">1×2</button>
-            <button aria-pressed="false" data-w="3">1×3</button>
-            <button aria-pressed="true" data-w="4">1×4</button>
-            <button aria-pressed="false" data-w="6">1×6</button>
-          </div>
-          <div class="sizes">
-            <button id="brickUndo">Undo</button>
-            <button id="brickClear">Clear</button>
-          </div>
-        </div>
-      </div>
-      <canvas id="bricks" tabindex="0" aria-label="LEGO stacking toy. Move the pointer to aim and click to drop a brick."></canvas>
-    </div>
+    
   </div>
 </section>
 
@@ -959,7 +921,7 @@ function whileVisible(el, frame){
     tmp.project(cam);
     const x = (tmp.x * 0.5 + 0.5) * w, y = (-tmp.y * 0.5 + 0.5) * h;
     lbl.style.transform = `translate(${Math.round(x + dx)}px, ${Math.round(y - 10)}px)`;
-    lbl.style.opacity = facing > 0.15 && arcP > 0.98 ? 1 : 0;
+    lbl.style.opacity = facing > 0.15 && arcP > 0.98 && x > 0 && x < w && y > 8 && y < h ? 1 : 0;
   }
 
   // red pins: places I've been (Benetússer and Rochester are the gold ones). Hover or tap one to see where it is.
@@ -973,7 +935,8 @@ function whileVisible(el, frame){
     ['Madrid','Madrid',40.42,-3.7], ['Oviedo','Oviedo',43.36,-5.85], ['Cangas de Onís','Cangas de Onís',43.35,-5.13],
     ['Picos de Europa & Covadonga','Picos de Europa y Covadonga',43.23,-4.9], ['León','León',42.6,-5.57], ['Astorga','Astorga',42.46,-6.06],
     ['Santiago de Compostela','Santiago de Compostela',42.88,-8.54], ['Finisterre','Finisterre',42.91,-9.26], ['Islas Cíes','Islas Cíes',42.22,-8.9],
-    ['Rubielos de Mora (the eclipse)','Rubielos de Mora (el eclipse)',40.19,-0.65], ['Denia','Denia',38.84,0.11], ['La Manga','La Manga',37.64,-0.72]
+    ['Rubielos de Mora (the eclipse)','Rubielos de Mora (el eclipse)',40.19,-0.65], ['Denia','Denia',38.84,0.11], ['La Manga','La Manga',37.64,-0.72],
+    ['Chicago','Chicago',41.88,-87.63], ['Walt Disney World, Florida','Walt Disney World, Florida',28.39,-81.56], ['Nassau, Bahamas','Nasáu, Bahamas',25.05,-77.35]
   ];
   const heads = PINS.map(p => vec(p[2], p[3], 1.034));
   { const up = new THREE.Vector3(0, 1, 0), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1);
@@ -1001,7 +964,8 @@ function whileVisible(el, frame){
     tmp.project(cam);
     gP.textContent = PINS[hot][document.documentElement.lang === 'es' ? 1 : 0];
     gP.style.transform = `translate(${Math.round((tmp.x * 0.5 + 0.5) * W + 10)}px, ${Math.round((-tmp.y * 0.5 + 0.5) * H - 12)}px)`;
-    gP.style.opacity = 1;
+    const px = (tmp.x * 0.5 + 0.5) * W, py = (-tmp.y * 0.5 + 0.5) * H;
+    gP.style.opacity = px > 0 && px < W && py > 8 && py < H ? 1 : 0;
   }
   const aim = e => { const r = el.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; };
   let downX = 0, downY = 0;
@@ -1010,13 +974,32 @@ function whileVisible(el, frame){
   el.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; });
   el.addEventListener('pointerup', e => { if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) return; aim(e); hot = pickPin(); kick(); });
 
+  // zoom: mouse wheel over the globe, the + and - buttons, or pinch on a phone
+  let zoom = 1, zoomT = 1, baseZ = 4.5, pinch = null; const touches = new Map();
+  const setZoom = z => { zoomT = clamp(z, 1, 2.0); kick(); };
+  el.addEventListener('wheel', e => {
+    // scrolling up zooms in; scrolling down zooms back out first, then lets the page scroll as usual
+    if (e.deltaY > 0 && zoomT <= 1) return;
+    e.preventDefault(); setZoom(zoomT * Math.exp(-e.deltaY * 0.0015));
+  }, { passive: false });
+  $('#gIn').addEventListener('click', e => { e.stopPropagation(); setZoom(zoomT * 1.4); });
+  $('#gOut').addEventListener('click', e => { e.stopPropagation(); setZoom(zoomT / 1.4); });
+  for (const b of el.querySelectorAll('.gzoom button')) b.addEventListener('pointerdown', e => e.stopPropagation());
+  el.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; touches.set(e.pointerId, [e.clientX, e.clientY]);
+    if (touches.size === 2){ const [a, b] = [...touches.values()]; pinch = { d: Math.hypot(a[0]-b[0], a[1]-b[1]), z: zoomT }; } });
+  el.addEventListener('pointermove', e => { if (!touches.has(e.pointerId)) return; touches.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch && touches.size === 2){ const [a, b] = [...touches.values()]; setZoom(pinch.z * Math.hypot(a[0]-b[0], a[1]-b[1]) / pinch.d); } });
+  const lift = e => { touches.delete(e.pointerId); if (touches.size < 2) pinch = null; };
+  el.addEventListener('pointerup', lift); el.addEventListener('pointercancel', lift);
+
   // drag to spin
   let vel = 0, dragging = false, lx = 0, ly = 0, tiltT = 0.42;
   el.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; el.setPointerCapture(e.pointerId); });
   el.addEventListener('pointermove', e => {
     if (!dragging) return;
     const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
-    spin.rotation.y += dx * 0.006; vel = dx * 0.006;
+    if (pinch) return;
+    spin.rotation.y += dx * 0.006 / zoom; vel = dx * 0.006 / zoom;
     if (e.pointerType === 'mouse') tiltT = clamp(tiltT + dy * 0.004, -0.2, 1.0);
   });
   const end = () => { dragging = false; };
@@ -1027,7 +1010,7 @@ function whileVisible(el, frame){
     W = el.clientWidth; H = el.clientHeight;
     renderer.setSize(W, H, false);
     cam.aspect = W / H;
-    cam.position.z = W / H < 0.9 ? 5.6 : 4.5;
+    baseZ = W / H < 0.9 ? 5.6 : 4.5; cam.position.z = baseZ / zoom;
     cam.updateProjectionMatrix();
     kick();
   }).observe(el);
@@ -1045,6 +1028,7 @@ function whileVisible(el, frame){
     } else {
       sat.position.set(1.38, 0, 0);
     }
+    if (Math.abs(zoomT - zoom) > 0.001){ zoom += (zoomT - zoom) * (RM ? 1 : 0.15); cam.position.z = baseZ / zoom; if (RM || Math.abs(zoomT - zoom) > 0.001) requestAnimationFrame(() => kick()); }
     const ease = 1 - Math.pow(1 - arcP, 3);
     tube.setDrawRange(0, Math.floor(tubeCount * ease / 3) * 3);
     renderer.render(scene, cam);
@@ -1329,81 +1313,6 @@ const launch = { a: 52, v: 22 };
   upd();
 })();
 
-/* ---------------- LEGO STACKER ---------------- */
-(function bricks(){
-  const cv = $('#bricks'); if (!cv) return;
-  const COLS = 28, ROWS = 12;
-  let color = '#D01012', size = 4, ghost = 10, list = [], anim = null;
-  const st = fitCanvas(cv, () => draw());
-  const geo = () => { const u = Math.min(st.w / COLS, st.h / (ROWS * 1.2 + 1.8)); const bh = u * 1.2; return { u, bh, base: st.h - u * 0.9, ox: (st.w - u * COLS) / 2 }; };
-  const heights = () => { const hs = new Array(COLS).fill(0); for (const b of list) for (let c = b.col; c < b.col + b.w; c++) hs[c] = Math.max(hs[c], b.row + 1); return hs; };
-  const landing = (col, w) => { const hs = heights(); let r = 0; for (let c = col; c < col + w; c++) r = Math.max(r, hs[c]); return r; };
-  const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); const f = v => clamp(Math.round(v * k), 0, 255); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
-  function brick(ctx, x, y, w, u, bh, col, alpha){
-    ctx.globalAlpha = alpha;
-    for (let i = 0; i < w; i++){ ctx.fillStyle = shade(col, 1.08); ctx.fillRect(x + i * u + u * 0.22, y - u * 0.2, u * 0.56, u * 0.22); }
-    ctx.fillStyle = col; ctx.fillRect(x, y, w * u, bh);
-    ctx.fillStyle = shade(col, 1.2); ctx.fillRect(x, y, w * u, Math.max(1.5, bh * 0.08));
-    ctx.fillStyle = shade(col, 0.7); ctx.fillRect(x, y + bh * 0.9, w * u, bh * 0.1);
-    ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, w * u - 1, bh - 1);
-    ctx.globalAlpha = 1;
-  }
-  function draw(){
-    const { ctx, w, h } = st; if (!w) return;
-    const { u, bh, base, ox } = geo();
-    ctx.clearRect(0, 0, w, h);
-    ctx.save(); ctx.translate(ox, 0);
-    // baseplate
-    ctx.fillStyle = '#237841'; ctx.fillRect(0, base, u * COLS, h - base);
-    for (let c = 0; c < COLS; c++){ ctx.fillStyle = '#2d8f50'; ctx.fillRect(c * u + u * 0.22, base - u * 0.18, u * 0.56, u * 0.2); }
-    const sorted = list.slice().sort((a, b) => a.row - b.row);
-    for (const b of sorted){
-      let y = base - (b.row + 1) * bh;
-      if (anim && anim.b === b) y = lerp(-bh * 2, y, anim.k * anim.k);
-      brick(ctx, b.col * u, y, b.w, u, bh, b.color, 1);
-    }
-    // ghost
-    if (!anim){
-      const col = clamp(ghost, 0, COLS - size), r = landing(col, size);
-      if (r < ROWS){
-        brick(ctx, col * u, base - (r + 1) * bh, size, u, bh, color, 0.35);
-        ctx.strokeStyle = color; ctx.setLineDash([3, 4]); ctx.globalAlpha = .5;
-        ctx.beginPath(); ctx.moveTo((col + size / 2) * u, 8); ctx.lineTo((col + size / 2) * u, base - (r + 1) * bh - u * 0.3); ctx.stroke();
-        ctx.setLineDash([]); ctx.globalAlpha = 1;
-      }
-    }
-    ctx.restore();
-  }
-  function drop(){
-    if (anim) return;
-    const col = clamp(ghost, 0, COLS - size), r = landing(col, size);
-    if (r >= ROWS) return;
-    const b = { col, w: size, row: r, color }; list.push(b);
-    if (RM){ draw(); return; }
-    anim = { b, k: 0 }; const t0 = performance.now();
-    const step = now => { anim.k = clamp((now - t0) / 260, 0, 1); draw(); if (anim.k < 1) requestAnimationFrame(step); else { anim = null; draw(); } };
-    requestAnimationFrame(step);
-  }
-  const colAt = e => { const r = cv.getBoundingClientRect(), g = geo(); return Math.floor((e.clientX - r.left - g.ox) / g.u - size / 2 + 0.5); };
-  cv.addEventListener('pointermove', e => { ghost = colAt(e); draw(); });
-  cv.addEventListener('pointerdown', e => { ghost = colAt(e); drop(); });
-  cv.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft'){ ghost = clamp(ghost - 1, 0, COLS - size); draw(); e.preventDefault(); }
-    else if (e.key === 'ArrowRight'){ ghost = clamp(ghost + 1, 0, COLS - size); draw(); e.preventDefault(); }
-    else if (e.key === ' ' || e.key === 'Enter'){ drop(); e.preventDefault(); }
-  });
-  document.querySelectorAll('#brickColors button').forEach(bt => bt.addEventListener('click', () => {
-    color = bt.dataset.c; document.querySelectorAll('#brickColors button').forEach(x => x.setAttribute('aria-pressed', x === bt)); draw();
-  }));
-  document.querySelectorAll('#brickSizes button').forEach(bt => bt.addEventListener('click', () => {
-    size = +bt.dataset.w; document.querySelectorAll('#brickSizes button').forEach(x => x.setAttribute('aria-pressed', x === bt)); draw();
-  }));
-  $('#brickUndo').addEventListener('click', () => { if (!anim){ list.pop(); draw(); } });
-  $('#brickClear').addEventListener('click', () => { if (!anim){ list = []; draw(); } });
-  // a small starter build so it's not empty
-  [[10,4,0,'#0055BF'],[14,4,0,'#0055BF'],[11,6,1,'#F4F4F4'],[12,4,2,'#D01012'],[13,2,3,'#F2CD37']].forEach(([col,w,row,c]) => list.push({ col, w, row, color: c }));
-})();
-
 /* ---------------- DRONE ---------------- */
 (function drone(){
   const el = $('#drone');
@@ -1577,7 +1486,7 @@ const launch = { a: 52, v: 22 };
   const caps = [
     ['Before first contact, with my girlfriend. Glasses on, pipas ready.', 'Phone selfie'],
     ['Partial. The Moon takes its first bite.', 'Pixel phone, through eclipse glasses'],
-    ['Totality. My favorite photo I’ve ever taken: right where the planning said it would be, almost all black, with a faint rainbow along the edge.', 'Nikon D5100, on manual'],
+    ['Totality. My favorite photo I’ve ever taken: almost all black, with a faint rainbow along the edge.', 'Nikon D5100, on manual'],
     ['The corona up close. That pink spot on the edge is a solar prominence.', 'Nikon D5100'],
     ['Same moment from my phone. Not bad for a phone.', 'Pixel phone'],
     ['The streetlights in the town below switched on. In August, before sunset.', 'Pixel phone'],
@@ -1617,30 +1526,51 @@ const launch = { a: 52, v: 22 };
 })();
 
 /* ---------------- TURBULENCE ---------------- */
+/* Each particle keeps its own short trail and the canvas is cleared every frame, so old trails fade out
+   completely instead of piling up into a grey haze (fading with a see-through fill never quite reaches the background). */
 (function flow(){
   const cv = $('#flow'); if (!cv) return;
-  let parts = [];
+  const L = 26; let parts = [];
   const st = fitCanvas(cv, s => {
-    const n = Math.min(900, Math.floor(s.w * s.h / 1500));
-    parts = Array.from({ length: n }, () => spawn(s));
-    s.ctx.fillStyle = '#0D1938'; s.ctx.fillRect(0, 0, s.w, s.h);
-    if (RM) for (let i = 0; i < 160; i++) step(i * 0.03, 0.03, true);
+    const n = Math.min(520, Math.floor(s.w * s.h / 2600));
+    parts = Array.from({ length: n }, () => spawn(s, true));
+    if (RM){ for (let i = 0; i < 40; i++) move(i * 0.03); draw(); }
   });
-  function spawn(s){ return { x: Math.random() * s.w, y: Math.random() * s.h, life: 60 + Math.random() * 220, age: 0, gold: Math.random() < 0.28 }; }
+  function spawn(s, warm){ return { x: Math.random() * s.w, y: Math.random() * s.h, life: 60 + Math.random() * 220, age: warm ? Math.random() * 60 : 0, gold: Math.random() < 0.28, tr: [], dead: false }; }
   const ang = (x, y, t) => Math.sin(x * 0.0031 + t * 0.15) * 2.2 + Math.cos(y * 0.0043 - t * 0.12) * 1.8 + Math.sin((x + y) * 0.0017 + t * 0.07) * 1.5 + Math.sin(Math.hypot(x - st.w * 0.7, y - st.h * 0.5) * 0.012 - t * 0.4) * 0.9;
-  function step(t, dt, quiet){
-    const { ctx, w, h } = st; if (!w) return;
-    if (!quiet){ ctx.fillStyle = 'rgba(13,25,56,0.08)'; ctx.fillRect(0, 0, w, h); }
-    ctx.lineWidth = 1;
-    for (const p of parts){
-      const a = ang(p.x, p.y, t), nx = p.x + Math.cos(a) * 1.5, ny = p.y + Math.sin(a) * 1.5;
-      ctx.strokeStyle = p.gold ? 'rgba(232,180,74,.75)' : 'rgba(127,166,224,.5)';
-      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny); ctx.stroke();
-      p.x = nx; p.y = ny; p.age++;
-      if (p.age > p.life || nx < 0 || ny < 0 || nx > w || ny > h) Object.assign(p, spawn(st));
+  function move(t){
+    const { w, h } = st;
+    for (let i = 0; i < parts.length; i++){
+      const p = parts[i];
+      if (p.dead){ p.tr.shift(); if (p.tr.length < 2) parts[i] = spawn(st); continue; }
+      const a = ang(p.x, p.y, t); p.x += Math.cos(a) * 1.5; p.y += Math.sin(a) * 1.5; p.age++;
+      p.tr.push(p.x, p.y); if (p.tr.length > L * 2) p.tr.splice(0, 2);
+      if (p.age > p.life || p.x < 0 || p.y < 0 || p.x > w || p.y > h) p.dead = true;
     }
   }
-  if (!RM) whileVisible(cv, (t, dt) => step(t, dt));
+  // trails are drawn in 4 bands, faint at the tail and brighter at the head, batched into a few strokes
+  const BANDS = [.12, .28, .5, .8];
+  function draw(){
+    const { ctx, w, h } = st; if (!w) return;
+    ctx.clearRect(0, 0, w, h); ctx.lineWidth = 1; ctx.lineCap = 'round';
+    for (const gold of [false, true]){
+      ctx.strokeStyle = gold ? 'rgb(232,180,74)' : 'rgb(127,166,224)';
+      for (let b = 0; b < BANDS.length; b++){
+        ctx.globalAlpha = BANDS[b] * (gold ? .8 : .55); ctx.beginPath();
+        for (const p of parts){
+          if (p.gold !== gold) continue;
+          const n = p.tr.length / 2; if (n < 2) continue;
+          const i0 = Math.floor(b * (n - 1) / BANDS.length), i1 = Math.floor((b + 1) * (n - 1) / BANDS.length);
+          if (i1 <= i0) continue;
+          ctx.moveTo(p.tr[i0 * 2], p.tr[i0 * 2 + 1]);
+          for (let k = i0 + 1; k <= i1; k++) ctx.lineTo(p.tr[k * 2], p.tr[k * 2 + 1]);
+        }
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  if (!RM) whileVisible(cv, t => { move(t); draw(); });
 })();
 })();
 

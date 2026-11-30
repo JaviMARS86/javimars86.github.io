@@ -243,7 +243,7 @@ window.ES_PORTFOLIO = {
 "GitHub": "GitHub",
 "Partial. The Moon takes its first bite.": "Parcial. La Luna da el primer mordisco.",
 "Pixel phone, through eclipse glasses": "Móvil Pixel, con gafas de eclipse",
-"Totality. My favorite photo I’ve ever taken: right where the planning said it would be, almost all black, with a faint rainbow along the edge.": "Totalidad. La mejor foto que he hecho: justo donde la había planeado, casi todo negro y un arcoíris flojito en el borde.",
+"Totality. My favorite photo I’ve ever taken: almost all black, with a faint rainbow along the edge.": "Totalidad. La mejor foto que he hecho: casi todo negro y un arcoíris flojito en el borde.",
 "Nikon D5100, on manual": "Nikon D5100, en manual",
 "The corona up close. That pink spot on the edge is a solar prominence.": "La corona de cerca. Ese punto rosa en el borde es una protuberancia solar.",
 "Nikon D5100": "Nikon D5100",
@@ -275,7 +275,7 @@ window.ES_PORTFOLIO = {
 "<b>Town lights</b>The streetlights came on. In August, before sunset.": "<b>Las luces del pueblo</b>Se encendieron las farolas. En agosto, antes del atardecer.",
 "<b>Diamond ring</b>Totality is over.": "<b>Anillo de diamante</b>Se acaba la totalidad.",
 "<b>Partial again</b>Through a solar filter.": "<b>Parcial otra vez</b>Con filtro solar.",
-"<a href=\"../photography/\">How I take my photos, and how I planned the eclipse →</a>": "<a href=\"../photography/\">Cómo hago mis fotos, y cómo planeé el eclipse →</a>",
-"How I take my photos, and how I planned the eclipse →": "Cómo hago mis fotos, y cómo planeé el eclipse →",
+"<a href=\"../photography/\">More about how I take my photos →</a>": "<a href=\"../photography/\">Más sobre cómo hago mis fotos →</a>",
+"More about how I take my photos →": "Más sobre cómo hago mis fotos →",
 "How it works": "Cómo funciona"
 };
